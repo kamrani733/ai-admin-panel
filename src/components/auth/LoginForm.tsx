@@ -110,7 +110,10 @@ const LoginForm: React.FC = () => {
   const handleAppleLogin = async () => {
     setError('');
     try {
-      const appleToken = 'APPLE_TOKEN';
+      const appleToken = process.env.NEXT_PUBLIC_APPLE_TOKEN;
+      if (!appleToken) {
+        throw new Error('Apple token is not configured');
+      }
       const response: ApiResponse<AuthResponseData> = await appleLogin({ token: appleToken });
       if (response.success) {
         localStorage.setItem('token', response.data.token);

@@ -10,10 +10,8 @@ import {
   ApiError,
 } from './type';
 
-const API_BASE_URL = 'http://65.109.170.10:2021';
-
 const api = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL ,
   headers: {
     'Content-Type': 'application/json',
     Accept: 'application/json',
