@@ -15,8 +15,8 @@ const Button: React.FC<ButtonProps> = ({
 
   const variantStyles =
     variant === "primary"
-      ? "bg-[#3366FF] text-white hover:bg-[#2952CC] focus:ring-[#3366FF] shadow-[0px_8px_16px_rgba(51,102,255,0.24)] hover:shadow-[0px_12px_20px_rgba(51,102,255,0.32)] rounded-[300px]"
-      : "bg-white text-gray-700 hover:bg-gray-50 focus:ring-gray-300 border border-[#EBEBEB] hover:border-gray-300 rounded-[40px] shadow-sm hover:shadow-md";
+      ? "bg-primary text-white bg-primary-hover focus:ring-primary shadow-primary hover:shadow-primary-hover rounded-pill"
+      : "bg-white text-gray-700 hover:bg-gray-50 focus:ring-gray-300 border border-secondary border-secondary-hover rounded-large shadow-secondary shadow-secondary-hover";
 
   return (
     <button
