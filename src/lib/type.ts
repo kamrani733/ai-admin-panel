@@ -1,8 +1,15 @@
- export interface SignupRequest {
+export interface SignupRequest {
   email: string;
   password: string;
   firstName: string;
   lastName: string;
+}
+
+export interface User {
+  id: string;
+  email: string;
+  firstName?: string;
+  lastName?: string;
 }
 
 export interface LoginRequest {
@@ -24,7 +31,7 @@ export interface SocialLoginRequest {
   token: string;
 }
 
-export interface ApiResponse<T = any> {
+export interface ApiResponse<T = unknown> {
   success: boolean;
   data: T;
   message: string;
@@ -33,12 +40,7 @@ export interface ApiResponse<T = any> {
 
 export interface AuthResponseData {
   token: string;
-  user: {
-    id: string;
-    email: string;
-    firstName?: string;
-    lastName?: string;
-  };
+  user: User;
 }
 
 export interface ApiError {

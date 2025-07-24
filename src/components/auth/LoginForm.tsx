@@ -14,6 +14,7 @@ import {
   appleLogin,
 } from "../../lib/api";
 import { ApiResponse, AuthResponseData } from "../../lib/type";
+import { setAuthToken } from "../../lib/cookies";
 
 const LoginForm: React.FC = () => {
   const [email, setEmail] = useState("");
@@ -31,13 +32,18 @@ const LoginForm: React.FC = () => {
           token: tokenResponse.access_token,
         });
         if (response.success) {
-          localStorage.setItem("token", response.data.token);
-          router.push("/");
+          const success = await setAuthToken(response.data.token);
+          if (success) {
+            router.push("/");
+          } else {
+            setError("Failed to set authentication token");
+          }
         } else {
           setError(response.message);
         }
-      } catch (err: any) {
-        setError(err.message || "Google login failed");
+      } catch (err: unknown) {
+        const error = err as Error;
+        setError(error.message || "Google login failed");
       }
     },
     onError: () => setError("Google login failed"),
@@ -52,13 +58,18 @@ const LoginForm: React.FC = () => {
         password,
       });
       if (response.success) {
-        localStorage.setItem("token", response.data.token);
-        router.push("/");
+        const success = await setAuthToken(response.data.token);
+        if (success) {
+          router.push("/");
+        } else {
+          setError("Failed to set authentication token");
+        }
       } else {
         setError(response.message);
       }
-    } catch (err: any) {
-      switch (err.code) {
+    } catch (err: unknown) {
+      const error = err as { code?: number; message?: string };
+      switch (error.code) {
         case 401:
           setError("Invalid email or password");
           break;
@@ -66,7 +77,7 @@ const LoginForm: React.FC = () => {
           setError("User is blocked");
           break;
         default:
-          setError(err.message || "Login failed");
+          setError(error.message || "Login failed");
       }
     }
   };
@@ -83,13 +94,14 @@ const LoginForm: React.FC = () => {
       } else {
         setError(response.message);
       }
-    } catch (err: any) {
-      switch (err.code) {
+    } catch (err: unknown) {
+      const error = err as { code?: number; message?: string };
+      switch (error.code) {
         case 404:
           setError("User not found");
           break;
         default:
-          setError(err.message || "Failed to send verification code");
+          setError(error.message || "Failed to send verification code");
       }
     }
   };
@@ -103,13 +115,18 @@ const LoginForm: React.FC = () => {
         code,
       });
       if (response.success) {
-        localStorage.setItem("token", response.data.token);
-        router.push("/");
+        const success = await setAuthToken(response.data.token);
+        if (success) {
+          router.push("/");
+        } else {
+          setError("Failed to set authentication token");
+        }
       } else {
         setError(response.message);
       }
-    } catch (err: any) {
-      switch (err.code) {
+    } catch (err: unknown) {
+      const error = err as { code?: number; message?: string };
+      switch (error.code) {
         case 404:
           setError("User not found");
           break;
@@ -117,7 +134,7 @@ const LoginForm: React.FC = () => {
           setError("Code is not valid");
           break;
         default:
-          setError(err.message || "Verification failed");
+          setError(error.message || "Verification failed");
       }
     }
   };
@@ -133,13 +150,18 @@ const LoginForm: React.FC = () => {
         token: appleToken,
       });
       if (response.success) {
-        localStorage.setItem("token", response.data.token);
-        router.push("/");
+        const success = await setAuthToken(response.data.token);
+        if (success) {
+          router.push("/");
+        } else {
+          setError("Failed to set authentication token");
+        }
       } else {
         setError(response.message);
       }
-    } catch (err: any) {
-      switch (err.code) {
+    } catch (err: unknown) {
+      const error = err as { code?: number; message?: string };
+      switch (error.code) {
         case 401:
           setError("Authorization Token is not valid");
           break;
@@ -150,7 +172,7 @@ const LoginForm: React.FC = () => {
           setError("User is blocked");
           break;
         default:
-          setError(err.message || "Apple login failed");
+          setError(error.message || "Apple login failed");
       }
     }
   };
@@ -215,12 +237,6 @@ const LoginForm: React.FC = () => {
         onGoogleLogin={googleLoginHook}
         onAppleLogin={handleAppleLogin}
       />
-      <p className="mt-4 text-center text-sm">
-        Don’t have an account?
-        <a href="/auth/signup" className="text-blue-600 hover:underline ps-1">
-          Sign up
-        </a>
-      </p>
     </div>
   );
 };

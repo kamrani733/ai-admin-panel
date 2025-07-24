@@ -1,7 +1,13 @@
+import ProtectedRoute from '@/components/common/ProtectedRoute';
+
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      This is Home Page
-    </div>
+    <ProtectedRoute>
+      <div className="min-h-screen flex items-center justify-center bg-gray-100">
+        <h1 className="text-4xl font-bold text-blue-600">
+          Welcome to AI Admin Panel
+        </h1>
+      </div>
+    </ProtectedRoute>
   );
 }
