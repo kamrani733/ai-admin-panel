@@ -17,7 +17,7 @@ import { ApiResponse, AuthResponseData } from "../../lib/type";
 import { setAuthToken } from "../../lib/cookies";
 
 const LoginForm: React.FC = () => {
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
   const [isCodeSent, setIsCodeSent] = useState(false);
@@ -54,7 +54,7 @@ const LoginForm: React.FC = () => {
     setError("");
     try {
       const response: ApiResponse<AuthResponseData> = await login({
-        email,
+        username,
         password,
       });
       if (response.success) {
@@ -71,7 +71,7 @@ const LoginForm: React.FC = () => {
       const error = err as { code?: number; message?: string };
       switch (error.code) {
         case 401:
-          setError("Invalid email or password");
+          setError("Invalid username or password");
           break;
         case 423:
           setError("User is blocked");
@@ -86,7 +86,7 @@ const LoginForm: React.FC = () => {
     setError("");
     try {
       const response: ApiResponse<null> = await sendCode({
-        email,
+        username,
         action: "login",
       });
       if (response.success) {
@@ -111,7 +111,7 @@ const LoginForm: React.FC = () => {
     setError("");
     try {
       const response: ApiResponse<AuthResponseData> = await verifyCode({
-        email,
+        username,
         code,
       });
       if (response.success) {
@@ -187,10 +187,10 @@ const LoginForm: React.FC = () => {
       {!isCodeSent ? (
         <form onSubmit={handleLogin} aria-label="Login form">
           <Input
-            label="Email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            label="Username"
+            type="text"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
             required
           />
           <Input
@@ -206,14 +206,14 @@ const LoginForm: React.FC = () => {
           >
             Login
           </Button>
-          <Button
+          {/* <Button
             type="button"
             variant="secondary"
             className="w-full mt-3"
             onClick={handleSendCode}
           >
             Send Verification Code
-          </Button>
+          </Button> */}
         </form>
       ) : (
         <form onSubmit={handleVerifyCode} aria-label="Verify code form">

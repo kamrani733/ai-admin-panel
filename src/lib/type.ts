@@ -1,29 +1,22 @@
-export interface SignupRequest {
-  email: string;
-  password: string;
-  firstName: string;
-  lastName: string;
-}
-
 export interface User {
   id: string;
-  email: string;
+  username: string;
   firstName?: string;
   lastName?: string;
 }
 
 export interface LoginRequest {
-  email: string;
+  username: string;
   password: string;
 }
 
 export interface SendCodeRequest {
-  email: string;
-  action: 'login';
+  username: string;
+  action: "login";
 }
 
 export interface VerifyCodeRequest {
-  email: string;
+  username: string;
   code: string;
 }
 
