@@ -1,27 +1,48 @@
-import axios, { AxiosError } from "axios";
-import { handleError } from "@/core/utils/handleError";
+import http from "@/core/services/interceptor/index.interceptor";
+import { ApiRoutes } from "@/core/services/api-routs";
 
-import { ApiResponse } from "../../../types/auth";
-import { Plan } from "@/core/types/plans";
+interface Plan {
+  id: string;
+  question: string;
+  answer: string;
+  keyword: string;
+}
 
-const api = axios.create({
-  baseURL: 'http://65.109.170.10:2021/',
-  headers: {
-    "Content-Type": "application/json",
-    Accept: "application/json",
-  },
-});
+async function getPlans({
+  page,
+  perPage,
+}: {
+  page?: number;
+  perPage?: number;
+} = {}) {
+  const params = {
+    pageNumber: page,
+    pageSize: perPage,
+  };
 
-export const getPlans = async (token: string): Promise<ApiResponse<Plan>> => {
-  try {
-    const response = await api.get<ApiResponse<Plan>>("/user/plans", {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
-    return response.data;
-  } catch (error) {
-    console.log("This is plan error", error);
-    throw handleError(error);
-  }
-};
+  const response = await http.get(ApiRoutes.plan, { params });
+  return response.data;
+}
+
+async function getPlanById(id: string) {
+  const response = await http.get(`${ApiRoutes.plan}/${id}`);
+  return response.data;
+}
+
+async function createPlan(data: Omit<Plan, "id">) {
+  const response = await http.post(ApiRoutes.plan, data);
+  return response.data;
+}
+
+async function updatePlan(id: string, data: Partial<Plan>) {
+  const response = await http.put(`${ApiRoutes.plan}/${id}`, data);
+  return response.data;
+}
+
+async function deletePlan(id: string) {
+  const response = await http.delete(`${ApiRoutes.plan}/${id}`);
+  return response.data;
+}
+
+export { getPlans, getPlanById, createPlan, updatePlan, deletePlan };
+export type { Plan }; 

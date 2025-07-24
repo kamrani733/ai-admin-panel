@@ -12,7 +12,7 @@ import {
   verifyCode,
   googleLogin,
   appleLogin,
-} from "@/core/services/api/auth/login/index";
+} from "@/core/services/api/auth/index";
 import { ApiResponse, AuthResponseData } from "../../core/types/auth";
 
 const LoginForm: React.FC = () => {
