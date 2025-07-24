@@ -7,6 +7,7 @@ import {
   ApiResponse,
   AuthResponseData,
   ApiError,
+  Plan,
 } from "./type";
 
 const api = axios.create({
@@ -15,6 +16,14 @@ const api = axios.create({
     "Content-Type": "application/json",
     Accept: "application/json",
   },
+});
+
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
 });
 
 export const login = async (
@@ -78,6 +87,15 @@ export const appleLogin = async (
       "/auth/apple",
       data
     );
+    return response.data;
+  } catch (error) {
+    throw handleError(error);
+  }
+};
+
+export const getPlans = async (): Promise<ApiResponse<Plan>> => {
+  try {
+    const response = await api.get<ApiResponse<Plan>>("/user/plans");
     return response.data;
   } catch (error) {
     throw handleError(error);
