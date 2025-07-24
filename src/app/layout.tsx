@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import "./globals.css";
+import ProtectedRoute from "@/components/common/ProtectedRoute";
+import MainLayout from "@/components/layout/MainLayout";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -22,11 +24,17 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.variable} font-sans antialiased bg-main-bg`}>
-        <GoogleOAuthProvider
-          clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID!}
-        >
-          {children}
-        </GoogleOAuthProvider>
+        <ProtectedRoute>
+          <MainLayout>
+            <GoogleOAuthProvider
+              clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID!}
+            >
+              <div className="min-h-screen flex items-center justify-center bg-gray-100">
+                {children}
+              </div>
+            </GoogleOAuthProvider>
+          </MainLayout>
+        </ProtectedRoute>
       </body>
     </html>
   );
