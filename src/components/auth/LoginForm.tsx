@@ -14,7 +14,6 @@ import {
   appleLogin,
 } from "@/core/services/api/auth/login/index";
 import { ApiResponse, AuthResponseData } from "../../core/types/auth";
-import { setAuthToken } from "../../lib/cookies";
 
 const LoginForm: React.FC = () => {
   const [username, setUsername] = useState("");
@@ -32,12 +31,7 @@ const LoginForm: React.FC = () => {
           token: tokenResponse.access_token,
         });
         if (response.success) {
-          const success = await setAuthToken(response.data.token);
-          if (success) {
-            router.push("/");
-          } else {
-            setError("Failed to set authentication token");
-          }
+       
         } else {
           setError(response.message);
         }
@@ -58,12 +52,7 @@ const LoginForm: React.FC = () => {
         password,
       });
       if (response.success) {
-        const success = await setAuthToken(response.data.token);
-        if (success) {
-          router.push("/");
-        } else {
-          setError("Failed to set authentication token");
-        }
+      
       } else {
         setError(response.message);
       }
@@ -115,12 +104,7 @@ const LoginForm: React.FC = () => {
         code,
       });
       if (response.success) {
-        const success = await setAuthToken(response.data.token);
-        if (success) {
-          router.push("/");
-        } else {
-          setError("Failed to set authentication token");
-        }
+         
       } else {
         setError(response.message);
       }
@@ -150,12 +134,7 @@ const LoginForm: React.FC = () => {
         token: appleToken,
       });
       if (response.success) {
-        const success = await setAuthToken(response.data.token);
-        if (success) {
-          router.push("/");
-        } else {
-          setError("Failed to set authentication token");
-        }
+         
       } else {
         setError(response.message);
       }
