@@ -1,4 +1,5 @@
 import axios, { AxiosError } from "axios";
+
 import {
   LoginRequest,
   SendCodeRequest,
@@ -18,13 +19,19 @@ const api = axios.create({
   },
 });
 
-api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('token');
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
+export const getPlans = async (token: string): Promise<ApiResponse<Plan>> => {
+  try {
+    const response = await api.get<ApiResponse<Plan>>("/user/plans", {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    console.log("This is plan error", error);
+    throw handleError(error);
   }
-  return config;
-});
+};
 
 export const login = async (
   data: LoginRequest
@@ -87,15 +94,6 @@ export const appleLogin = async (
       "/auth/apple",
       data
     );
-    return response.data;
-  } catch (error) {
-    throw handleError(error);
-  }
-};
-
-export const getPlans = async (): Promise<ApiResponse<Plan>> => {
-  try {
-    const response = await api.get<ApiResponse<Plan>>("/user/plans");
     return response.data;
   } catch (error) {
     throw handleError(error);
