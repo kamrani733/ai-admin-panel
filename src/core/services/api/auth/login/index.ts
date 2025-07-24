@@ -1,5 +1,4 @@
 import axios, { AxiosError } from "axios";
-
 import {
   LoginRequest,
   SendCodeRequest,
@@ -8,30 +7,15 @@ import {
   ApiResponse,
   AuthResponseData,
   ApiError,
-  Plan,
-} from "./type";
+} from "@/core/types/auth";
 
 const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL,
+  baseURL: 'http://65.109.170.10:2021/',
   headers: {
     "Content-Type": "application/json",
     Accept: "application/json",
   },
 });
-
-export const getPlans = async (token: string): Promise<ApiResponse<Plan>> => {
-  try {
-    const response = await api.get<ApiResponse<Plan>>("/user/plans", {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
-    return response.data;
-  } catch (error) {
-    console.log("This is plan error", error);
-    throw handleError(error);
-  }
-};
 
 export const login = async (
   data: LoginRequest

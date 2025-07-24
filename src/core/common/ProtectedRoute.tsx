@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { useAuth } from '../../hooks/useAuth';
+import { useAuth } from '@/core/services/hook/useAuth';
 import { useRouter } from 'next/navigation';
 
 interface ProtectedRouteProps {
@@ -14,7 +14,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
 
   React.useEffect(() => {
     if (!isLoading && !isAuthenticated) {
-      router.push('/auth/login');
+      router.push('/login');
     }
   }, [isAuthenticated, isLoading, router]);
 

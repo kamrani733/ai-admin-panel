@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import "./globals.css";
-import ProtectedRoute from "@/components/common/ProtectedRoute";
+import ProtectedRoute from "@/core/common/ProtectedRoute";
 import MainLayout from "@/components/layout/MainLayout";
 
 const inter = Inter({

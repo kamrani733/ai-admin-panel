@@ -1,4 +1,4 @@
-import { getPlans } from "@/lib/api";
+import { getPlans } from "@/core/services/api/plans/api";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 
@@ -7,7 +7,7 @@ export default async function Plans() {
   const token = cookieStore.get("auth-token");
 
   if (!token) {
-    redirect("/auth/login");
+    redirect("/login");
   }
 
   try {
@@ -64,7 +64,7 @@ export default async function Plans() {
     );
   } catch (error: any) {
     if (error.code === 401) {
-      redirect("auth/login");
+      redirect("/login");
     }
 
     return (

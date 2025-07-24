@@ -12,8 +12,8 @@ import {
   verifyCode,
   googleLogin,
   appleLogin,
-} from "../../lib/api";
-import { ApiResponse, AuthResponseData } from "../../lib/type";
+} from "@/core/services/api/auth/login/index";
+import { ApiResponse, AuthResponseData } from "../../core/types/auth";
 import { setAuthToken } from "../../lib/cookies";
 
 const LoginForm: React.FC = () => {

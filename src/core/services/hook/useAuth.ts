@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { User } from '../lib/type';
+import { User } from '@/core/types/auth';
 
 interface AuthState {
   isAuthenticated: boolean;
@@ -64,7 +64,7 @@ export const useAuth = () => {
         user: null
       });
       
-      router.push('/auth/login');
+      router.push('/login');
     } catch (error) {
       console.error('Logout failed:', error);
     }
