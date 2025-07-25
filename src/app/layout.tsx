@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import { GoogleOAuthProvider } from "@react-oauth/google";
+import TanstackQueryProvider from "@/components/partials/providers/tanstack-query-provider";
 import "./globals.css";
-import MainLayout from "@/components/layout/MainLayout";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+import { Toaster } from "sonner";
+import { Lato } from "next/font/google";
+import ProtectedRoutes from "@/components/partials/providers/protected-route";
+import { ThemeProvider } from "@/components/partials/providers/theme";
 
 export const metadata: Metadata = {
-  title: "AI Admin Panel",
-  description: "Admin panel with secure authentication for AI management",
+  title: "Admin Panel",
+  description: "Ai Panel",
+  icons: { icon: "/favicon.png" },
 };
+
+const lato = Lato({
+  subsets: ["latin"],
+  weight: ["300", "400", "700"],
+});
 
 export default function RootLayout({
   children,
@@ -21,17 +23,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${inter.variable} font-sans antialiased bg-main-bg`}>
-          <MainLayout>
-            <GoogleOAuthProvider
-              clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID!}
+    <html lang="en" suppressHydrationWarning>
+      <body className={lato.className}>
+        <TanstackQueryProvider>
+          <ProtectedRoutes>
+            <ThemeProvider
+              attribute="class"
+              defaultTheme="system"
+              enableSystem
+              disableTransitionOnChange
             >
-              <div className="min-h-screen flex items-center justify-center bg-gray-100">
-                {children}
-              </div>
-            </GoogleOAuthProvider>
-          </MainLayout>
+              {children}
+            </ThemeProvider>
+          </ProtectedRoutes>
+        </TanstackQueryProvider>
+        <Toaster />
       </body>
     </html>
   );
