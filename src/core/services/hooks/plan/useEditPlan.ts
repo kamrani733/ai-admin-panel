@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { updatePlan } from "../../api/Plan/Plans";
+import { updatePlan } from "@/core/services/api/plans/api";
 import { toast } from "sonner";
 import { EditPlanParams, MutationCallbacks } from "@/core/types/plans";
 
