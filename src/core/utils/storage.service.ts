@@ -14,7 +14,6 @@ const getItem = (key: string) => {
   }
   return null;
 };
-
 const getItemGeneric = (key: string): string | null => {
   if (localStorage.getItem(key)) return localStorage.getItem(key);
   return null;

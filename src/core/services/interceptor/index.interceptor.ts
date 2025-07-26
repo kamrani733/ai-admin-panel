@@ -1,7 +1,7 @@
 import { getItem } from "@/core/utils/storage.service";
 import axios from "axios";
 
-const API_BASE_URL = 'http://65.109.170.10:2021/';
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 const instance = axios.create({
   baseURL: API_BASE_URL,
   withCredentials: true,

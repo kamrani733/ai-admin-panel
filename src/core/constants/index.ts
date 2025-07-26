@@ -8,47 +8,35 @@ import {
   LucideIcon,
 } from "lucide-react";
 
-interface SidebarMenuItem {
-  id: number;
-  icon: LucideIcon;
-  title: string;
-  route: string;
-}
-export const sidebarMenuList: SidebarMenuItem[] = [
+export const NavItems = [
   {
-    id: 1,
     icon: House,
     title: "Home",
-    route: "dashboard",
+    children: [{ title: "Dashboard", href: "/dashboard" }],
   },
   {
-    id: 2,
     icon: User,
-    title: "Users List",
-    route: "users",
+    title: "Users",
+    children: [{ title: "Users List", href: "/users" }],
   },
-  {
-    id: 3,
+    {
     icon: SquareChartGantt,
-    title: "Plans",
-    route: "plan",
+    title: "Plan",
+    children: [{ title: "Plans List", href: "/plan" }],
   },
-  {
-    id: 4,
+    {
     icon: BookUser,
-    title: "Admin List",
-    route: "admin",
+    title: "Admin",
+    children: [{ title: "Admin List", href: "/admin" }],
   },
-  {
-    id: 5,
+    {
     icon: Wallet,
     title: "Admin Wallet",
-    route: "wallet",
+    children: [{ title: "Admin Wallet", href: "/wallet" }],
   },
-  {
-    id: 6,
+      {
     icon: SquareTerminal,
-    title: "Prompts",
-    route: "prompts",
+    title: "Prompt",
+    children: [{ title: "Prompts", href: "/prompt" }],
   },
 ];
