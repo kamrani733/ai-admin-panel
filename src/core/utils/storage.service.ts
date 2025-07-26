@@ -3,10 +3,18 @@ const setItem = (key: string, value: any): void => {
   localStorage.setItem(key, JSON.stringify(value));
 };
 
-const getItem = (key: string): string | null | any => {
-  if (localStorage.getItem(key)) return JSON.parse(localStorage.getItem(key)!);
+const getItem = (key: string) => {
+  const value = localStorage.getItem(key);
+  if (value) {
+    try {
+      return JSON.parse(value);
+    } catch (error) {
+      return value;
+    }
+  }
   return null;
 };
+
 const getItemGeneric = (key: string): string | null => {
   if (localStorage.getItem(key)) return localStorage.getItem(key);
   return null;

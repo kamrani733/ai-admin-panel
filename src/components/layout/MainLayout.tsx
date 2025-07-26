@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Sidebar from "./Sidebar";
+import Sidebar from "../partials/private-layout/sidebar";
 
 interface MainLayoutProps {
   children: React.ReactNode;
