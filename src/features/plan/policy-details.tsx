@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { plan } from "@/core/types/plan";
-import useGetplan from "@/core/services/hook/plan/useGetplan";
+import useGetplan from "@/core/services/hook/plan/useGetPlan";
 import { ArrowLeft, Pencil } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -77,9 +77,9 @@ export default function planDetails({ planId }: planDetailsProps) {
           </Link>
           <h1 className="text-3xl font-medium">{plan.title}</h1>
         </div>
-        <Button 
-          variant="outline" 
-          size="sm" 
+        <Button
+          variant="outline"
+          size="sm"
           className="flex items-center gap-2"
           onClick={() => router.push(`/plan/edit/${planId}`)}
         >
@@ -90,13 +90,19 @@ export default function planDetails({ planId }: planDetailsProps) {
       <div className="bg-white rounded-lg border p-6 shadow-sm">
         <div className="text-sm text-gray-500 mb-6">
           {/* <div>ID: {plan.id}</div> */}
-          {plan.createdAt && <div>Created: {new Date(plan.createdAt).toLocaleString()}</div>}
-          {plan.updatedAt && <div>Last updated: {new Date(plan.updatedAt).toLocaleString()}</div>}
+          {plan.createdAt && (
+            <div>Created: {new Date(plan.createdAt).toLocaleString()}</div>
+          )}
+          {plan.updatedAt && (
+            <div>Last updated: {new Date(plan.updatedAt).toLocaleString()}</div>
+          )}
         </div>
         <div className="prose max-w-none">
-          <pre className="whitespace-pre-wrap bg-gray-50 p-4 rounded-md">{plan.text}</pre>
+          <pre className="whitespace-pre-wrap bg-gray-50 p-4 rounded-md">
+            {plan.text}
+          </pre>
         </div>
       </div>
     </div>
   );
-} 
+}

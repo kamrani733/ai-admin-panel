@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import Button from "@/components/ui/button";
+import Input from "@/components/ui/input";
 import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
@@ -34,11 +34,11 @@ export const Header = ({ searchTerm, onSearch }: HeaderProps) => {
             className="h-8 w-[150px] lg:w-[250px]"
           />
         </div>
-        <Button asChild>
+        {/* <Button asChild>
           <Link href="/plan/create">
             <Plus className="mr-2 h-4 w-4" /> Add New
           </Link>
-        </Button>
+        </Button> */}
       </div>
     </>
   );

@@ -1,8 +1,6 @@
 "use client";
-import { DataTable } from "@/components/ui/data-table";
 import React, { useEffect, useMemo } from "react";
 import { planColumns, handleplanRowClick } from "./columns";
-import { Skeleton } from "@/components/ui/skeleton";
 import useGetAllPlan from "@/core/services/hook/plan/useGetAllPlan";
 import { useRouter } from "next/navigation";
 import { plan } from "@/core/types/plan";
@@ -42,8 +40,8 @@ export default function PlanTable({ searchTerm }: PlanTableProps) {
         <div className="flex flex-col gap-5 items-center">
           {[1, 1, 1, 1, 1, 1, 1, 1, 1].map((item, index) => (
             <div className="flex gap-4 w-full items-center" key={index}>
-              <Skeleton className="h-12 w-12 rounded-full bg-gray-200" />
-              <Skeleton className="h-10 w-full rounded-md bg-gray-200" />
+              <div className="h-12 w-12 rounded-full bg-gray-200 animate-pulse" />
+              <div className="h-10 w-full rounded-md bg-gray-200 animate-pulse" />
             </div>
           ))}
         </div>
@@ -54,11 +52,40 @@ export default function PlanTable({ searchTerm }: PlanTableProps) {
               Showing {displayCount} of {totalCount} plans matching "{searchTerm}"
             </div>
           )}
-          <DataTable 
-            columns={planColumns} 
-            data={filteredPlans} 
-            onRowClick={(row) => handleplanRowClick(row.original, router)}
-          />
+          <div className="rounded-md border">
+            <table className="w-full">
+              <thead>
+                <tr className="border-b">
+                  <th className="h-12 px-4 text-left align-middle font-medium">Title</th>
+                  <th className="h-12 px-4 text-left align-middle font-medium">Text</th>
+                  <th className="h-12 px-4 text-left align-middle font-medium">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredPlans.map((plan: plan, index: number) => (
+                  <tr 
+                    key={plan.id || index} 
+                    className="border-b hover:bg-muted/50 cursor-pointer"
+                    onClick={() => handleplanRowClick(plan, router)}
+                  >
+                    <td className="p-4">{plan.title}</td>
+                    <td className="p-4">{plan.text}</td>
+                    <td className="p-4">
+                      <button 
+                        className="px-3 py-1 text-sm bg-blue-500 text-white rounded hover:bg-blue-600"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleplanRowClick(plan, router);
+                        }}
+                      >
+                        View
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </>
       ) : (
         <div className="text-center mt-20">

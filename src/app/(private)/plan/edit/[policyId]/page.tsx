@@ -1,8 +1,6 @@
 "use client";
 
-import planForm from "@/features/plan/plan-form";
-import useGetplan from "@/core/services/hook/plan/useGetplan";
-import { Skeleton } from "@/components/ui/skeleton";
+import useGetplan from "@/core/services/hook/plan/useGetPlan";
 import React from "react";
 
 interface EditplanPageProps {
@@ -14,17 +12,17 @@ interface EditplanPageProps {
 export default function EditplanPage({ params }: EditplanPageProps) {
   const unwrappedParams = React.use(params);
   const { planId } = unwrappedParams;
-  
+
   const { plan, isLoading } = useGetplan({ planId });
 
   if (isLoading) {
     return (
       <div className="mx-auto w-[80%] py-10 px-6 flex flex-col gap-10 h-screen overflow-scroll no-scrollbar">
         <div className="space-y-6">
-          <Skeleton className="h-8 w-[200px]" />
-          <Skeleton className="h-10 w-full" />
-          <Skeleton className="h-40 w-full" />
-          <Skeleton className="h-10 w-[100px]" />
+          <div className="h-8 w-[200px] bg-gray-200 rounded animate-pulse" />
+          <div className="h-10 w-full bg-gray-200 rounded animate-pulse" />
+          <div className="h-40 w-full bg-gray-200 rounded animate-pulse" />
+          <div className="h-10 w-[100px] bg-gray-200 rounded animate-pulse" />
         </div>
       </div>
     );
@@ -43,14 +41,6 @@ export default function EditplanPage({ params }: EditplanPageProps) {
   return (
     <div className="mx-auto w-[80%] py-10 px-6 flex flex-col gap-10 h-screen overflow-scroll no-scrollbar">
       <h1 className="text-3xl">Edit plan</h1>
-      <planForm
-        isEditing
-        initialData={{
-          id: planId,
-          title: plan.title,
-          text: plan.text
-        }}
-      />
     </div>
   );
-} 
+}
