@@ -8,7 +8,7 @@ const getItem = (key: string) => {
   if (value) {
     try {
       return JSON.parse(value);
-    } catch (error) {
+    } catch {
       return value;
     }
   }

@@ -1,5 +1,5 @@
-const page = () => {
-  return <h1 className="m-auto mt-20 text-4xl">Dashbord</h1>;
-};
+import React from "react";
 
-export default page;
+export default function page() {
+  return <div>page</div>;
+}

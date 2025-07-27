@@ -3,7 +3,6 @@ import TanstackQueryProvider from "@/components/partials/providers/tanstack-quer
 import "./globals.css";
 import { Toaster } from "sonner";
 import { Lato } from "next/font/google";
-import ProtectedRoutes from "@/components/partials/providers/protected-route";
 
 export const metadata: Metadata = {
   title: "Admin Panel",
@@ -24,9 +23,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={lato.className}>
-        <TanstackQueryProvider>
-          <ProtectedRoutes>{children}</ProtectedRoutes>
-        </TanstackQueryProvider>
+        <TanstackQueryProvider>{children}</TanstackQueryProvider>
         <Toaster />
       </body>
     </html>
