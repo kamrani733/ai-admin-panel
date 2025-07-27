@@ -67,17 +67,17 @@ export default function PrivateLayout({ children }: PrivateLayoutProps) {
       <div className="flex min-h-[calc(100vh-4rem)]">
         {/* Spacer for Sidebar on Desktop */}
         <div className="hidden lg:block w-[280px] mr-6 flex-shrink-0"></div>
-        
+
         {/* Content */}
         <div className="flex-1 flex flex-col">
           {/* Header */}
-          <Header 
-            isSidebarOpen={isSidebarOpen} 
-            onToggleSidebar={toggleSidebar} 
+          <Header
+            isSidebarOpen={isSidebarOpen}
+            onToggleSidebar={toggleSidebar}
           />
 
           {/* Main Content */}
-          <main className="flex-1 p-4 sm:p-6 lg:p-8 bg-white rounded-b-3xl overflow-auto mt-4">
+          <main className="p-4 sm:p-6 lg:p-8 overflow-auto mt-4">
             {children}
           </main>
         </div>
