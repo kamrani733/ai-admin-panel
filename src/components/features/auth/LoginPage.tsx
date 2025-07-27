@@ -60,7 +60,6 @@ export default function LoginPage() {
       return;
     }
 
-    console.log("Submitting login with data:", formData);
     login({
       username: formData.username,
       password: formData.password,

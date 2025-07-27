@@ -1,20 +1,20 @@
 import http from "@/core/services/interceptor/index.interceptor";
-import { setItem } from "@/core/utils/storage.service";
+import { setAuthToken } from "@/core/utils/cookie.service";
 import { ApiRoutes } from "@/core/services/api-routs";
+import { LoginRequest, LoginResponse } from "@/core/types/auth.types";
 
-async function Login({ username, password }: { username: string; password: string }) {
-  const response = await http.post(ApiRoutes.login, {
+async function Login({ username, password }: LoginRequest): Promise<LoginResponse> {
+  const response = await http.post<LoginResponse>(ApiRoutes.login, {
     username: username,
     password: password,
   });
 
-  // Log response for debugging
-  console.log("Login API Response:", response.data);
-  console.log("Full Response Object:", response);
-
-  if (response.data && response.data.token) {
-    setItem("token", response.data.token);
+  // Check if login was successful and token exists
+  if (response.data && response.data.success && response.data.data.token) {
+    // Store token in HTTP-only cookie
+    setAuthToken(response.data.data.token);
   }
+  
   return response.data;
 }
 

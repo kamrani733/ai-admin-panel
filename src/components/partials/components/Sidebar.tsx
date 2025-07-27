@@ -11,8 +11,6 @@ import {
   User,
   Wallet,
   Calendar,
-  Settings,
-  HelpCircle,
   LogOut,
   X,
 } from "lucide-react";

@@ -1,19 +1,25 @@
 "use client";
 
 import React from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, LogOut } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { removeAuthToken } from "@/core/utils/cookie.service";
 
 interface HeaderProps {
   isSidebarOpen?: boolean;
   onToggleSidebar?: () => void;
 }
 
-export default function Header({
-  isSidebarOpen,
-  onToggleSidebar,
-}: HeaderProps) {
+export default function Header({ isSidebarOpen, onToggleSidebar }: HeaderProps) {
+  const router = useRouter();
+
+  const handleLogout = () => {
+    removeAuthToken();
+    router.replace("/auth/login");
+  };
+
   return (
-    <header className="bg-white rounded-full sticky top-8 z-30">
+    <header className="bg-white shadow-sm border border-gray-200 rounded-3xl sticky top-8 z-30">
       <div className="px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
@@ -39,7 +45,11 @@ export default function Header({
             <span className="text-sm text-gray-700 hidden sm:block">
               Welcome, Admin
             </span>
-            <button className="text-sm text-red-600 hover:text-red-800">
+            <button 
+              onClick={handleLogout}
+              className="flex items-center gap-2 text-sm text-red-600 hover:text-red-800 transition-colors"
+            >
+              <LogOut size={16} />
               Logout
             </button>
           </div>
