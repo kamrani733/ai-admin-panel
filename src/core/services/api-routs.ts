@@ -1,5 +1,5 @@
 export const ApiRoutes = {
-  login: "/auth/login",
+  login: "/admin/auth",
   google: "/auth/google",
   apple: "/auth/apple",
   plan: "/admin/plan",

@@ -1,5 +1,5 @@
-import React from "react";
+import LoginPage from "@/components/features/auth/LoginPage";
 
 export default function page() {
-  return <div>page</div>;
+  return <LoginPage />;
 }

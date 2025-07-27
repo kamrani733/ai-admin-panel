@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import TanstackQueryProvider from "@/components/partials/providers/tanstack-query-provider";
 import "./globals.css";
 import { Toaster } from "sonner";
-import { Lato } from "next/font/google";
+import { Inter } from "next/font/google";
 
 export const metadata: Metadata = {
   title: "Admin Panel",
@@ -10,9 +10,10 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.png" },
 };
 
-const lato = Lato({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "700"],
+  variable: "--font-inter",
+  display: "swap",
 });
 
 export default function RootLayout({
@@ -22,7 +23,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={lato.className}>
+      <body className={`${inter.variable} ${inter.className}`}>
         <TanstackQueryProvider>{children}</TanstackQueryProvider>
         <Toaster />
       </body>

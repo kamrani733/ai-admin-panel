@@ -9,21 +9,28 @@ export function useLogin() {
   const router = useRouter();
 
   const { mutate: loginMutation, isPending } = useMutation({
-    mutationFn: ({ email, password }: { email: string; password: string }) =>
-      Login({ email, password }),
-    onSuccess: () => {
+    mutationFn: ({ username, password }: { username: string; password: string }) =>
+      Login({ username, password }),
+    onSuccess: (data) => {
+      console.log("Login Success Data:", data);
       router.push("/dashboard");
     },
     onError: (err) => {
-      console.log(err);
+      console.error("Login Error:", err);
     },
   });
 
-  const mutate = (data: { email: string; password: string }) => {
+  const mutate = (data: { username: string; password: string }) => {
     const loginPromise = new Promise((resolve, reject) => {
       loginMutation(data, {
-        onSuccess: (result) => resolve(result),
-        onError: (error) => reject(error),
+        onSuccess: (result) => {
+          console.log("Login mutation success:", result);
+          resolve(result);
+        },
+        onError: (error) => {
+          console.error("Login mutation error:", error);
+          reject(error);
+        },
       });
     });
 
