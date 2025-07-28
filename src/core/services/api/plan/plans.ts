@@ -25,7 +25,7 @@ async function getPlans({
   return response.data;
 }
 
-async function getplanById(id: string) {
+async function getPlanById(id: string) {
   const response = await http.get(`${ApiRoutes.plan}/${id}`);
   return response.data;
 }
@@ -45,5 +45,5 @@ async function deleteplan(id: string) {
   return response.data;
 }
 
-export { getPlans, getplanById, createplan, updateplan, deleteplan };
+export { getPlans, getPlanById, createplan, updateplan, deleteplan };
 export type { plan }; 
