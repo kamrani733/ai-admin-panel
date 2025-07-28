@@ -57,7 +57,7 @@ const Table: React.FC<TableProps> = ({
   };
 
   return (
-    <div className="overflow-x-auto">
+    <div className="">
       <table
         className={cn(
           "w-full",

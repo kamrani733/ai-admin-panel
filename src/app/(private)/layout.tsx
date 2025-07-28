@@ -85,7 +85,7 @@ export default function PrivateLayout({ children }: PrivateLayoutProps) {
           />
 
           {/* Main Content */}
-          <main className="p-4 overflow-auto mt-4">
+          <main className="p-4 -4">
             <div className="transition-colors">{children}</div>
           </main>
         </div>

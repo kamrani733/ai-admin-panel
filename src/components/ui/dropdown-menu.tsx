@@ -96,7 +96,7 @@ const DropdownMenuContent: React.FC<DropdownMenuContentProps> = ({
   return (
     <div ref={triggerRef} className="relative">
       <div
-        className={`absolute z-50 min-w-[8rem] max-h-[300px] overflow-y-auto overflow-x-hidden rounded-md border bg-white text-black p-1 shadow-md transition-all duration-200 ${
+        className={`absolute z-50 min-w-[8rem] max-h-[300px] left-[-160px] overflow-y-auto overflow-x-hidden rounded-md border bg-white text-black p-1 shadow-md transition-all duration-200 ${
           open ? "opacity-100 scale-100" : "opacity-0 scale-95"
         } ${positionStyles[side]} ${className || ""}`}
       >
