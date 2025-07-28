@@ -2,7 +2,7 @@
 
 import { ColumnDef } from "@tanstack/react-table";
 import { Plan } from "@/core/types/plan.type";
-import { Tooltip } from "@/components/ui/tooltip"; 
+import { Tooltip } from "@/components/ui/tooltip";
 import { parseISO, format } from "date-fns";
 import ColumnAction from "./column-action";
 import Link from "next/link";
@@ -19,27 +19,27 @@ function formatDate(dateString: string): string {
 
 export const PlansColumns: ColumnDef<Plan>[] = [
   {
-    accessorKey: "title", // Changed from "dropoffLocation" to match Plan interface
+    accessorKey: "title",
     header: () => {
-      return <h1 className="">Plan Title</h1>; // Updated header to reflect Plan data
+      return <h1 className="">Plan Title</h1>;
     },
     cell: ({ row }) => {
       const data = row.original;
       return (
         <div>
           <Tooltip
-            content={data.description || "No description available"} // Use description as tooltip content
+            content={data.description || "No description available"}
             side="top"
             sideOffset={4}
           >
-            <span className="cursor-pointer">{data.title}</span> {/* Trigger is the title text */}
+            <span className="cursor-pointer">{data.title}</span>{" "}
           </Tooltip>
         </div>
       );
     },
   },
   {
-    accessorKey: "duration", // Changed from "distance" to match Plan interface
+    accessorKey: "duration",
     header: () => {
       return <h1 className="text-center">Duration (days)</h1>;
     },
@@ -49,7 +49,7 @@ export const PlansColumns: ColumnDef<Plan>[] = [
     },
   },
   {
-    accessorKey: "price", // Changed from "status" to match Plan interface
+    accessorKey: "price",
     header: () => {
       return <h1 className="flex justify-center">Price ($)</h1>;
     },
@@ -57,11 +57,7 @@ export const PlansColumns: ColumnDef<Plan>[] = [
       const data = row.original;
       return (
         <div className="flex justify-center">
-          <Tooltip
-            content={`VAT: ${data.vat}%`} // Show VAT in tooltip
-            side="top"
-            sideOffset={4}
-          >
+          <Tooltip content={`VAT: ${data.vat}%`} side="top" sideOffset={4}>
             <span className="cursor-pointer">${data.price}</span>
           </Tooltip>
         </div>

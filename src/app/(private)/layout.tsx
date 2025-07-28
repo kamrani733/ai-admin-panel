@@ -16,7 +16,6 @@ export default function PrivateLayout({ children }: PrivateLayoutProps) {
   const router = useRouter();
 
   useEffect(() => {
-    // Check authentication on mount
     const checkAuth = () => {
       if (!isAuthenticated()) {
         router.replace("/auth/login");
@@ -36,7 +35,6 @@ export default function PrivateLayout({ children }: PrivateLayoutProps) {
     setIsSidebarOpen(false);
   };
 
-  // Show loading or nothing while checking authentication
   if (isLoading) {
     return (
       <div className="min-h-screen bg-background dark:bg-background flex items-center justify-center transition-colors">

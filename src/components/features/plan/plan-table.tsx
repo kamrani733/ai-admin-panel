@@ -18,7 +18,6 @@ export default function PlanTable() {
   const perPage = Number(searchParams.get("perPage")) || 8;
   const { plans, isLoading, totalPlan, isError, error } = useGetAllPlans();
 
-  // Prefetch for Pagination
   const queryClient = useQueryClient();
 
   const prefetchPage = async (nextPage: number) => {
@@ -38,7 +37,7 @@ export default function PlanTable() {
     toast.error(errorMessage, {
       action: {
         label: "Log In",
-        onClick: () => router.push("/login"), // Adjust to your login route
+        onClick: () => router.push("/login"),
       },
     });
     return <div className="text-center mt-20 text-red-600">{errorMessage}</div>;

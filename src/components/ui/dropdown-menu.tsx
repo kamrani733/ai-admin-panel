@@ -9,7 +9,11 @@ interface DropdownMenuProps {
   onOpenChange?: (open: boolean) => void;
 }
 
-const DropdownMenu: React.FC<DropdownMenuProps> = ({ children, open: controlledOpen, onOpenChange }) => {
+const DropdownMenu: React.FC<DropdownMenuProps> = ({
+  children,
+  open: controlledOpen,
+  onOpenChange,
+}) => {
   const [isOpen, setIsOpen] = React.useState(false);
   const isControlled = controlledOpen !== undefined;
   const open = isControlled ? controlledOpen : isOpen;
@@ -34,7 +38,10 @@ interface DropdownMenuTriggerProps {
   className?: string;
 }
 
-const DropdownMenuTrigger: React.FC<DropdownMenuTriggerProps> = ({ children, className }) => {
+const DropdownMenuTrigger: React.FC<DropdownMenuTriggerProps> = ({
+  children,
+  className,
+}) => {
   const { setOpen } = React.useContext(DropdownMenuContext);
   return (
     <div
@@ -62,10 +69,12 @@ const DropdownMenuContent: React.FC<DropdownMenuContentProps> = ({
   const { open, setOpen } = React.useContext(DropdownMenuContext);
   const triggerRef = React.useRef<HTMLDivElement>(null);
 
-  // Close on outside click
   React.useEffect(() => {
     const handleOutsideClick = (event: MouseEvent) => {
-      if (triggerRef.current && !triggerRef.current.contains(event.target as Node)) {
+      if (
+        triggerRef.current &&
+        !triggerRef.current.contains(event.target as Node)
+      ) {
         setOpen(false);
       }
     };
@@ -73,7 +82,6 @@ const DropdownMenuContent: React.FC<DropdownMenuContentProps> = ({
     return () => document.removeEventListener("click", handleOutsideClick);
   }, [setOpen]);
 
-  // Close on Escape key
   React.useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -135,10 +143,14 @@ const DropdownMenuItem: React.FC<DropdownMenuItemProps> = ({
   return (
     <div
       className={`relative flex items-center gap-2 rounded-sm px-2 py-1.5 text-sm select-none outline-none cursor-pointer ${
-        disabled ? "opacity-50 pointer-events-none" : "hover:bg-gray-100 focus:bg-gray-100"
-      } ${variant === "destructive" ? "text-red-600 hover:bg-red-100/20" : "text-black"} ${
-        inset ? "pl-8" : ""
-      } ${className || ""}`}
+        disabled
+          ? "opacity-50 pointer-events-none"
+          : "hover:bg-gray-100 focus:bg-gray-100"
+      } ${
+        variant === "destructive"
+          ? "text-red-600 hover:bg-red-100/20"
+          : "text-black"
+      } ${inset ? "pl-8" : ""} ${className || ""}`}
       onClick={() => {
         if (!disabled) {
           onSelect?.();
@@ -170,7 +182,9 @@ const DropdownMenuCheckboxItem: React.FC<DropdownMenuCheckboxItemProps> = ({
   return (
     <div
       className={`relative flex items-center gap-2 rounded-sm py-1.5 pr-2 pl-8 text-sm select-none outline-none cursor-pointer ${
-        disabled ? "opacity-50 pointer-events-none" : "hover:bg-gray-100 focus:bg-gray-100"
+        disabled
+          ? "opacity-50 pointer-events-none"
+          : "hover:bg-gray-100 focus:bg-gray-100"
       } ${className || ""}`}
       onClick={() => {
         if (!disabled) {
@@ -219,13 +233,17 @@ const DropdownMenuRadioItem: React.FC<DropdownMenuRadioItemProps> = ({
   disabled,
 }) => {
   const { setOpen } = React.useContext(DropdownMenuContext);
-  const { value: groupValue, onValueChange } = React.useContext(DropdownMenuRadioGroupContext);
+  const { value: groupValue, onValueChange } = React.useContext(
+    DropdownMenuRadioGroupContext
+  );
   const isSelected = groupValue === value;
 
   return (
     <div
       className={`relative flex items-center gap-2 rounded-sm py-1.5 pr-2 pl-8 text-sm select-none outline-none cursor-pointer ${
-        disabled ? "opacity-50 pointer-events-none" : "hover:bg-gray-100 focus:bg-gray-100"
+        disabled
+          ? "opacity-50 pointer-events-none"
+          : "hover:bg-gray-100 focus:bg-gray-100"
       } ${className || ""}`}
       onClick={() => {
         if (!disabled) {
@@ -248,10 +266,16 @@ interface DropdownMenuLabelProps {
   inset?: boolean;
 }
 
-const DropdownMenuLabel: React.FC<DropdownMenuLabelProps> = ({ children, className, inset }) => {
+const DropdownMenuLabel: React.FC<DropdownMenuLabelProps> = ({
+  children,
+  className,
+  inset,
+}) => {
   return (
     <div
-      className={`px-2 py-1.5 text-sm font-medium ${inset ? "pl-8" : ""} ${className || ""}`}
+      className={`px-2 py-1.5 text-sm font-medium ${inset ? "pl-8" : ""} ${
+        className || ""
+      }`}
     >
       {children}
     </div>
@@ -262,7 +286,9 @@ interface DropdownMenuSeparatorProps {
   className?: string;
 }
 
-const DropdownMenuSeparator: React.FC<DropdownMenuSeparatorProps> = ({ className }) => {
+const DropdownMenuSeparator: React.FC<DropdownMenuSeparatorProps> = ({
+  className,
+}) => {
   return <div className={`-mx-1 my-1 h-px bg-gray-200 ${className || ""}`} />;
 };
 
@@ -271,9 +297,16 @@ interface DropdownMenuShortcutProps {
   className?: string;
 }
 
-const DropdownMenuShortcut: React.FC<DropdownMenuShortcutProps> = ({ children, className }) => {
+const DropdownMenuShortcut: React.FC<DropdownMenuShortcutProps> = ({
+  children,
+  className,
+}) => {
   return (
-    <span className={`ml-auto text-xs tracking-widest text-gray-500 ${className || ""}`}>
+    <span
+      className={`ml-auto text-xs tracking-widest text-gray-500 ${
+        className || ""
+      }`}
+    >
       {children}
     </span>
   );
@@ -285,7 +318,11 @@ interface DropdownMenuSubProps {
   onOpenChange?: (open: boolean) => void;
 }
 
-const DropdownMenuSub: React.FC<DropdownMenuSubProps> = ({ children, open: controlledOpen, onOpenChange }) => {
+const DropdownMenuSub: React.FC<DropdownMenuSubProps> = ({
+  children,
+  open: controlledOpen,
+  onOpenChange,
+}) => {
   const [isOpen, setIsOpen] = React.useState(false);
   const isControlled = controlledOpen !== undefined;
   const open = isControlled ? controlledOpen : isOpen;
@@ -299,7 +336,9 @@ const DropdownMenuSub: React.FC<DropdownMenuSubProps> = ({ children, open: contr
   };
 
   return (
-    <DropdownMenuSubContext.Provider value={{ open, setOpen: handleOpenChange }}>
+    <DropdownMenuSubContext.Provider
+      value={{ open, setOpen: handleOpenChange }}
+    >
       {children}
     </DropdownMenuSubContext.Provider>
   );
@@ -335,14 +374,19 @@ interface DropdownMenuSubContentProps {
   className?: string;
 }
 
-const DropdownMenuSubContent: React.FC<DropdownMenuSubContentProps> = ({ children, className }) => {
+const DropdownMenuSubContent: React.FC<DropdownMenuSubContentProps> = ({
+  children,
+  className,
+}) => {
   const { open, setOpen } = React.useContext(DropdownMenuSubContext);
   const triggerRef = React.useRef<HTMLDivElement>(null);
 
-  // Close on outside click
   React.useEffect(() => {
     const handleOutsideClick = (event: MouseEvent) => {
-      if (triggerRef.current && !triggerRef.current.contains(event.target as Node)) {
+      if (
+        triggerRef.current &&
+        !triggerRef.current.contains(event.target as Node)
+      ) {
         setOpen(false);
       }
     };
@@ -365,7 +409,6 @@ const DropdownMenuSubContent: React.FC<DropdownMenuSubContentProps> = ({ childre
   );
 };
 
-// Contexts for state management
 const DropdownMenuContext = React.createContext<{
   open: boolean;
   setOpen: (open: boolean) => void;

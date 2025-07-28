@@ -32,12 +32,12 @@ const ColumnAction = ({ row }: { row: Row<Plan> }) => {
   });
 
   const handleViewDetail = () => {
-    router.push(`plans/${data.id}`);
+  router.push(`/plans/${data.id}`); 
     setOpenDrop(false);
   };
 
   const deleteHandler = () => {
-    DeletePlan(data.id); 
+    DeletePlan(data.id);
     setOpen(false);
     setOpenDrop(false);
   };
@@ -55,17 +55,16 @@ const ColumnAction = ({ row }: { row: Row<Plan> }) => {
           <MoreHorizontal className="h-4 w-4" />
         </DropdownMenuTrigger>
         <DropdownMenuContent className="min-w-[150px]">
-          <DropdownMenuItem onSelect={() => navigator.clipboard.writeText(data.id)}>
+          <DropdownMenuItem
+            onSelect={() => navigator.clipboard.writeText(data.id)}
+          >
             Copy Plan ID
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={handleViewDetail}>
             View Detail
           </DropdownMenuItem>
-          <DropdownMenuItem
-            variant="destructive"
-            onSelect={handleDeleteClick}
-          >
+          <DropdownMenuItem variant="destructive" onSelect={handleDeleteClick}>
             Delete Plan
           </DropdownMenuItem>
         </DropdownMenuContent>
