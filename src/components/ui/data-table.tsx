@@ -34,7 +34,7 @@ export function DataTable<TData, TValue>({
   });
 
   return (
-    <div className="rounded-md border-2 px-3">
+    <div className="rounded-md  px-3">
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (

@@ -1,13 +1,7 @@
 import http from "@/core/services/interceptor/index.interceptor";
 import { ApiRoutes } from "@/core/services/api-routs";
-
-interface plan {
-  id: string;
-  title: string;
-  text: string;
-  createdAt: string;
-  updatedAt: string;
-}
+import { Plan } from "@/core/types/plan.type";
+ 
 
 async function getPlans({
   page,
@@ -30,12 +24,12 @@ async function getPlanById(id: string) {
   return response.data;
 }
 
-async function createplan(data: Omit<plan, "id" | "createdAt" | "updatedAt">) {
+async function createplan(data: Omit<Plan, "id" | "createdAt" | "updatedAt">) {
   const response = await http.post(ApiRoutes.plan, data);
   return response.data;
 }
 
-async function updateplan(id: string, data: Partial<plan>) {
+async function updateplan(id: string, data: Partial<Plan>) {
   const response = await http.put(`${ApiRoutes.plan}/${id}`, data);
   return response.data;
 }
@@ -46,4 +40,3 @@ async function deleteplan(id: string) {
 }
 
 export { getPlans, getPlanById, createplan, updateplan, deleteplan };
-export type { plan }; 
