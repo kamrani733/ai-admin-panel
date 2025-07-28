@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Button from "@/components/ui/button";
 import Input from "@/components/ui/input";
 import Image from "next/image";
-import { useLogin } from "@/core/services/hook/auth/useLogin";
+import { useLogin } from "@/core/hook/auth/useLogin";
 
 export default function LoginPage() {
   const [formData, setFormData] = useState({
@@ -24,7 +24,6 @@ export default function LoginPage() {
       ...prev,
       [name]: value,
     }));
-    // Clear error when user starts typing
     if (errors[name as keyof typeof errors]) {
       setErrors((prev) => ({
         ...prev,
@@ -67,25 +66,28 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-gray-50">
-      {/* Login Card */}
+    <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-background dark:bg-background transition-colors">
       <div className="w-full max-w-md">
-        <div className="bg-white rounded-lg shadow-lg p-8">
-          {/* Header */}
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg dark:shadow-gray-900/20 p-8 transition-colors">
           <div className="text-center mb-8">
-            <div className="mx-auto">
+            <div className="mx-auto mb-4">
               <Image
                 src="/faviconAI.png"
                 alt="Brand Icon"
                 width={48}
                 height={48}
+                className="mx-auto"
               />
             </div>
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-white transition-colors">
+              Welcome Back
+            </h1>
+            <p className="text-gray-600 dark:text-gray-400 mt-2 transition-colors">
+              Sign in to your account
+            </p>
           </div>
 
-          {/* Login Form */}
           <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Username Input */}
             <div>
               <Input
                 type="text"
@@ -96,12 +98,11 @@ export default function LoginPage() {
                 value={formData.username}
                 onChange={handleInputChange}
                 error={errors.username}
-                className="w-full px-4 py-3 transition-all duration-200"
+                className="w-full px-4 py-3 transition-all duration-200 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
                 disabled={isLoading}
               />
             </div>
 
-            {/* Password Input */}
             <div>
               <Input
                 type="password"
@@ -112,19 +113,18 @@ export default function LoginPage() {
                 value={formData.password}
                 onChange={handleInputChange}
                 error={errors.password}
-                className="w-full px-4 py-3 transition-all duration-200"
+                className="w-full px-4 py-3 transition-all duration-200 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
                 disabled={isLoading}
               />
             </div>
 
-            {/* Login Button */}
             <Button
               type="submit"
               variant="primary"
               size="lg"
               loading={isLoading}
               disabled={isLoading}
-              className="w-full bg-primary hover:bg-primary-hover text-white font-medium py-3 rounded-lg transition-all duration-200 shadow-primary hover:shadow-primary-hover"
+              className="w-full bg-primary hover:bg-primary-hover text-white font-medium py-3 rounded-lg transition-all duration-200 shadow-primary hover:shadow-primary-hover disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isLoading ? "Signing in..." : "Sign In"}
             </Button>

@@ -1,30 +1,30 @@
 import React from "react";
 import { ChevronRight, Home } from "lucide-react";
 import { cn } from "@/lib/utils";
-import Link from "next/link";
 
 interface BreadcrumbItem {
   label: string;
   href?: string;
   icon?: React.ReactNode;
+  isActive?: boolean;
 }
 
 interface BreadcrumbProps {
   items: BreadcrumbItem[];
   separator?: React.ReactNode;
-  showHome?: boolean;
   homeHref?: string;
   className?: string;
   size?: "sm" | "md" | "lg";
+  showHome?: boolean;
 }
 
 const Breadcrumb: React.FC<BreadcrumbProps> = ({
   items,
-  separator = <ChevronRight className="w-4 h-4" />,
-  showHome = true,
-  homeHref = "/",
+  separator = <ChevronRight className="w-4 h-4 text-gray-400" />,
+  homeHref = "/dashboard",
   className,
   size = "md",
+  showHome = true,
 }) => {
   const sizeStyles = {
     sm: "text-sm",
@@ -33,44 +33,79 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({
   };
 
   const iconSizes = {
-    sm: "w-3 h-3",
-    md: "w-4 h-4",
-    lg: "w-5 h-5",
+    sm: "w-5 h-5",
+    md: "w-6 h-6",
+    lg: "w-7 h-7",
   };
 
-  const allItems = showHome
-    ? [{ label: "Home", href: homeHref, icon: <Home className={iconSizes[size]} /> }, ...items]
-    : items;
+  const paddingStyles = {
+    sm: "px-2 py-1",
+    md: "px-3 py-1.5",
+    lg: "px-4 py-2",
+  };
+
+  const allItems =
+    showHome && items.length > 0
+      ? [
+          {
+            label: "Home",
+            href: homeHref,
+            icon: <Home className={iconSizes[size]} />,
+            isActive: false,
+          },
+          ...items,
+        ]
+      : items;
+
+  if (allItems.length === 0) {
+    return (
+      <nav className={cn("flex items-center", sizeStyles[size], className)}>
+        <div className="flex items-center">
+          <span className="text-gray-500 mr-2">
+            <Home className={iconSizes[size]} />
+          </span>
+          <span
+            className={cn(
+              "rounded-lg font-medium cursor-default",
+              paddingStyles[size],
+              "bg-[#292D32] text-white"
+            )}
+          >
+            Home
+          </span>
+        </div>
+      </nav>
+    );
+  }
 
   return (
-    <nav className={cn("flex items-center space-x-2", sizeStyles[size], className)}>
+    <nav className={cn("flex items-center", sizeStyles[size], className)}>
       {allItems.map((item, index) => (
         <React.Fragment key={index}>
-          <div className="flex items-center space-x-2">
-            {item.icon && (
-              <span className="text-gray-500">{item.icon}</span>
+          <div className="flex items-center">
+            {index === 0 && showHome && (
+              <span className="text-gray-500 mr-2">
+                <Home className={iconSizes[size]} />
+              </span>
             )}
-            {item.href && index < allItems.length - 1 ? (
-              <Link
-                href={item.href}
-                className="text-primary hover:text-primary-hover transition-colors duration-200 hover:underline"
-              >
-                {item.label}
-              </Link>
+
+            {item.href && !item.isActive ? (
+              <span></span>
             ) : (
               <span
                 className={cn(
-                  index === allItems.length - 1
-                    ? "text-foreground font-medium"
-                    : "text-gray-500"
+                  "rounded-3xl font-medium cursor-default",
+                  paddingStyles[size],
+                  item.isActive ? "bg-[#292D32] text-white" : "text-gray-500"
                 )}
               >
                 {item.label}
               </span>
             )}
           </div>
+
           {index < allItems.length - 1 && (
-            <span className="text-gray-400">{separator}</span>
+            <span className="mx-2">{separator}</span>
           )}
         </React.Fragment>
       ))}

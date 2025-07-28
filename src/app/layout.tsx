@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import TanstackQueryProvider from "@/components/partials/providers/tanstack-query-provider";
+import { ThemeProvider } from "@/components/partials/providers/theme-provider";
 import "./globals.css";
 import { Toaster } from "sonner";
 import { Inter } from "next/font/google";
@@ -22,10 +23,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} ${inter.className}`}>
-        <TanstackQueryProvider>{children}</TanstackQueryProvider>
-        <Toaster />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <TanstackQueryProvider>{children}</TanstackQueryProvider>
+          <Toaster richColors duration={2500} />
+        </ThemeProvider>
       </body>
     </html>
   );

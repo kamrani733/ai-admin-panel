@@ -19,10 +19,10 @@ const Skeleton: React.FC<SkeletonProps> = ({
   animation = "pulse",
 }) => {
   const baseStyles = "bg-gray-200";
-  
+
   const animationStyles = {
     pulse: "animate-pulse",
-    wave: "animate-pulse", // You can implement wave animation with custom CSS
+    wave: "animate-pulse",
     none: "",
   };
 
@@ -35,7 +35,9 @@ const Skeleton: React.FC<SkeletonProps> = ({
 
   const style: React.CSSProperties = {
     width: width || (variant === "circular" ? "40px" : "100%"),
-    height: height || (variant === "circular" ? "40px" : variant === "text" ? "1rem" : "20px"),
+    height:
+      height ||
+      (variant === "circular" ? "40px" : variant === "text" ? "1rem" : "20px"),
   };
 
   if (variant === "text" && lines > 1) {
@@ -73,17 +75,20 @@ const Skeleton: React.FC<SkeletonProps> = ({
   );
 };
 
-// Preset skeleton components
-export const SkeletonText: React.FC<Omit<SkeletonProps, "variant">> = (props) => (
-  <Skeleton {...props} variant="text" />
-);
+export const SkeletonText: React.FC<Omit<SkeletonProps, "variant">> = (
+  props
+) => <Skeleton {...props} variant="text" />;
 
-export const SkeletonCircle: React.FC<Omit<SkeletonProps, "variant">> = (props) => (
-  <Skeleton {...props} variant="circular" />
-);
+export const SkeletonCircle: React.FC<Omit<SkeletonProps, "variant">> = (
+  props
+) => <Skeleton {...props} variant="circular" />;
 
-export const SkeletonCard: React.FC<{ className?: string }> = ({ className }) => (
-  <div className={cn("p-4 border border-gray-200 rounded-lg space-y-3", className)}>
+export const SkeletonCard: React.FC<{ className?: string }> = ({
+  className,
+}) => (
+  <div
+    className={cn("p-4 border border-gray-200 rounded-lg space-y-3", className)}
+  >
     <div className="flex items-center space-x-3">
       <SkeletonCircle width={40} height={40} />
       <div className="flex-1 space-y-2">

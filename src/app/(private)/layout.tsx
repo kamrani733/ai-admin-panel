@@ -32,35 +32,43 @@ export default function PrivateLayout({ children }: PrivateLayoutProps) {
     setIsSidebarOpen(!isSidebarOpen);
   };
 
+  const closeSidebar = () => {
+    setIsSidebarOpen(false);
+  };
+
   // Show loading or nothing while checking authentication
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-background dark:bg-background flex items-center justify-center transition-colors">
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto"></div>
-          <p className="mt-2 text-gray-600">Loading...</p>
+          <p className="mt-2 text-foreground dark:text-foreground">
+            Loading...
+          </p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-8">
-      {/* Mobile Overlay */}
+    <div className="min-h-screen bg-background dark:bg-background p-8 transition-colors">
+      {/* Mobile Overlay - بهبود سایه و شفافیت */}
       {isSidebarOpen && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden"
-          onClick={toggleSidebar}
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden transition-all duration-300 ease-in-out"
+          onClick={closeSidebar}
         />
       )}
 
-      {/* Sidebar - Fixed Position */}
+      {/* Sidebar - فقط در موبایل با کلیک نمایش داده می‌شود */}
       <div
-        className={`fixed top-8 left-8 bottom-8 z-50 transform transition-transform duration-300 ease-in-out lg:transform-none ${
-          isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+        className={`fixed top-8 left-8 bottom-8 z-50 transform transition-all duration-300 ease-in-out lg:transform-none ${
+          isSidebarOpen ? "translate-x-0 opacity-100" : "-translate-x-full opacity-0 lg:opacity-100"
         } lg:translate-x-0`}
       >
-        <Sidebar onClose={() => setIsSidebarOpen(false)} />
+        <div className="h-full drop-shadow-2xl lg:drop-shadow-none">
+          <Sidebar onClose={closeSidebar} />
+        </div>
       </div>
 
       {/* Main Content Area */}
@@ -77,8 +85,8 @@ export default function PrivateLayout({ children }: PrivateLayoutProps) {
           />
 
           {/* Main Content */}
-          <main className="p-4 sm:p-6 lg:p-8 overflow-auto mt-4">
-            {children}
+          <main className="p-4 overflow-auto mt-4">
+            <div className="transition-colors">{children}</div>
           </main>
         </div>
       </div>

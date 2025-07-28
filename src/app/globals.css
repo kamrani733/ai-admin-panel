@@ -7,7 +7,7 @@
   --background: #f4f6f8;
   --foreground: #212b36;
 
-  /* Primary Colors */ 
+  /* Primary Colors */
   --primary: #3366ff;
   --primary-hover: #2952cc;
   --primary-light: rgba(51, 102, 255, 0.1);
@@ -20,6 +20,16 @@
   /* Shadow Colors */
   --shadow-primary: rgba(51, 102, 255, 0.24);
   --shadow-primary-hover: rgba(51, 102, 255, 0.32);
+}
+
+.dark {
+  --background: #1a1a1a;
+  --foreground: #ffffff;
+
+  /* Secondary Colors for Dark Mode */
+  --secondary: #2d2d2d;
+  --secondary-hover: #3a3a3a;
+  --secondary-border: #404040;
 }
 
 @theme inline {
@@ -56,4 +66,5 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }

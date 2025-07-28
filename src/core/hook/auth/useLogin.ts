@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation } from "@tanstack/react-query";
-import { Login } from "../../api/auth/login-api";
+import { Login } from "@/core/services/api/auth/login-api";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { LoginRequest, LoginResponse } from "@/core/types/auth.types";
@@ -9,13 +9,15 @@ import { LoginRequest, LoginResponse } from "@/core/types/auth.types";
 export function useLogin() {
   const router = useRouter();
 
-  const { mutate: loginMutation, isPending } = useMutation<LoginResponse, Error, LoginRequest>({
+  const { mutate: loginMutation, isPending } = useMutation<
+    LoginResponse,
+    Error,
+    LoginRequest
+  >({
     mutationFn: ({ username, password }: LoginRequest) =>
       Login({ username, password }),
     onSuccess: (data: LoginResponse) => {
-      // Check if login was successful
       if (data.success && data.data.token) {
-        // Redirect to dashboard on successful login
         router.push("/dashboard");
       } else {
         throw new Error(data.message || "Login failed");

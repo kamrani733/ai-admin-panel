@@ -74,9 +74,7 @@ const FormGroup: React.FC<FormGroupProps> = ({
   return (
     <div
       className={cn(
-        layout === "horizontal"
-          ? "flex items-center space-x-4"
-          : "space-y-2",
+        layout === "horizontal" ? "flex items-center space-x-4" : "space-y-2",
         className
       )}
     >
@@ -122,7 +120,8 @@ const FormControl: React.FC<FormControlProps> = ({
     <div
       className={cn(
         "relative",
-        error && "[&_input]:border-red-500 [&_textarea]:border-red-500 [&_select]:border-red-500",
+        error &&
+          "[&_input]:border-red-500 [&_textarea]:border-red-500 [&_select]:border-red-500",
         className
       )}
     >
@@ -133,21 +132,18 @@ const FormControl: React.FC<FormControlProps> = ({
 
 const FormError: React.FC<FormErrorProps> = ({ children, className }) => {
   return (
-    <p className={cn("text-sm text-red-500 mt-1", className)}>
-      {children}
-    </p>
+    <p className={cn("text-sm text-red-500 mt-1", className)}>{children}</p>
   );
 };
 
-const FormHelperText: React.FC<FormHelperTextProps> = ({ children, className }) => {
+const FormHelperText: React.FC<FormHelperTextProps> = ({
+  children,
+  className,
+}) => {
   return (
-    <p className={cn("text-sm text-gray-500 mt-1", className)}>
-      {children}
-    </p>
+    <p className={cn("text-sm text-gray-500 mt-1", className)}>{children}</p>
   );
 };
-
-// Form Actions Component
 interface FormActionsProps {
   children: React.ReactNode;
   className?: string;
