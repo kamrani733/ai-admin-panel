@@ -2,13 +2,13 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { deleteplan } from "@/core/services/api/plan/plans";
+import { deletePlan } from "@/core/services/api/plan/plans";
 
 export function useDeletePlan(p0: { queryKey: string; }) {
   const queryClient = useQueryClient();
 
   const { mutate: DeletePlanMutation, isPending } = useMutation({
-    mutationFn: (id: string) => deleteplan(id),
+    mutationFn: (id: string) => deletePlan(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["Plans"] });
     },

@@ -13,7 +13,6 @@ interface PlanDetailsProps {
 }
 
 export default function planDetails({ planId }: PlanDetailsProps) {
-  console.log("Im Printt");
   const { plan, isLoading, isError, error } = useGetPlan({ planId });
   const router = useRouter();
 
@@ -82,7 +81,7 @@ export default function planDetails({ planId }: PlanDetailsProps) {
           variant="outline"
           size="sm"
           className="flex items-center gap-2"
-          onClick={() => router.push(`/plan/edit/${planId}`)}
+          onClick={() => router.push(`/plans/edit/${planId}`)}
         >
           <Pencil className="h-4 w-4" /> Edit plan
         </Button>

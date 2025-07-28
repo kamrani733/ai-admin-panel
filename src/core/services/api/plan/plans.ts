@@ -1,6 +1,6 @@
 import http from "@/core/services/interceptor/index.interceptor";
 import { ApiRoutes } from "@/core/services/api-routs";
-import { Plan } from "@/core/types/plan.type";
+import { Plan , CreatePlanData } from "@/core/types/plan.type";
  
 
 async function getPlans({
@@ -25,19 +25,23 @@ async function getPlanById(id: string) {
   return response.data;
 }
 
-async function createplan(data: Omit<Plan, "id" | "createdAt" | "updatedAt">) {
+async function createPlan(data: CreatePlanData): Promise<Plan> {
   const response = await http.post(ApiRoutes.plan, data);
-  return response.data;
+  
+  if (!response.data.success || !response.data.data) {
+    throw new Error(response.data.message || 'Failed to create plan');
+  }
+  
+  return response.data.data;  
 }
-
-async function updateplan(id: string, data: Partial<Plan>) {
+async function updatePlan(id: string, data: Partial<Plan>) {
   const response = await http.put(`${ApiRoutes.plan}/${id}`, data);
   return response.data;
 }
 
-async function deleteplan(id: string) {
+async function deletePlan(id: string) {
   const response = await http.delete(`${ApiRoutes.plan}/${id}`);
   return response.data;
 }
 
-export { getPlans, getPlanById, createplan, updateplan, deleteplan };
+export { getPlans, getPlanById, createPlan, updatePlan, deletePlan };
