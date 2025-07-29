@@ -41,6 +41,13 @@ export const WalletModal: React.FC<WalletModalProps> = ({
     mainAddress: "",
   });
 
+  const [errors, setErrors] = useState({
+    title: "",
+    network: "",
+    mnemonic: "",
+    mainAddress: "",
+  });
+
   const createWalletMutation = useCreateWallet();
   const updateWalletMutation = useUpdateWallet();
 
@@ -63,16 +70,68 @@ export const WalletModal: React.FC<WalletModalProps> = ({
         mainAddress: "",
       });
     }
+    // Clear errors when modal opens/closes
+    setErrors({
+      title: "",
+      network: "",
+      mnemonic: "",
+      mainAddress: "",
+    });
   }, [mode, wallet, isOpen]);
+
+  const validateForm = () => {
+    const newErrors = {
+      title: "",
+      network: "",
+      mnemonic: "",
+      mainAddress: "",
+    };
+
+    let isValid = true;
+
+    if (!formData.title.trim()) {
+      newErrors.title = "Title is required";
+      isValid = false;
+    }
+
+    if (!formData.network.trim()) {
+      newErrors.network = "Network is required";
+      isValid = false;
+    }
+
+    if (!formData.mnemonic.trim()) {
+      newErrors.mnemonic = "Mnemonic is required";
+      isValid = false;
+    }
+
+    if (!formData.mainAddress.trim()) {
+      newErrors.mainAddress = "Main Address is required";
+      isValid = false;
+    }
+
+    setErrors(newErrors);
+    return isValid;
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Validate form before submission
+    if (!validateForm()) {
+      return;
+    }
 
     if (mode === "create") {
       createWalletMutation.mutate(formData, {
         onSuccess: () => {
           onClose();
           setFormData({
+            title: "",
+            network: "",
+            mnemonic: "",
+            mainAddress: "",
+          });
+          setErrors({
             title: "",
             network: "",
             mnemonic: "",
@@ -94,6 +153,10 @@ export const WalletModal: React.FC<WalletModalProps> = ({
 
   const handleInputChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
+    // Clear error when user starts typing
+    if (errors[field as keyof typeof errors]) {
+      setErrors((prev) => ({ ...prev, [field]: "" }));
+    }
   };
 
   return (
@@ -116,7 +179,11 @@ export const WalletModal: React.FC<WalletModalProps> = ({
               onChange={(e) => handleInputChange("title", e.target.value)}
               placeholder="Enter wallet title"
               required
+              className={errors.title ? "border-red-500" : ""}
             />
+            {errors.title && (
+              <p className="text-sm text-red-500">{errors.title}</p>
+            )}
           </div>
 
           <div className="space-y-2">
@@ -128,7 +195,7 @@ export const WalletModal: React.FC<WalletModalProps> = ({
               onValueChange={(value) => handleInputChange("network", value)}
               required
             >
-              <SelectTrigger>
+              <SelectTrigger className={errors.network ? "border-red-500" : ""}>
                 <SelectValue placeholder="Select network" />
               </SelectTrigger>
               <SelectContent>
@@ -139,6 +206,9 @@ export const WalletModal: React.FC<WalletModalProps> = ({
                 ))}
               </SelectContent>
             </Select>
+            {errors.network && (
+              <p className="text-sm text-red-500">{errors.network}</p>
+            )}
           </div>
 
           <div className="space-y-2">
@@ -151,7 +221,11 @@ export const WalletModal: React.FC<WalletModalProps> = ({
               onChange={(e) => handleInputChange("mainAddress", e.target.value)}
               placeholder="Enter main address"
               required
+              className={errors.mainAddress ? "border-red-500" : ""}
             />
+            {errors.mainAddress && (
+              <p className="text-sm text-red-500">{errors.mainAddress}</p>
+            )}
           </div>
 
           <div className="space-y-2">
@@ -165,18 +239,22 @@ export const WalletModal: React.FC<WalletModalProps> = ({
               placeholder="Enter mnemonic phrase"
               rows={3}
               required
+              className={errors.mnemonic ? "border-red-500" : ""}
             />
+            {errors.mnemonic && (
+              <p className="text-sm text-red-500">{errors.mnemonic}</p>
+            )}
           </div>
-        </form>
 
-        <DialogFooter>
-          <Button variant="outline" onClick={onClose} disabled={isLoading}>
-            Cancel
-          </Button>
-          <Button onClick={handleSubmit} loading={isLoading}>
-            {mode === "create" ? "Create Wallet" : "Update Wallet"}
-          </Button>
-        </DialogFooter>
+          <DialogFooter>
+            <Button variant="outline" type="button" onClick={onClose} disabled={isLoading}>
+              Cancel
+            </Button>
+            <Button type="submit" loading={isLoading}>
+              {mode === "create" ? "Create Wallet" : "Update Wallet"}
+            </Button>
+          </DialogFooter>
+        </form>
       </DialogContent>
     </Dialog>
   );
