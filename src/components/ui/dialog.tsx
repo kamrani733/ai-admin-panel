@@ -1,116 +1,199 @@
-import React from "react";
-import { cn } from "@/lib/utils";
+"use client";
+
+import * as React from "react";
+import { XIcon } from "lucide-react";
 
 interface DialogProps {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
   children: React.ReactNode;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }
 
-interface DialogContentProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode;
-}
+const Dialog: React.FC<DialogProps> = ({
+  children,
+  open: controlledOpen,
+  onOpenChange,
+}) => {
+  const [isOpen, setIsOpen] = React.useState(false);
+  const isControlled = controlledOpen !== undefined;
+  const open = isControlled ? controlledOpen : isOpen;
 
-interface DialogHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode;
-}
-
-interface DialogTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
-  children: React.ReactNode;
-}
-
-interface DialogFooterProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode;
-}
-
-const Dialog: React.FC<DialogProps> = ({ open, onOpenChange, children }) => {
-  if (!open) return null;
+  const handleOpenChange = (newOpen: boolean) => {
+    if (isControlled) {
+      onOpenChange?.(newOpen);
+    } else {
+      setIsOpen(newOpen);
+    }
+  };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
-      {/* Backdrop */}
-      <div
-        className="fixed inset-0 bg-black/50 transition-opacity"
-        onClick={() => onOpenChange(false)}
-      />
-      {/* Content */}
-      <div className="relative z-50">{children}</div>
+    <DialogContext.Provider value={{ open, setOpen: handleOpenChange }}>
+      {children}
+    </DialogContext.Provider>
+  );
+};
+
+interface DialogTriggerProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+const DialogTrigger: React.FC<DialogTriggerProps> = ({
+  children,
+  className,
+}) => {
+  const { setOpen } = React.useContext(DialogContext);
+  return (
+    <div className={className} onClick={() => setOpen(true)}>
+      {children}
     </div>
   );
 };
 
-const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
-  ({ className, children, ...props }, ref) => {
-    return (
+interface DialogContentProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+const DialogContent: React.FC<DialogContentProps> = ({
+  children,
+  className,
+}) => {
+  const { open, setOpen } = React.useContext(DialogContext);
+
+  React.useEffect(() => {
+    if (open) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  React.useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [setOpen]);
+
+  if (!open) return null;
+
+  return (
+    <div className="fixed inset-0 z-50">
+      <DialogOverlay />
       <div
-        ref={ref}
-        className={cn(
-          "relative bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 w-full max-w-lg mx-4 max-h-[90vh] overflow-auto transition-colors",
-          className
-        )}
-        {...props}
+        className={`fixed top-1/2 left-1/2 z-50 w-full max-w-[calc(100%-2rem)] sm:max-w-lg bg-white rounded-lg border p-6 shadow-lg transform -translate-x-1/2 -translate-y-1/2 transition-all duration-200 ${
+          open ? "opacity-100 scale-100" : "opacity-0 scale-95"
+        } ${className}`}
       >
         {children}
+        <button
+          className="absolute top-4 right-4 opacity-70 hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 focus:outline-none rounded-xs transition-opacity"
+          onClick={() => setOpen(false)}
+          aria-label="Close"
+        >
+          <XIcon className="size-4" />
+        </button>
       </div>
-    );
-  }
-);
+    </div>
+  );
+};
 
-const DialogHeader = React.forwardRef<HTMLDivElement, DialogHeaderProps>(
-  ({ className, children, ...props }, ref) => {
-    return (
-      <div
-        ref={ref}
-        className={cn(
-          "flex flex-col space-y-1.5 p-6 pb-4 border-b border-gray-200 dark:border-gray-700",
-          className
-        )}
-        {...props}
-      >
-        {children}
-      </div>
-    );
-  }
-);
+const DialogOverlay: React.FC<{ className?: string }> = ({ className }) => {
+  const { setOpen } = React.useContext(DialogContext);
+  return (
+    <div
+      className={`fixed inset-0 z-50 bg-black/50 transition-opacity duration-200 ${
+        className || ""
+      }`}
+      onClick={() => setOpen(false)}
+    />
+  );
+};
 
-const DialogTitle = React.forwardRef<HTMLHeadingElement, DialogTitleProps>(
-  ({ className, children, ...props }, ref) => {
-    return (
-      <h2
-        ref={ref}
-        className={cn(
-          "text-lg font-semibold text-gray-900 dark:text-white transition-colors",
-          className
-        )}
-        {...props}
-      >
-        {children}
-      </h2>
-    );
-  }
-);
+const DialogClose: React.FC<{
+  children: React.ReactNode;
+  className?: string;
+}> = ({ children, className }) => {
+  const { setOpen } = React.useContext(DialogContext);
+  return (
+    <button className={className} onClick={() => setOpen(false)}>
+      {children}
+    </button>
+  );
+};
 
-const DialogFooter = React.forwardRef<HTMLDivElement, DialogFooterProps>(
-  ({ className, children, ...props }, ref) => {
-    return (
-      <div
-        ref={ref}
-        className={cn(
-          "flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 p-6 pt-4 border-t border-gray-200 dark:border-gray-700",
-          className
-        )}
-        {...props}
-      >
-        {children}
-      </div>
-    );
-  }
-);
+const DialogHeader: React.FC<React.ComponentProps<"div">> = ({
+  className,
+  ...props
+}) => {
+  return (
+    <div
+      className={`flex flex-col gap-2 text-center sm:text-left ${
+        className || ""
+      }`}
+      {...props}
+    />
+  );
+};
 
-Dialog.displayName = "Dialog";
-DialogContent.displayName = "DialogContent";
-DialogHeader.displayName = "DialogHeader";
-DialogTitle.displayName = "DialogTitle";
-DialogFooter.displayName = "DialogFooter";
+const DialogFooter: React.FC<React.ComponentProps<"div">> = ({
+  className,
+  ...props
+}) => {
+  return (
+    <div
+      className={`flex flex-col-reverse gap-2 sm:flex-row sm:justify-end ${
+        className || ""
+      }`}
+      {...props}
+    />
+  );
+};
 
-export { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter };
+const DialogTitle: React.FC<React.ComponentProps<"h2">> = ({
+  className,
+  ...props
+}) => {
+  return (
+    <h2
+      className={`text-lg leading-none font-semibold ${className || ""}`}
+      {...props}
+    />
+  );
+};
+
+const DialogDescription: React.FC<React.ComponentProps<"p">> = ({
+  className,
+  ...props
+}) => {
+  return (
+    <p className={`text-sm text-gray-500 ${className || ""}`} {...props} />
+  );
+};
+
+const DialogContext = React.createContext<{
+  open: boolean;
+  setOpen: (open: boolean) => void;
+}>({
+  open: false,
+  setOpen: () => {},
+});
+
+export {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogOverlay,
+  DialogTitle,
+  DialogTrigger,
+};

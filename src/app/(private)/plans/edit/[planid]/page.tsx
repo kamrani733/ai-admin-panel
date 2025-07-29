@@ -1,0 +1,43 @@
+"use client";
+import React from "react";
+import PlanForm from "@/components/features/plan/plan-form";
+import useGetPlan from "@/core/hook/plan/useGetPlan";
+import { Skeleton } from "@/components/ui/skeleton";
+
+interface EditPlanPageProps {
+  params: Promise<{
+    planid: string;
+  }>;
+}
+
+export default function EditPlanPage({ params }: EditPlanPageProps) {
+  const unwrappedParams = React.use(params);
+  const { planid } = unwrappedParams;
+
+  const { plan, isLoading } = useGetPlan({ planId: planid });
+
+  if (isLoading) {
+    return (
+      <div>
+        <div className="space-y-6">
+          <Skeleton className="h-8 w-[200px]" />
+          <Skeleton className="h-10 w-full" />
+          <Skeleton className="h-40 w-full" />
+          <Skeleton className="h-10 w-[100px]" />
+        </div>
+      </div>
+    );
+  }
+
+  if (!plan) {
+    return (
+      <div>
+        <div className="p-4 border rounded-md bg-red-50 text-red-600">
+          Plan not found. It may have been deleted or is unavailable.
+        </div>
+      </div>
+    );
+  }
+
+  return <PlanForm isEditing initialData={plan} />;
+}

@@ -1,196 +1,161 @@
-import React from "react";
-import { cn } from "@/lib/utils";
+"use client";
+import * as React from "react";
+import {
+  Controller,
+  FormProvider,
+  useFormContext,
+  useFormState,
+  type ControllerProps,
+  type FieldPath,
+  type FieldValues,
+} from "react-hook-form";
 
-interface FormProps {
-  children: React.ReactNode;
-  onSubmit?: (e: React.FormEvent) => void;
-  className?: string;
-  layout?: "vertical" | "horizontal";
-  spacing?: "sm" | "md" | "lg";
-}
+const Form = FormProvider;
 
-interface FormGroupProps {
-  children: React.ReactNode;
-  className?: string;
-  layout?: "vertical" | "horizontal";
-}
+type FormFieldContextValue<
+  TFieldValues extends FieldValues = FieldValues,
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>
+> = {
+  name: TName;
+};
 
-interface FormLabelProps {
-  children: React.ReactNode;
-  htmlFor?: string;
-  required?: boolean;
-  className?: string;
-  size?: "sm" | "md" | "lg";
-}
+const FormFieldContext = React.createContext<FormFieldContextValue>(
+  {} as FormFieldContextValue
+);
 
-interface FormControlProps {
-  children: React.ReactNode;
-  className?: string;
-  error?: boolean;
-}
-
-interface FormErrorProps {
-  children: React.ReactNode;
-  className?: string;
-}
-
-interface FormHelperTextProps {
-  children: React.ReactNode;
-  className?: string;
-}
-
-const Form: React.FC<FormProps> = ({
-  children,
-  onSubmit,
-  className,
-  layout = "vertical",
-  spacing = "md",
-}) => {
-  const spacingStyles = {
-    sm: "space-y-3",
-    md: "space-y-4",
-    lg: "space-y-6",
-  };
-
+const FormField = <
+  TFieldValues extends FieldValues = FieldValues,
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>
+>({
+  ...props
+}: ControllerProps<TFieldValues, TName>) => {
   return (
-    <form
-      onSubmit={onSubmit}
-      className={cn(
-        spacingStyles[spacing],
-        layout === "horizontal" && "space-y-0",
-        className
-      )}
-    >
-      {children}
-    </form>
+    <FormFieldContext.Provider value={{ name: props.name }}>
+      <Controller {...props} />
+    </FormFieldContext.Provider>
   );
 };
 
-const FormGroup: React.FC<FormGroupProps> = ({
-  children,
-  className,
-  layout = "vertical",
-}) => {
-  return (
-    <div
-      className={cn(
-        layout === "horizontal" ? "flex items-center space-x-4" : "space-y-2",
-        className
-      )}
-    >
-      {children}
-    </div>
-  );
+type FormItemContextValue = {
+  id: string;
 };
 
-const FormLabel: React.FC<FormLabelProps> = ({
-  children,
-  htmlFor,
-  required = false,
-  className,
-  size = "md",
-}) => {
-  const sizeStyles = {
-    sm: "text-sm",
-    md: "text-base",
-    lg: "text-lg",
+const FormItemContext = React.createContext<FormItemContextValue>(
+  {} as FormItemContextValue
+);
+
+const useFormField = () => {
+  const fieldContext = React.useContext(FormFieldContext);
+  const itemContext = React.useContext(FormItemContext);
+  const { getFieldState } = useFormContext();
+  const formState = useFormState({ name: fieldContext.name });
+  const fieldState = getFieldState(fieldContext.name, formState);
+
+  if (!fieldContext) {
+    throw new Error("useFormField should be used within <FormField>");
+  }
+
+  const { id } = itemContext;
+
+  return {
+    id,
+    name: fieldContext.name,
+    formItemId: `${id}-form-item`,
+    formDescriptionId: `${id}-form-item-description`,
+    formMessageId: `${id}-form-item-message`,
+    ...fieldState,
   };
+};
+
+function FormItem({ className = "", ...props }: React.ComponentProps<"div">) {
+  const id = React.useId();
+
+  return (
+    <FormItemContext.Provider value={{ id }}>
+      <div className={`grid gap-2 ${className}`} {...props} />
+    </FormItemContext.Provider>
+  );
+}
+
+function FormLabel({
+  className = "",
+  ...props
+}: React.ComponentProps<"label">) {
+  const { error, formItemId } = useFormField();
 
   return (
     <label
-      htmlFor={htmlFor}
-      className={cn(
-        "block font-medium text-gray-700",
-        sizeStyles[size],
-        className
-      )}
-    >
-      {children}
-      {required && <span className="text-red-500 ml-1">*</span>}
-    </label>
+      className={`block text-sm font-medium ${
+        error ? "text-red-600" : "text-gray-700"
+      } ${className}`}
+      htmlFor={formItemId}
+      {...props}
+    />
   );
-};
-
-const FormControl: React.FC<FormControlProps> = ({
-  children,
-  className,
-  error = false,
-}) => {
-  return (
-    <div
-      className={cn(
-        "relative",
-        error &&
-          "[&_input]:border-red-500 [&_textarea]:border-red-500 [&_select]:border-red-500",
-        className
-      )}
-    >
-      {children}
-    </div>
-  );
-};
-
-const FormError: React.FC<FormErrorProps> = ({ children, className }) => {
-  return (
-    <p className={cn("text-sm text-red-500 mt-1", className)}>{children}</p>
-  );
-};
-
-const FormHelperText: React.FC<FormHelperTextProps> = ({
-  children,
-  className,
-}) => {
-  return (
-    <p className={cn("text-sm text-gray-500 mt-1", className)}>{children}</p>
-  );
-};
-interface FormActionsProps {
-  children: React.ReactNode;
-  className?: string;
-  align?: "left" | "center" | "right" | "between";
-  spacing?: "sm" | "md" | "lg";
 }
 
-const FormActions: React.FC<FormActionsProps> = ({
-  children,
-  className,
-  align = "right",
-  spacing = "md",
-}) => {
-  const alignStyles = {
-    left: "justify-start",
-    center: "justify-center",
-    right: "justify-end",
-    between: "justify-between",
-  };
+interface FormControlProps {
+  children: React.ReactElement<React.HTMLAttributes<HTMLElement>>;
+}
 
-  const spacingStyles = {
-    sm: "space-x-2",
-    md: "space-x-3",
-    lg: "space-x-4",
-  };
+function FormControl({ children }: FormControlProps) {
+  const { error, formItemId, formDescriptionId, formMessageId } =
+    useFormField();
+
+  return React.cloneElement(children, {
+    id: formItemId,
+    "aria-describedby": !error
+      ? formDescriptionId
+      : `${formDescriptionId} ${formMessageId}`,
+    "aria-invalid": !!error,
+    className: `${children.props.className || ""} ${
+      error ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""
+    }`.trim(),
+    ...children.props,
+  });
+}
+
+function FormDescription({
+  className = "",
+  ...props
+}: React.ComponentProps<"p">) {
+  const { formDescriptionId } = useFormField();
 
   return (
-    <div
-      className={cn(
-        "flex items-center",
-        alignStyles[align],
-        spacingStyles[spacing],
-        className
-      )}
-    >
-      {children}
-    </div>
+    <p
+      id={formDescriptionId}
+      className={`text-sm text-gray-600 ${className}`}
+      {...props}
+    />
   );
-};
+}
+
+function FormMessage({ className = "", ...props }: React.ComponentProps<"p">) {
+  const { error, formMessageId } = useFormField();
+  const body = error ? String(error?.message ?? "") : props.children;
+
+  if (!body) {
+    return null;
+  }
+
+  return (
+    <p
+      id={formMessageId}
+      className={`text-sm text-red-600 ${className}`}
+      {...props}
+    >
+      {body}
+    </p>
+  );
+}
 
 export {
+  useFormField,
   Form,
-  FormGroup,
+  FormItem,
   FormLabel,
   FormControl,
-  FormError,
-  FormHelperText,
-  FormActions,
+  FormDescription,
+  FormMessage,
+  FormField,
 };
-export default Form;

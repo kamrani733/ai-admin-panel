@@ -58,21 +58,18 @@ const Table: React.FC<TableProps> = ({
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
-      <div className="overflow-x-auto">
-        <table
-          className={cn(
-            "w-full",
-            variantStyles[variant],
-            sizeStyles[size],
-            variant === "striped" &&
-              "[&_tbody_tr:nth-child(odd)]:bg-gray-50 dark:[&_tbody_tr:nth-child(odd)]:bg-gray-700/50",
-            className
-          )}
-        >
-          {children}
-        </table>
-      </div>
+    <div className="">
+      <table
+        className={cn(
+          "w-full",
+          variantStyles[variant],
+          sizeStyles[size],
+          variant === "striped" && "[&_tbody_tr:nth-child(odd)]:bg-gray-50",
+          className
+        )}
+      >
+        {children}
+      </table>
     </div>
   );
 };
@@ -104,8 +101,7 @@ const TableRow: React.FC<TableRowProps> = ({
 }) => (
   <tr
     className={cn(
-      hoverable &&
-        "hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors duration-200",
+      hoverable && "hover:bg-gray-50 transition-colors duration-200",
       onClick && "cursor-pointer",
       className
     )}
@@ -168,8 +164,7 @@ const TableHead: React.FC<TableHeadProps> = ({
       className={cn(
         "px-6 py-3 font-medium text-gray-700 dark:text-gray-300 text-sm uppercase tracking-wider",
         alignStyles[align],
-        sortable &&
-          "cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors duration-200",
+        sortable && "cursor-pointer hover:bg-gray-100 transition-colors duration-200",
         className
       )}
       style={{ width }}
