@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import Button from "@/components/ui/button";
 import {
   Form,
   FormControl,
@@ -12,25 +12,33 @@ import {
 import Input from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useCreatePlan } from "@/core/hook/plan/useCreatePlan";
-import { useEditPlan } from "@/core/hook/plan/useEditPlan"; // Fixed import
+import { useEditPlan } from "@/core/hook/plan/useEditPlan";
 import { PlanFormData, Plan } from "@/core/types/plan.type";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft, Loader2, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useForm, useFieldArray, Control } from "react-hook-form";
+import { useForm, useFieldArray } from "react-hook-form";
 import { z } from "zod";
 import { useState } from "react";
 
-// Updated schema to match Plan structure
 const formSchema = z.object({
   title: z.string().min(1, { message: "Title is required" }),
   description: z.string().min(1, { message: "Description is required" }),
-  features: z.array(z.string().min(1, { message: "Feature cannot be empty" })).min(1, { message: "At least one feature is required" }),
-  duration: z.coerce.number().min(1, { message: "Duration must be at least 1" }),
+  features: z
+    .array(z.string().min(1, { message: "Feature cannot be empty" }))
+    .min(1, { message: "At least one feature is required" }),
+  duration: z.coerce
+    .number()
+    .min(1, { message: "Duration must be at least 1" }),
   price: z.coerce.number().min(0, { message: "Price must be 0 or greater" }),
-  chatLimit: z.coerce.number().min(1, { message: "Chat limit must be at least 1" }),
-  vat: z.coerce.number().min(0).max(100, { message: "VAT must be between 0 and 100" }),
+  chatLimit: z.coerce
+    .number()
+    .min(1, { message: "Chat limit must be at least 1" }),
+  vat: z.coerce
+    .number()
+    .min(0)
+    .max(100, { message: "VAT must be between 0 and 100" }),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -59,11 +67,6 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
     },
   });
 
-  const { fields: featureFields, append: appendFeature, remove: removeFeature } = useFieldArray({
-    control: form.control as Control<any>,
-    name: "features",
-  });
-
   const { fields, append, remove } = useFieldArray({
     control: form.control,
     name: "features",
@@ -71,7 +74,7 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
 
   const onSubmit = async (values: FormData) => {
     setIsSubmitting(true);
-    
+
     try {
       if (isEditing && initialData) {
         await editPlan({
@@ -81,9 +84,9 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
       } else {
         await createPlan(values);
       }
-      
+
       setTimeout(() => {
-        router.push("/admin/plans"); // Updated route
+        router.push("/plans"); // Fixed navigation path
       }, 1000);
     } catch (error) {
       console.error("Error submitting form:", error);
@@ -97,8 +100,8 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
   return (
     <div className="space-y-6">
       <div className="flex items-center">
-        <Link href="/admin/plans" className="mr-2">
-          <Button variant="ghost" size="icon">
+        <Link href="/plans" className="mr-2">
+          <Button variant="ghost">
             <ArrowLeft className="h-4 w-4" />
           </Button>
         </Link>
@@ -141,47 +144,55 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
             )}
           />
 
+          {/* Features Section */}
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <FormLabel className="text-base">Features</FormLabel>
+              <FormLabel>Features</FormLabel>
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
-                onClick={() => appendFeature("")}
+                onClick={() => append("")}
+                className="flex items-center gap-2"
               >
-                <Plus className="h-4 w-4 mr-2" />
+                <Plus className="h-4 w-4" />
                 Add Feature
               </Button>
             </div>
             
-            {fields.map((field, index) => (
-              <FormField
-                key={field.id}
-                control={form.control}
-                name={`features.${index}`}
-                render={({ field }) => (
-                  <FormItem>
-                    <div className="flex gap-2">
-                      <FormControl>
-                        <Input placeholder="Feature description" {...field} />
-                      </FormControl>
-                      {fields.length > 1 && (
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => removeFeature(index)}
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
-                      )}
-                    </div>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            ))}
+            <div className="space-y-3">
+              {fields.map((field, index) => (
+                <FormField
+                  key={field.id}
+                  control={form.control}
+                  name={`features.${index}`}
+                  render={({ field: formField }) => (
+                    <FormItem>
+                      <div className="flex items-center gap-2">
+                        <FormControl>
+                          <Input
+                            placeholder={`Feature ${index + 1}`}
+                            {...formField}
+                          />
+                        </FormControl>
+                        {fields.length > 1 && (
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={() => remove(index)}
+                            className="px-2"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        )}
+                      </div>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              ))}
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -196,7 +207,9 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
                       type="number"
                       placeholder="30"
                       {...field}
-                      onChange={(e) => field.onChange(Number(e.target.value) || 0)}
+                      onChange={(e) =>
+                        field.onChange(Number(e.target.value) || 0)
+                      }
                     />
                   </FormControl>
                   <FormMessage />
@@ -216,7 +229,9 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
                       step="0.01"
                       placeholder="0.00"
                       {...field}
-                      onChange={(e) => field.onChange(Number(e.target.value) || 0)}
+                      onChange={(e) =>
+                        field.onChange(Number(e.target.value) || 0)
+                      }
                     />
                   </FormControl>
                   <FormMessage />
@@ -235,7 +250,9 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
                       type="number"
                       placeholder="100"
                       {...field}
-                      onChange={(e) => field.onChange(Number(e.target.value) || 0)}
+                      onChange={(e) =>
+                        field.onChange(Number(e.target.value) || 0)
+                      }
                     />
                   </FormControl>
                   <FormMessage />
@@ -255,7 +272,9 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
                       step="0.01"
                       placeholder="0"
                       {...field}
-                      onChange={(e) => field.onChange(Number(e.target.value) || 0)}
+                      onChange={(e) =>
+                        field.onChange(Number(e.target.value) || 0)
+                      }
                     />
                   </FormControl>
                   <FormMessage />
