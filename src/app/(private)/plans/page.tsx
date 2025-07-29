@@ -1,6 +1,5 @@
 import PlansPage from "@/components/features/plan/plans-page";
 import Button from "@/components/ui/button";
-import { Plus } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 

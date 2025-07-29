@@ -95,7 +95,7 @@ function FormLabel({
 }
 
 interface FormControlProps {
-  children: React.ReactElement<any>;
+  children: React.ReactElement<React.HTMLAttributes<HTMLElement>>;
 }
 
 function FormControl({ children }: FormControlProps) {
@@ -108,10 +108,10 @@ function FormControl({ children }: FormControlProps) {
       ? formDescriptionId
       : `${formDescriptionId} ${formMessageId}`,
     "aria-invalid": !!error,
-    className: `${(children.props as any).className || ""} ${
+    className: `${children.props.className || ""} ${
       error ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""
-    }`,
-    ...(children.props as any),
+    }`.trim(),
+    ...children.props,
   });
 }
 

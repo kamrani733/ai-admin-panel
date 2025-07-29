@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { useForm, useFieldArray, FieldArrayPath } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -8,7 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Loader2, Plus, Trash2 } from "lucide-react";
 
-import { Plan, PlanFormData } from "@/core/types/plan.type";
+import { Plan } from "@/core/types/plan.type";
 import { useCreatePlan } from "@/core/hook/plan/useCreatePlan";
 import { useEditPlan } from "@/core/hook/plan/useEditPlan";
 

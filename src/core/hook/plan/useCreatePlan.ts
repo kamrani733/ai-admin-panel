@@ -63,7 +63,7 @@ export function useCreatePlan() {
       loading: "Creating Plan...",
       success: "Plan Created Successfully!",
 
-      error: (err: any) => {
+      error: (err: Error) => {
         if (isApiError(err)) {
           return err.response.data.message;
         }

@@ -2,10 +2,8 @@
 
 import { ColumnDef } from "@tanstack/react-table";
 import { Plan } from "@/core/types/plan.type";
-import { Tooltip } from "@/components/ui/tooltip";
 import { parseISO, format } from "date-fns";
 import ColumnAction from "./column-action";
-import Link from "next/link";
 
 function formatDate(dateString: string): string {
   try {

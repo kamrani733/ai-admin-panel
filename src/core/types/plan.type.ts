@@ -35,9 +35,9 @@ export interface EditPlanParams {
 }
 
 export interface MutationCallbacks<
-  TData = any,
+  TData = Plan,
   TError = Error,
-  TVariables = any
+  TVariables = CreatePlanData
 > {
   onSuccess?: (data: TData, variables: TVariables) => void;
   onError?: (error: TError, variables: TVariables) => void;
@@ -46,10 +46,10 @@ export interface MutationCallbacks<
     error: TError | null,
     variables: TVariables
   ) => void;
-  onMutate?: (variables: TVariables) => void | Promise<any>;
+  onMutate?: (variables: TVariables) => void | Promise<unknown>;
 }
 
-export interface ApiResponse<T = any> {
+export interface ApiResponse<T = Plan> {
   success: boolean;
   data?: T;
   message?: string;

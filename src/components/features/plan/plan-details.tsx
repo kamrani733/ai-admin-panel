@@ -2,8 +2,7 @@
 
 import Button from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Plan } from "@/core/types/plan.type";
-import useGetPlan from "@/core/hook/plan/useGetplan";
+import useGetPlan from "@/core/hook/plan/useGetPlan";
 import { ArrowLeft, Pencil } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -12,7 +11,7 @@ interface PlanDetailsProps {
   planId: string;
 }
 
-export default function planDetails({ planId }: PlanDetailsProps) {
+export default function PlanDetails({ planId }: PlanDetailsProps) {
   const { plan, isLoading, isError, error } = useGetPlan({ planId });
   const router = useRouter();
 
@@ -39,7 +38,7 @@ export default function planDetails({ planId }: PlanDetailsProps) {
               <ArrowLeft className="h-4 w-4" />
             </Button>
           </Link>
-          <h1 className="font-medium text-lg md:text-xl">plan Not Found</h1>
+          <h1 className="font-medium text-lg md:text-xl">Plan Not Found</h1>
         </div>
         <div className="p-4 border rounded-md bg-red-50 text-red-600">
           Error loading plan: {error?.message || "Unknown error"}
@@ -57,10 +56,10 @@ export default function planDetails({ planId }: PlanDetailsProps) {
               <ArrowLeft className="h-4 w-4" />
             </Button>
           </Link>
-          <h1 className="font-medium text-lg md:text-xl">plan Not Found</h1>
+          <h1 className="font-medium text-lg md:text-xl">Plan Not Found</h1>
         </div>
         <div className="p-4 border rounded-md bg-amber-50 text-amber-600">
-          plan not found. It may have been deleted or is unavailable.
+          Plan not found. It may have been deleted or is unavailable.
         </div>
       </div>
     );

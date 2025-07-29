@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import PlanForm from "@/components/features/plan/plan-form";
-import useGetPlan from "@/core/hook/plan/useGetplan";
+import useGetPlan from "@/core/hook/plan/useGetPlan";
 import { Skeleton } from "@/components/ui/skeleton";
 
 interface EditPlanPageProps {

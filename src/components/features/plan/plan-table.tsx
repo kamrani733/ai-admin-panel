@@ -8,9 +8,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import useGetAllPlans from "@/core/hook/plan/useGetAllPlans";
 import { useQueryClient } from "@tanstack/react-query";
 import { getPlans } from "@/core/services/api/plan/plans";
-import { Plan } from "@/core/types/plan.type";
 import { toast } from "sonner";
+import { Plan } from "@/core/types/plan.type";
 
+ 
 export default function PlanTable() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -32,8 +33,7 @@ export default function PlanTable() {
 
   if (isError) {
     const errorMessage =
-      (error as any)?.response?.data?.message ||
-      "Authentication failed. Please log in again.";
+      (error as Error)?.message || "Authentication failed. Please log in again.";
     toast.error(errorMessage, {
       action: {
         label: "Log In",
@@ -56,7 +56,7 @@ export default function PlanTable() {
         </div>
       ) : plans ? (
         <>
-          <DataTable columns={PlansColumns} data={plans} />
+          <DataTable columns={PlansColumns} data={plans as Plan[]} />
           {totalPlan && totalPlan > perPage && (
             <div className="mt-10 flex justify-center">
               <div className="flex gap-2 items-center">
