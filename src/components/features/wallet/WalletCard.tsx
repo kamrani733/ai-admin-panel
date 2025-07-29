@@ -10,11 +10,13 @@ import {
   Calendar,
   Network,
   Wallet,
+  ExternalLink, // اضافه کردن آیکون جدید
 } from "lucide-react";
 import Button from "@/components/ui/button";
 import { WalletCardProps } from "@/core/types/wallet.types";
 import { toast } from "sonner";
 import { format } from "date-fns";
+import { useRouter } from "next/navigation"; // اضافه کردن router
 
 export default function WalletCard({
   wallet,
@@ -23,6 +25,7 @@ export default function WalletCard({
   onDelete,
 }: WalletCardProps) {
   const [showMnemonic, setShowMnemonic] = useState(false);
+  const router = useRouter(); // اضافه کردن router
 
   const copyToClipboard = async (
     text: string,
@@ -62,6 +65,11 @@ export default function WalletCard({
     return colors[network.toLowerCase()] || colors.default;
   };
 
+  // تابع جدید برای رفتن به صفحه جزئیات
+  const handleViewDetails = () => {
+    router.push(`/wallet/${wallet.id}`);
+  };
+
   return (
     <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 space-y-6 border border-gray-200 dark:border-gray-700">
       {/* Header */}
@@ -87,11 +95,22 @@ export default function WalletCard({
 
         {/* Action Buttons */}
         <div className="flex items-center gap-2">
+          {/* دکمه جدید برای مشاهده جزئیات */}
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleViewDetails}
+            className="text-green-600 hover:text-green-700 hover:bg-green-50 dark:text-green-400 dark:hover:text-green-300 dark:hover:bg-green-900/20"
+            title="View Details"
+          >
+            <ExternalLink className="w-4 h-4" />
+          </Button>
           <Button
             variant="ghost"
             size="sm"
             onClick={() => onEdit?.(wallet)}
             className="text-blue-600 hover:text-blue-700 hover:bg-blue-50 dark:text-blue-400 dark:hover:text-blue-300 dark:hover:bg-blue-900/20"
+            title="Edit Wallet"
           >
             <Edit className="w-4 h-4" />
           </Button>
@@ -100,6 +119,7 @@ export default function WalletCard({
             size="sm"
             onClick={() => onDelete?.(wallet)}
             className="text-red-600 hover:text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:text-red-300 dark:hover:bg-red-900/20"
+            title="Delete Wallet"
           >
             <Trash2 className="w-4 h-4" />
           </Button>

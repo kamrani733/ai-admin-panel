@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Copy, Edit, Trash2, Eye, EyeOff } from "lucide-react";
+import { Copy, Edit, Trash2, Eye, EyeOff, ExternalLink } from "lucide-react";
 import Button from "@/components/ui/button";
 import {
   Table,
@@ -14,6 +14,7 @@ import {
 import { WalletTableProps } from "@/core/types/wallet.types";
 import { format } from "date-fns";
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 export default function WalletTable({
   wallets,
@@ -24,6 +25,7 @@ export default function WalletTable({
   const [showMnemonics, setShowMnemonics] = useState<Record<string, boolean>>(
     {}
   );
+  const router = useRouter();
 
   const formatMnemonic = (mnemonic: string, walletId: string) => {
     if (!showMnemonics[walletId]) {
@@ -67,25 +69,26 @@ export default function WalletTable({
     return colors[network.toLowerCase()] || colors.default;
   };
 
+  const handleViewDetails = (walletId: string) => {
+    router.push(`/admin/wallet/${walletId}`);
+  };
+
   return (
-    <div className="overflow-x-auto">
+    <div className="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="w-[200px]">Title</TableHead>
-            <TableHead className="w-[120px]">Network</TableHead>
-            <TableHead className="w-[300px]">Main Address</TableHead>
-            <TableHead className="w-[250px]">Mnemonic</TableHead>
-            <TableHead className="w-[150px]">Created</TableHead>
-            <TableHead className="w-[120px] text-right">Actions</TableHead>
+            <TableHead>Title</TableHead>
+            <TableHead>Network</TableHead>
+            <TableHead>Main Address</TableHead>
+            <TableHead>Mnemonic</TableHead>
+            <TableHead>Created</TableHead>
+            <TableHead className="text-right">Actions</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {wallets.map((wallet) => (
-            <TableRow
-              key={wallet.id}
-              className="hover:bg-gray-50 dark:hover:bg-gray-700/50"
-            >
+            <TableRow key={wallet.id}>
               <TableCell className="font-medium">
                 <div className="flex flex-col">
                   <span className="text-gray-900 dark:text-white">
@@ -162,12 +165,22 @@ export default function WalletTable({
               </TableCell>
 
               <TableCell className="text-right">
-                <div className="flex items-center justify-end gap-1">
+                <div className="flex items-center justify-end gap-2">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => handleViewDetails(wallet.id)}
+                    className="text-green-600 hover:text-green-700 hover:bg-green-50 dark:text-green-400 dark:hover:text-green-300 dark:hover:bg-green-900/20"
+                    title="View Details"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                  </Button>
                   <Button
                     variant="ghost"
                     size="sm"
                     onClick={() => onEdit?.(wallet)}
-                    className="text-blue-600 hover:text-blue-700 hover:bg-blue-50 dark:text-blue-400 dark:hover:text-blue-300 dark:hover:bg-blue-900/20 p-2"
+                    className="text-blue-600 hover:text-blue-700 hover:bg-blue-50 dark:text-blue-400 dark:hover:text-blue-300 dark:hover:bg-blue-900/20"
+                    title="Edit"
                   >
                     <Edit className="w-4 h-4" />
                   </Button>
@@ -175,7 +188,8 @@ export default function WalletTable({
                     variant="ghost"
                     size="sm"
                     onClick={() => onDelete?.(wallet)}
-                    className="text-red-600 hover:text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:text-red-300 dark:hover:bg-red-900/20 p-2"
+                    className="text-red-600 hover:text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:text-red-300 dark:hover:bg-red-900/20"
+                    title="Delete"
                   >
                     <Trash2 className="w-4 h-4" />
                   </Button>
