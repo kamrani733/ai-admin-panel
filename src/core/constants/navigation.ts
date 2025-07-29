@@ -1,11 +1,4 @@
-import {
-  Home,
-  Users,
-  Tag,
-  User,
-  Wallet,
-  Calendar,
-} from "lucide-react";
+import { Home, Users, Tag, User, Wallet, Calendar } from "lucide-react";
 
 export interface SidebarMenuItem {
   id: number;

@@ -1,6 +1,7 @@
 import React from "react";
 import { ChevronRight, Home } from "lucide-react";
 import { cn } from "@/lib/utils";
+import Link from "next/link";
 
 interface BreadcrumbItem {
   label: string;
@@ -48,7 +49,7 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({
     showHome && items.length > 0
       ? [
           {
-            label: "Home",
+            label: "",
             href: homeHref,
             icon: <Home className={iconSizes[size]} />,
             isActive: false,
@@ -89,9 +90,19 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({
               </span>
             )}
 
-            {item.href && !item.isActive ? (
-              <span></span>
-            ) : (
+            {item.href && !item.isActive && item.label.length > 1 ? (
+              <Link href={item.href}>
+                <span
+                  className={cn(
+                    "rounded-3xl font-medium cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors",
+                    paddingStyles[size],
+                    "text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
+                  )}
+                >
+                  {item.label}
+                </span>
+              </Link>
+            ) : item.label.length > 1 ? (
               <span
                 className={cn(
                   "rounded-3xl font-medium cursor-default",
@@ -101,7 +112,7 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({
               >
                 {item.label}
               </span>
-            )}
+            ) : null}
           </div>
 
           {index < allItems.length - 1 && (

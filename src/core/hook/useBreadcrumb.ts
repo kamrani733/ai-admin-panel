@@ -23,9 +23,15 @@ export const useBreadcrumb = () => {
       currentPath += `/${segment}`;
       const isLast = index === pathSegments.length - 1;
 
-      const label =
-        ROUTE_LABELS[currentPath] ||
-        segment.charAt(0).toUpperCase() + segment.slice(1);
+      let label = ROUTE_LABELS[currentPath];
+
+      if (!label) {
+        if (segment.length > 10 && /^[a-zA-Z0-9]+$/.test(segment)) {
+          label = segment.slice(0, 5) + "...";
+        } else {
+          label = segment.charAt(0).toUpperCase() + segment.slice(1);
+        }
+      }
 
       items.push({
         label,
