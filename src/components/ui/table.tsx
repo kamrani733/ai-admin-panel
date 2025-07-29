@@ -1,5 +1,6 @@
 import React from "react";
 import { cn } from "@/lib/utils";
+import { ChevronUp, ChevronDown, ChevronsUpDown } from "lucide-react";
 
 interface TableProps {
   children: React.ReactNode;
@@ -45,9 +46,9 @@ const Table: React.FC<TableProps> = ({
   size = "md",
 }) => {
   const variantStyles = {
-    default: "border-collapse border border-gray-200",
+    default: "border-collapse border border-gray-200 dark:border-gray-700",
     striped: "border-collapse",
-    bordered: "border-collapse border-2 border-gray-300",
+    bordered: "border-collapse border-2 border-gray-300 dark:border-gray-600",
   };
 
   const sizeStyles = {
@@ -57,30 +58,40 @@ const Table: React.FC<TableProps> = ({
   };
 
   return (
-    <div className="overflow-x-auto">
-      <table
-        className={cn(
-          "w-full",
-          variantStyles[variant],
-          sizeStyles[size],
-          variant === "striped" && "[&_tbody_tr:nth-child(odd)]:bg-gray-50",
-          className
-        )}
-      >
-        {children}
-      </table>
+    <div className="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
+      <div className="overflow-x-auto">
+        <table
+          className={cn(
+            "w-full",
+            variantStyles[variant],
+            sizeStyles[size],
+            variant === "striped" &&
+              "[&_tbody_tr:nth-child(odd)]:bg-gray-50 dark:[&_tbody_tr:nth-child(odd)]:bg-gray-700/50",
+            className
+          )}
+        >
+          {children}
+        </table>
+      </div>
     </div>
   );
 };
 
 const TableHeader: React.FC<TableHeaderProps> = ({ children, className }) => (
-  <thead className={cn("bg-gray-50 border-b border-gray-200", className)}>
+  <thead
+    className={cn(
+      "bg-gray-50 dark:bg-gray-700 border-b border-gray-200 dark:border-gray-600",
+      className
+    )}
+  >
     {children}
   </thead>
 );
 
 const TableBody: React.FC<TableBodyProps> = ({ children, className }) => (
-  <tbody className={cn("divide-y divide-gray-200", className)}>
+  <tbody
+    className={cn("divide-y divide-gray-200 dark:divide-gray-600", className)}
+  >
     {children}
   </tbody>
 );
@@ -93,7 +104,8 @@ const TableRow: React.FC<TableRowProps> = ({
 }) => (
   <tr
     className={cn(
-      hoverable && "hover:bg-gray-50 transition-colors duration-200",
+      hoverable &&
+        "hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors duration-200",
       onClick && "cursor-pointer",
       className
     )}
@@ -118,7 +130,7 @@ const TableCell: React.FC<TableCellProps> = ({
   return (
     <td
       className={cn(
-        "px-4 py-3 border-b border-gray-200",
+        "px-6 py-4 text-gray-900 dark:text-gray-100",
         alignStyles[align],
         className
       )}
@@ -144,12 +156,20 @@ const TableHead: React.FC<TableHeadProps> = ({
     right: "text-right",
   };
 
+  const getSortIcon = () => {
+    if (!sortable) return null;
+    if (sortDirection === "asc") return <ChevronUp className="w-4 h-4" />;
+    if (sortDirection === "desc") return <ChevronDown className="w-4 h-4" />;
+    return <ChevronsUpDown className="w-4 h-4" />;
+  };
+
   return (
     <th
       className={cn(
-        "px-4 py-3 font-medium text-gray-700 border-b border-gray-200",
+        "px-6 py-3 font-medium text-gray-700 dark:text-gray-300 text-sm uppercase tracking-wider",
         alignStyles[align],
-        sortable && "cursor-pointer hover:bg-gray-100 transition-colors duration-200",
+        sortable &&
+          "cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors duration-200",
         className
       )}
       style={{ width }}
@@ -157,11 +177,7 @@ const TableHead: React.FC<TableHeadProps> = ({
     >
       <div className="flex items-center gap-2">
         {children}
-        {sortable && (
-          <span className="text-gray-400">
-            {sortDirection === "asc" ? "↑" : sortDirection === "desc" ? "↓" : "↕"}
-          </span>
-        )}
+        {getSortIcon()}
       </div>
     </th>
   );
