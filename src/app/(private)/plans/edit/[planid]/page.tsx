@@ -18,7 +18,7 @@ export default function EditPlanPage({ params }: EditPlanPageProps) {
 
   if (isLoading) {
     return (
-      <div className="mx-auto w-[80%] py-10 px-6 flex flex-col gap-10 h-screen overflow-scroll no-scrollbar">
+      <div>
         <div className="space-y-6">
           <Skeleton className="h-8 w-[200px]" />
           <Skeleton className="h-10 w-full" />
@@ -31,7 +31,7 @@ export default function EditPlanPage({ params }: EditPlanPageProps) {
 
   if (!plan) {
     return (
-      <div className="mx-auto w-[80%] py-10 px-6 flex flex-col gap-10 h-screen overflow-scroll no-scrollbar">
+      <div>
         <div className="p-4 border rounded-md bg-red-50 text-red-600">
           Plan not found. It may have been deleted or is unavailable.
         </div>
@@ -39,10 +39,5 @@ export default function EditPlanPage({ params }: EditPlanPageProps) {
     );
   }
 
-  return (
-    <div className="mx-auto w-[80%] py-10 px-6 flex flex-col gap-10 h-screen overflow-scroll no-scrollbar">
-      <h1 className="text-3xl">Edit Plan</h1>
-      <PlanForm isEditing initialData={plan} />
-    </div>
-  );
+  return <PlanForm isEditing initialData={plan} />;
 }
