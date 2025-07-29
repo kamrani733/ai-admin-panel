@@ -3,4 +3,5 @@ export const ApiRoutes = {
   google: "/auth/google",
   apple: "/auth/apple",
   plan: "/admin/plan",
+  wallet: "/admin/wallet",
 };
