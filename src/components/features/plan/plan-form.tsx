@@ -18,7 +18,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft, Loader2, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useForm, useFieldArray } from "react-hook-form";
+import { useForm, useFieldArray, FieldArrayPath } from "react-hook-form";
 import { z } from "zod";
 import { useState } from "react";
 
@@ -66,10 +66,9 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
       vat: initialData?.vat || 0,
     },
   });
-
   const { fields, append, remove } = useFieldArray({
     control: form.control,
-    name: "features",
+    name: "features" as FieldArrayPath<FormData>,
   });
 
   const onSubmit = async (values: FormData) => {
@@ -86,7 +85,7 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
       }
 
       setTimeout(() => {
-        router.push("/plans"); // Fixed navigation path
+        router.push("/plans"); 
       }, 1000);
     } catch (error) {
       console.error("Error submitting form:", error);
@@ -159,7 +158,7 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
                 Add Feature
               </Button>
             </div>
-            
+
             <div className="space-y-3">
               {fields.map((field, index) => (
                 <FormField
