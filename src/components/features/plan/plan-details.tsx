@@ -106,18 +106,17 @@ export default function PlanDetails({ planId }: PlanDetailsProps) {
           </Link>
         </div>
         <Button
-          variant="outline"
-          size="sm"
-          icon={<Pencil className="h-4 w-4" />}
           onClick={() => router.push(`/plans/edit/${planId}`)}
-          className="bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700"
+          variant="primary"
+          size="sm"
+          icon={<Pencil className="w-4 h-4" />}
         >
           Edit plan
         </Button>
       </div>
 
       <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-       {plan.title}
+        {plan.title}
       </h1>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
