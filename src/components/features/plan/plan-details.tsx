@@ -2,7 +2,7 @@
 
 import Button from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import useGetPlan from "@/core/hook/plan/useGetPlan";
+import useGetPlan from "@/core/hook/plan/useGetplan";
 import { ArrowLeft, Pencil } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
