@@ -1,8 +1,14 @@
 import React from "react";
 import PlanTable from "./plan-table";
+import PlanHeader from "./plan-header";
 
-const TripsPage = () => {
-  return <PlanTable />;
+const page = () => {
+  return (
+    <div className="">
+      <PlanHeader />
+      <PlanTable />
+    </div>
+  );
 };
 
-export default TripsPage;
+export default page;

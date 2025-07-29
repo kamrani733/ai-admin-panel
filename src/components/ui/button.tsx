@@ -6,6 +6,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "outline" | "ghost";
   size?: "sm" | "md" | "lg";
   loading?: boolean;
+  icon?: React.ReactElement<React.HTMLAttributes<HTMLElement>>;
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -15,6 +16,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       variant = "primary",
       size = "md",
       loading = false,
+      icon,
       children,
       disabled,
       ...props
@@ -49,6 +51,10 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       >
         {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+        {icon && !loading && React.cloneElement(icon, {
+          ...icon.props,
+          className: cn("mr-2 h-4 w-4", icon.props.className)
+        })}
         {children}
       </button>
     );

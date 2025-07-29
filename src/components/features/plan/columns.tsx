@@ -37,7 +37,7 @@ export const PlansColumns: ColumnDef<Plan>[] = [
     },
     cell: ({ row }) => {
       const data = row.original;
-      return <h1 className="text-gray-500 text-center">{data.duration}</h1>;
+      return <h1 className="">{data.duration}</h1>;
     },
   },
   {
@@ -48,7 +48,7 @@ export const PlansColumns: ColumnDef<Plan>[] = [
     cell: ({ row }) => {
       const data = row.original;
       return (
-        <div className="flex justify-center">
+        <div className="flex">
           <span className="">${data.price}</span>
         </div>
       );
@@ -62,7 +62,7 @@ export const PlansColumns: ColumnDef<Plan>[] = [
     cell: ({ row }) => {
       const data = row.original;
       return (
-        <h1 className="text-gray-500 text-center">
+        <h1 className="text-gray-500">
           {formatDate(data.createdAt)}
         </h1>
       );
