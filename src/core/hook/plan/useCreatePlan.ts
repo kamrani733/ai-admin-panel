@@ -3,7 +3,29 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createPlan } from "@/core/services/api/plan/plans";
 import { toast } from "sonner";
-import { CreatePlanData, MutationCallbacks, Plan } from "@/core/types/plan.type";
+import {
+  CreatePlanData,
+  MutationCallbacks,
+  Plan,
+} from "@/core/types/plan.type";
+
+// Helper to check if an error object has the expected API error structure
+// This makes the code cleaner and is a good practice for type safety.
+const isApiError = (
+  error: any
+): error is { response: { data: { message: string } } } => {
+  return (
+    error &&
+    typeof error === "object" &&
+    "response" in error &&
+    error.response &&
+    typeof error.response === "object" &&
+    "data" in error.response &&
+    error.response.data &&
+    typeof error.response.data === "object" &&
+    "message" in error.response.data
+  );
+};
 
 export function useCreatePlan() {
   const queryClient = useQueryClient();
@@ -13,13 +35,14 @@ export function useCreatePlan() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["Plans"] });
     },
+
     onError: (err) => {
-      console.error("Create Plan error:", err);
+      console.error("Detailed Create Plan API Error:", err);
     },
   });
 
   const mutate = (
-    data: CreatePlanData, 
+    data: CreatePlanData,
     callbacks?: MutationCallbacks<Plan, Error, CreatePlanData>
   ) => {
     const planCreatePromise = new Promise<Plan>((resolve, reject) => {
@@ -29,7 +52,6 @@ export function useCreatePlan() {
           resolve(result);
         },
         onError: (error: Error) => {
-          console.error("Create error in promise:", error);
           callbacks?.onError?.(error, data);
           reject(error);
         },
@@ -42,7 +64,14 @@ export function useCreatePlan() {
     toast.promise(planCreatePromise, {
       loading: "Creating Plan...",
       success: "Plan Created Successfully!",
-      error: (err: Error) => `Creation failed: ${err?.message || "Unknown error"}`,
+
+      error: (err: any) => {
+        if (isApiError(err)) {
+          return err.response.data.message;
+        }
+
+        return "An unknown error occurred during creation.";
+      },
     });
 
     return planCreatePromise;

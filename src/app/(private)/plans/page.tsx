@@ -9,7 +9,7 @@ const page = () => {
     <div className="">
       <div className="flex justify-end m-5">
         <Button>
-          <Link href="/plan/create">Add New Plan</Link>
+          <Link href="/plans/create">Add New Plan</Link>
         </Button>
       </div>
       <PlansPage />

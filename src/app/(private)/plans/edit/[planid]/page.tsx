@@ -6,16 +6,16 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 interface EditPlanPageProps {
   params: Promise<{
-    planid: string; // Match the directory name [planid]
+    planid: string;
   }>;
 }
 
 export default function EditPlanPage({ params }: EditPlanPageProps) {
   const unwrappedParams = React.use(params);
-  const { planid } = unwrappedParams; // Extract planid from params
-  
-  const { plan, isLoading } = useGetPlan({ planId: planid }); // Pass as planId to hook
-  
+  const { planid } = unwrappedParams;
+
+  const { plan, isLoading } = useGetPlan({ planId: planid });
+
   if (isLoading) {
     return (
       <div className="mx-auto w-[80%] py-10 px-6 flex flex-col gap-10 h-screen overflow-scroll no-scrollbar">
@@ -28,7 +28,7 @@ export default function EditPlanPage({ params }: EditPlanPageProps) {
       </div>
     );
   }
-  
+
   if (!plan) {
     return (
       <div className="mx-auto w-[80%] py-10 px-6 flex flex-col gap-10 h-screen overflow-scroll no-scrollbar">
@@ -38,14 +38,11 @@ export default function EditPlanPage({ params }: EditPlanPageProps) {
       </div>
     );
   }
-  
+
   return (
     <div className="mx-auto w-[80%] py-10 px-6 flex flex-col gap-10 h-screen overflow-scroll no-scrollbar">
       <h1 className="text-3xl">Edit Plan</h1>
-      <PlanForm
-        isEditing
-        initialData={plan}
-      />
+      <PlanForm isEditing initialData={plan} />
     </div>
   );
 }

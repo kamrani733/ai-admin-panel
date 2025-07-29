@@ -1,5 +1,17 @@
 "use client";
 
+import { useState } from "react";
+import { useForm, useFieldArray, FieldArrayPath } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, Loader2, Plus, Trash2 } from "lucide-react";
+
+import { Plan, PlanFormData } from "@/core/types/plan.type";
+import { useCreatePlan } from "@/core/hook/plan/useCreatePlan";
+import { useEditPlan } from "@/core/hook/plan/useEditPlan";
+
 import Button from "@/components/ui/button";
 import {
   Form,
@@ -11,16 +23,6 @@ import {
 } from "@/components/ui/form";
 import Input from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { useCreatePlan } from "@/core/hook/plan/useCreatePlan";
-import { useEditPlan } from "@/core/hook/plan/useEditPlan";
-import { PlanFormData, Plan } from "@/core/types/plan.type";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, Loader2, Plus, Trash2 } from "lucide-react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useForm, useFieldArray, FieldArrayPath } from "react-hook-form";
-import { z } from "zod";
-import { useState } from "react";
 
 const formSchema = z.object({
   title: z.string().min(1, { message: "Title is required" }),
@@ -35,10 +37,7 @@ const formSchema = z.object({
   chatLimit: z.coerce
     .number()
     .min(1, { message: "Chat limit must be at least 1" }),
-  vat: z.coerce
-    .number()
-    .min(0)
-    .max(100, { message: "VAT must be between 0 and 100" }),
+  vat: z.coerce.number().min(0, { message: "VAT must be between 0 and 100" }),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -50,7 +49,6 @@ type PlanFormProps = {
 
 export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
   const router = useRouter();
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const { mutate: createPlan, isPending: isCreating } = useCreatePlan();
   const { mutate: editPlan, isPending: isUpdating } = useEditPlan();
 
@@ -59,21 +57,20 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
     defaultValues: {
       title: initialData?.title || "",
       description: initialData?.description || "",
-      features: initialData?.features || [""],
+      features: initialData?.features?.length ? initialData.features : [""],
       duration: initialData?.duration || 30,
       price: initialData?.price || 0,
       chatLimit: initialData?.chatLimit || 100,
       vat: initialData?.vat || 0,
     },
   });
+
   const { fields, append, remove } = useFieldArray({
     control: form.control,
     name: "features" as FieldArrayPath<FormData>,
   });
 
   const onSubmit = async (values: FormData) => {
-    setIsSubmitting(true);
-
     try {
       if (isEditing && initialData) {
         await editPlan({
@@ -85,22 +82,20 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
       }
 
       setTimeout(() => {
-        router.push("/plans"); 
-      }, 1000);
+        router.push("/plans");
+      }, 500);
     } catch (error) {
-      console.error("Error submitting form:", error);
-    } finally {
-      setIsSubmitting(false);
+      console.error("Form submission failed:", error);
     }
   };
 
-  const isPending = isCreating || isUpdating || isSubmitting;
+  const isPending = isCreating || isUpdating;
 
   return (
     <div className="space-y-6">
       <div className="flex items-center">
         <Link href="/plans" className="mr-2">
-          <Button variant="ghost">
+          <Button variant="ghost" type="button">
             <ArrowLeft className="h-4 w-4" />
           </Button>
         </Link>
@@ -110,6 +105,8 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
       </div>
 
       <Form {...form}>
+        {/* The `handleSubmit` from react-hook-form will first run validation.
+            If validation passes, it will call our `onSubmit` function. */}
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
           <FormField
             control={form.control}
@@ -118,7 +115,11 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
               <FormItem>
                 <FormLabel>Title</FormLabel>
                 <FormControl>
-                  <Input placeholder="Plan title" {...field} />
+                  <Input
+                    placeholder="Plan title"
+                    {...field}
+                    disabled={isPending}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -136,6 +137,7 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
                     placeholder="Plan description"
                     className="min-h-[100px]"
                     {...field}
+                    disabled={isPending}
                   />
                 </FormControl>
                 <FormMessage />
@@ -143,7 +145,6 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
             )}
           />
 
-          {/* Features Section */}
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <FormLabel>Features</FormLabel>
@@ -153,12 +154,12 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
                 size="sm"
                 onClick={() => append("")}
                 className="flex items-center gap-2"
+                disabled={isPending}
               >
                 <Plus className="h-4 w-4" />
                 Add Feature
               </Button>
             </div>
-
             <div className="space-y-3">
               {fields.map((field, index) => (
                 <FormField
@@ -172,6 +173,7 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
                           <Input
                             placeholder={`Feature ${index + 1}`}
                             {...formField}
+                            disabled={isPending}
                           />
                         </FormControl>
                         {fields.length > 1 && (
@@ -181,6 +183,7 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
                             size="sm"
                             onClick={() => remove(index)}
                             className="px-2"
+                            disabled={isPending}
                           >
                             <Trash2 className="h-4 w-4" />
                           </Button>
@@ -206,16 +209,13 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
                       type="number"
                       placeholder="30"
                       {...field}
-                      onChange={(e) =>
-                        field.onChange(Number(e.target.value) || 0)
-                      }
+                      disabled={isPending}
                     />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
-
             <FormField
               control={form.control}
               name="price"
@@ -228,16 +228,13 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
                       step="0.01"
                       placeholder="0.00"
                       {...field}
-                      onChange={(e) =>
-                        field.onChange(Number(e.target.value) || 0)
-                      }
+                      disabled={isPending}
                     />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
-
             <FormField
               control={form.control}
               name="chatLimit"
@@ -249,16 +246,13 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
                       type="number"
                       placeholder="100"
                       {...field}
-                      onChange={(e) =>
-                        field.onChange(Number(e.target.value) || 0)
-                      }
+                      disabled={isPending}
                     />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
-
             <FormField
               control={form.control}
               name="vat"
@@ -271,9 +265,7 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
                       step="0.01"
                       placeholder="0"
                       {...field}
-                      onChange={(e) =>
-                        field.onChange(Number(e.target.value) || 0)
-                      }
+                      disabled={isPending}
                     />
                   </FormControl>
                   <FormMessage />
