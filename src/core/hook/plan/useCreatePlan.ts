@@ -9,8 +9,6 @@ import {
   Plan,
 } from "@/core/types/plan.type";
 
-// Helper to check if an error object has the expected API error structure
-// This makes the code cleaner and is a good practice for type safety.
 const isApiError = (
   error: any
 ): error is { response: { data: { message: string } } } => {

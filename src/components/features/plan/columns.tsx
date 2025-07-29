@@ -27,13 +27,7 @@ export const PlansColumns: ColumnDef<Plan>[] = [
       const data = row.original;
       return (
         <div>
-          <Tooltip
-            content={data.description || "No description available"}
-            side="top"
-            sideOffset={4}
-          >
-            <span className="cursor-pointer">{data.title}</span>{" "}
-          </Tooltip>
+          <span>{data.title}</span>{" "}
         </div>
       );
     },
@@ -57,9 +51,7 @@ export const PlansColumns: ColumnDef<Plan>[] = [
       const data = row.original;
       return (
         <div className="flex justify-center">
-          <Tooltip content={`VAT: ${data.vat}%`} side="top" sideOffset={4}>
-            <span className="cursor-pointer">${data.price}</span>
-          </Tooltip>
+          <span>${data.price}</span>
         </div>
       );
     },
