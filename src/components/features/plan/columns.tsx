@@ -51,7 +51,7 @@ export const PlansColumns: ColumnDef<Plan>[] = [
       const data = row.original;
       return (
         <div className="flex justify-center">
-          <span>${data.price}</span>
+          <span className="">${data.price}</span>
         </div>
       );
     },

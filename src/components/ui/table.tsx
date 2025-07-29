@@ -94,7 +94,7 @@ const TableRow: React.FC<TableRowProps> = ({
   <tr
     className={cn(
       hoverable && "hover:bg-gray-50 transition-colors duration-200",
-      onClick && "cursor-pointer",
+      onClick,
       className
     )}
     onClick={onClick}
@@ -149,7 +149,7 @@ const TableHead: React.FC<TableHeadProps> = ({
       className={cn(
         "px-4 py-3 font-medium text-gray-700 border-b border-gray-200",
         alignStyles[align],
-        sortable && "cursor-pointer hover:bg-gray-100 transition-colors duration-200",
+        sortable && " hover:bg-gray-100 transition-colors duration-200",
         className
       )}
       style={{ width }}
