@@ -4,33 +4,48 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { deletePlan } from "@/core/services/api/plan/plans";
 
-export function useDeletePlan() {
+type UseDeletePlanOptions = {
+  queryKey: string;
+};
+
+export function useDeletePlan({ queryKey }: UseDeletePlanOptions) {
   const queryClient = useQueryClient();
 
-  const { mutate: DeletePlanMutation, isPending } = useMutation({
+  const { mutate: deletePlanMutation, isPending } = useMutation({
     mutationFn: (id: string) => deletePlan(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["Plans"] });
+      queryClient.invalidateQueries({ queryKey: [queryKey] });
     },
-    onError: (err) => {
-      console.log(err);
+    onError: (err: unknown) => {
+      console.error("Delete Plan Error:", err);
     },
   });
 
   const mutate = (id: string) => {
-    const PlanDeletePromise = new Promise((resolve, reject) => {
-      DeletePlanMutation(id, {
-        onSuccess: (result) => resolve(result),
-        onError: (error) => reject(error),
+    const planDeletePromise = new Promise<void>((resolve, reject) => {
+      deletePlanMutation(id, {
+        onSuccess: (result) => {
+          resolve(result);
+        },
+        onError: (error) => {
+          reject(error);
+        },
       });
     });
 
-    toast.promise(PlanDeletePromise, {
-      loading: "Deleting Plan",
-      success: () => "Plan Deleted Successfully",
-      error: (err) => `Delete failed: ${err.message || "Unknown error"}`,
+    toast.promise(planDeletePromise, {
+      loading: "Deleting Plan...",
+      success: "Plan Deleted Successfully!",
+      error: (err) => {
+        if (err instanceof Error) {
+          return `Delete failed: ${err.message}`;
+        }
+        return "Delete failed: Unknown error";
+      },
     });
+
+    return planDeletePromise;
   };
 
   return { mutate, isPending };
-} 
+}
