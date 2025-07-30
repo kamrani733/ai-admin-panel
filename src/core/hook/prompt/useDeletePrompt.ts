@@ -2,28 +2,28 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { deletePlan } from "@/core/services/api/plan/plans";
+import { deletePrompt } from "@/core/services/api/prompt/prompt";
 
-type UseDeletePlanOptions = {
+type UseDeletePromptOptions = {
   queryKey: string;
 };
 
-export function useDeletePlan({ queryKey }: UseDeletePlanOptions) {
+export function useDeletePrompt({ queryKey }: UseDeletePromptOptions) {
   const queryClient = useQueryClient();
 
-  const { mutate: deletePlanMutation, isPending } = useMutation({
-    mutationFn: (id: string) => deletePlan(id),
+  const { mutate: deletePromptMutation, isPending } = useMutation({
+    mutationFn: (id: string) => deletePrompt(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [queryKey] });
     },
     onError: (err: unknown) => {
-      console.error("Delete Plan Error:", err);
+      console.error("Delete Prompt Error:", err);
     },
   });
 
   const mutate = (id: string) => {
-    const planDeletePromise = new Promise<void>((resolve, reject) => {
-      deletePlanMutation(id, {
+    const PromptDeletePromise = new Promise<void>((resolve, reject) => {
+      deletePromptMutation(id, {
         onSuccess: (result) => {
           resolve(result);
         },
@@ -33,9 +33,9 @@ export function useDeletePlan({ queryKey }: UseDeletePlanOptions) {
       });
     });
 
-    toast.promise(planDeletePromise, {
-      loading: "Deleting Plan...",
-      success: "Plan Deleted Successfully!",
+    toast.promise(PromptDeletePromise, {
+      loading: "Deleting Prompt...",
+      success: "Prompt Deleted Successfully!",
       error: (err) => {
         if (err instanceof Error) {
           return `Delete failed: ${err.message}`;
@@ -44,7 +44,7 @@ export function useDeletePlan({ queryKey }: UseDeletePlanOptions) {
       },
     });
 
-    return planDeletePromise;
+    return PromptDeletePromise;
   };
 
   return { mutate, isPending };

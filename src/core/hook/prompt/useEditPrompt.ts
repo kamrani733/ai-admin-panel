@@ -1,30 +1,30 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { updatePlan } from "@/core/services/api/plan/plans";
+import { updatePrompt } from "@/core/services/api/prompt/prompt";
 import { toast } from "sonner";
-import { EditPlanParams, MutationCallbacks, Plan } from "@/core/types/plan.type";
+import { EditPromptParams, MutationCallbacks, Prompt } from "@/core/types/prompt.type";
 
-export function useEditPlan() {
+export function useEditPrompt() {
   const queryClient = useQueryClient();
 
-  const { mutate: editPlanMutation, isPending } = useMutation({
-    mutationFn: ({ id, data }: EditPlanParams) => updatePlan(id, data),
+  const { mutate: editPromptMutation, isPending } = useMutation({
+    mutationFn: ({ id, data }: EditPromptParams) => updatePrompt(id, data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["Plans"] });
+      queryClient.invalidateQueries({ queryKey: ["Prompts"] });
     },
     onError: (err) => {
-      console.error("Edit plan error:", err);
+      console.error("Edit Prompt error:", err);
     },
   });
 
   const mutate = (
-    params: EditPlanParams, 
-    callbacks?: MutationCallbacks<Plan, Error, EditPlanParams>
+    params: EditPromptParams, 
+    callbacks?: MutationCallbacks<Prompt, Error, EditPromptParams>
   ) => {
-    const planEditPromise = new Promise<Plan>((resolve, reject) => {
-      editPlanMutation(params, {
-        onSuccess: (result: Plan) => {
+    const PromptEditPromise = new Promise<Prompt>((resolve, reject) => {
+      editPromptMutation(params, {
+        onSuccess: (result: Prompt) => {
           callbacks?.onSuccess?.(result, params);
           resolve(result);
         },
@@ -39,13 +39,13 @@ export function useEditPlan() {
       });
     });
 
-    toast.promise(planEditPromise, {
-      loading: "Updating Plan...",
-      success: "Plan Updated Successfully!",
+    toast.promise(PromptEditPromise, {
+      loading: "Updating Prompt...",
+      success: "Prompt Updated Successfully!",
       error: (err: Error) => `Update failed: ${err?.message || "Unknown error"}`,
     });
 
-    return planEditPromise;
+    return PromptEditPromise;
   };
 
   return { mutate, isPending };

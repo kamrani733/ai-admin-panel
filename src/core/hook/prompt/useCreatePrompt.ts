@@ -1,13 +1,13 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { createPlan } from "@/core/services/api/plan/plans";
+import { createPrompt } from "@/core/services/api/prompt/prompt";
 import { toast } from "sonner";
 import {
-  CreatePlanData,
+  CreatePromptData,
   MutationCallbacks,
-  Plan,
-} from "@/core/types/plan.type";
+  Prompt,
+} from "@/core/types/prompt.type";
 
 interface ApiError {
   response?: {
@@ -32,30 +32,30 @@ const isApiError = (error: unknown): error is ApiError => {
   );
 };
 
-export function useCreatePlan() {
+export function useCreatePrompt() {
   const queryClient = useQueryClient();
 
-  const { mutate: createPlanMutation, isPending } = useMutation<
-    Plan,
+  const { mutate: createPromptMutation, isPending } = useMutation<
+    Prompt,
     unknown,
-    CreatePlanData
+    CreatePromptData
   >({
-    mutationFn: (data: CreatePlanData) => createPlan(data),
+    mutationFn: (data: CreatePromptData) => createPrompt(data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["Plans"] });
+      queryClient.invalidateQueries({ queryKey: ["Prompts"] });
     },
     onError: (err) => {
-      console.error("Detailed Create Plan API Error:", err);
+      console.error("Detailed Create Prompt API Error:", err);
     },
   });
 
   const mutate = (
-    data: CreatePlanData,
-    callbacks?: MutationCallbacks<Plan, unknown, CreatePlanData>
+    data: CreatePromptData,
+    callbacks?: MutationCallbacks<Prompt, unknown, CreatePromptData>
   ) => {
-    const planCreatePromise = new Promise<Plan>((resolve, reject) => {
-      createPlanMutation(data, {
-        onSuccess: (result: Plan) => {
+    const PromptCreatePromise = new Promise<Prompt>((resolve, reject) => {
+      createPromptMutation(data, {
+        onSuccess: (result: Prompt) => {
           callbacks?.onSuccess?.(result, data);
           resolve(result);
         },
@@ -69,9 +69,9 @@ export function useCreatePlan() {
       });
     });
 
-    toast.promise(planCreatePromise, {
-      loading: "Creating Plan...",
-      success: "Plan Created Successfully!",
+    toast.promise(PromptCreatePromise, {
+      loading: "Creating Prompt...",
+      success: "Prompt Created Successfully!",
       error: (err: unknown) => {
         if (
           isApiError(err) &&
@@ -83,7 +83,7 @@ export function useCreatePlan() {
       },
     });
 
-    return planCreatePromise;
+    return PromptCreatePromise;
   };
 
   return { mutate, isPending };
