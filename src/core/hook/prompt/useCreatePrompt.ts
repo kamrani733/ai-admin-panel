@@ -3,41 +3,14 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createPrompt } from "@/core/services/api/prompt/prompt";
 import { toast } from "sonner";
-import {
-  CreatePromptData,
-  MutationCallbacks,
-  Prompt,
-} from "@/core/types/prompt.type";
-
-interface ApiError {
-  response?: {
-    data?: {
-      message?: string;
-    };
-  };
-}
-
-const isApiError = (error: unknown): error is ApiError => {
-  return (
-    error !== null &&
-    typeof error === "object" &&
-    "response" in error &&
-    error.response !== null &&
-    typeof error.response === "object" &&
-    "data" in error.response &&
-    error.response.data !== null &&
-    typeof error.response.data === "object" &&
-    "message" in error.response.data &&
-    typeof error.response.data.message === "string"
-  );
-};
+import { CreatePromptData, MutationCallbacks, Prompt } from "@/core/types/prompt.type";
 
 export function useCreatePrompt() {
   const queryClient = useQueryClient();
 
   const { mutate: createPromptMutation, isPending } = useMutation<
     Prompt,
-    unknown,
+    Error,
     CreatePromptData
   >({
     mutationFn: (data: CreatePromptData) => createPrompt(data),
@@ -45,21 +18,21 @@ export function useCreatePrompt() {
       queryClient.invalidateQueries({ queryKey: ["Prompts"] });
     },
     onError: (err) => {
-      console.error("Detailed Create Prompt API Error:", err);
+      console.error("Create Prompt Error:", err);
     },
   });
 
   const mutate = (
     data: CreatePromptData,
-    callbacks?: MutationCallbacks<Prompt, unknown, CreatePromptData>
+    callbacks?: MutationCallbacks<Prompt, Error, CreatePromptData>
   ) => {
-    const PromptCreatePromise = new Promise<Prompt>((resolve, reject) => {
+    const promptCreatePromise = new Promise<Prompt>((resolve, reject) => {
       createPromptMutation(data, {
         onSuccess: (result: Prompt) => {
           callbacks?.onSuccess?.(result, data);
           resolve(result);
         },
-        onError: (error: unknown) => {
+        onError: (error: Error) => {
           callbacks?.onError?.(error, data);
           reject(error);
         },
@@ -69,21 +42,13 @@ export function useCreatePrompt() {
       });
     });
 
-    toast.promise(PromptCreatePromise, {
+    toast.promise(promptCreatePromise, {
       loading: "Creating Prompt...",
       success: "Prompt Created Successfully!",
-      error: (err: unknown) => {
-        if (
-          isApiError(err) &&
-          typeof err.response?.data?.message === "string"
-        ) {
-          return err.response.data.message;
-        }
-        return "An unknown error occurred during creation.";
-      },
+      error: (err: Error) => err.message || "Failed to create prompt",
     });
 
-    return PromptCreatePromise;
+    return promptCreatePromise;
   };
 
   return { mutate, isPending };

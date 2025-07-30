@@ -1,8 +1,8 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
 import { deletePrompt } from "@/core/services/api/prompt/prompt";
+import { toast } from "sonner";
 
 type UseDeletePromptOptions = {
   queryKey: string;
@@ -11,40 +11,39 @@ type UseDeletePromptOptions = {
 export function useDeletePrompt({ queryKey }: UseDeletePromptOptions) {
   const queryClient = useQueryClient();
 
-  const { mutate: deletePromptMutation, isPending } = useMutation({
+  const { mutate: deletePromptMutation, isPending } = useMutation<
+    void,
+    Error,
+    string
+  >({
     mutationFn: (id: string) => deletePrompt(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [queryKey] });
     },
-    onError: (err: unknown) => {
+    onError: (err) => {
       console.error("Delete Prompt Error:", err);
     },
   });
 
   const mutate = (id: string) => {
-    const PromptDeletePromise = new Promise<void>((resolve, reject) => {
+    const promptDeletePromise = new Promise<void>((resolve, reject) => {
       deletePromptMutation(id, {
-        onSuccess: (result) => {
-          resolve(result);
+        onSuccess: () => {
+          resolve();
         },
-        onError: (error) => {
+        onError: (error: Error) => {
           reject(error);
         },
       });
     });
 
-    toast.promise(PromptDeletePromise, {
+    toast.promise(promptDeletePromise, {
       loading: "Deleting Prompt...",
       success: "Prompt Deleted Successfully!",
-      error: (err) => {
-        if (err instanceof Error) {
-          return `Delete failed: ${err.message}`;
-        }
-        return "Delete failed: Unknown error";
-      },
+      error: (err: Error) => err.message || "Failed to delete prompt",
     });
 
-    return PromptDeletePromise;
+    return promptDeletePromise;
   };
 
   return { mutate, isPending };

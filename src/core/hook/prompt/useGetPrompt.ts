@@ -1,25 +1,17 @@
+"use client";
+
 import { useQuery } from "@tanstack/react-query";
 import { getPromptById } from "@/core/services/api/prompt/prompt";
-import { Prompt } from "@/core/types/prompt.type";
+import { PromptResponse } from "@/core/types/prompt.type";
 
-interface ApiResponse {
-  success: boolean;
-  data: Prompt;
-  message: string;
-  code: number;
-}
-
-export default function useGetPrompt({ PromptId }: { PromptId: string }) {
-  console.log("Fetching Prompt with ID:", PromptId);
-  const { data, isLoading, isError, error } = useQuery<ApiResponse>({
-    queryKey: ["Prompt", PromptId],
-    queryFn: () => getPromptById(PromptId),
+export default function useGetPrompt({ promptId }: { promptId: string }) {
+  const { data, isLoading, isError, error } = useQuery<PromptResponse>({
+    queryKey: ["Prompt", promptId],
+    queryFn: () => getPromptById(promptId),
   });
 
-  console.log("API response:", { data, error });
-
   return {
-    Prompt: data?.data,
+    prompt: data?.data,
     isLoading,
     isError,
     error,
