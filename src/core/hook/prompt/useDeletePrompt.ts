@@ -6,11 +6,13 @@ interface UseDeletePromptOptions {
   queryKey: string[];
 }
 
-export const useDeletePrompt = ({ queryKey }: UseDeletePromptOptions = { queryKey: ["Prompts"] }) => {
+export const useDeletePrompt = (
+  { queryKey }: UseDeletePromptOptions = { queryKey: ["Prompts"] }
+) => {
   const queryClient = useQueryClient();
 
   return useMutation<void, Error, string>({
-    mutationFn: (id: string) => deletePrompt({ id }),
+    mutationFn: (id: string) => deletePrompt(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey });
       toast.success("Prompt deleted successfully");
