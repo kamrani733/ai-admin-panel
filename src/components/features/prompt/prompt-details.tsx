@@ -7,22 +7,18 @@ import {
   ArrowLeft,
   Pencil,
   Calendar,
-  DollarSign,
-  MessageSquare,
-  Percent,
-  Clock,
-  FileText,
-  Star,
+  FileText,Clock
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { Parameter, Prompt } from "@/core/types/prompt.type";
 
 interface PromptDetailsProps {
-  PromptId: string;
+  promptId: string;
 }
 
-export default function PromptDetails({ PromptId }: PromptDetailsProps) {
-  const { Prompt, isLoading, isError, error } = useGetPrompt({ PromptId });
+export default function PromptDetails({ promptId }: PromptDetailsProps) {
+  const { prompt, isLoading, isError, error } = useGetPrompt({ promptId });
   const router = useRouter();
 
   if (isLoading) {
@@ -43,7 +39,7 @@ export default function PromptDetails({ PromptId }: PromptDetailsProps) {
     return (
       <div className="space-y-6">
         <div className="flex items-center">
-          <Link href="/Prompts" className="mr-2">
+          <Link href="/prompts" className="mr-2">
             <Button variant="ghost" icon={<ArrowLeft className="h-4 w-4" />}>
               Back
             </Button>
@@ -56,9 +52,9 @@ export default function PromptDetails({ PromptId }: PromptDetailsProps) {
               <FileText className="w-5 h-5 text-red-600 dark:text-red-400" />
             </div>
             <div>
-              <p className="font-medium">Error loading Prompt</p>
+              <p className="font-medium">Error loading prompt</p>
               <p className="text-sm opacity-90">
-                {error?.message || "Unknown error"}
+                {error instanceof Error ? error.message : "Unknown error"}
               </p>
             </div>
           </div>
@@ -67,11 +63,11 @@ export default function PromptDetails({ PromptId }: PromptDetailsProps) {
     );
   }
 
-  if (!Prompt) {
+  if (!prompt) {
     return (
       <div className="space-y-6">
         <div className="flex items-center">
-          <Link href="/Prompts" className="mr-2">
+          <Link href="/prompts" className="mr-2">
             <Button variant="ghost" icon={<ArrowLeft className="h-4 w-4" />}>
               Back
             </Button>
@@ -99,14 +95,14 @@ export default function PromptDetails({ PromptId }: PromptDetailsProps) {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div className="flex items-center">
-          <Link href="/Prompts" className="mr-4">
+          <Link href="/prompts" className="mr-4">
             <Button variant="ghost" icon={<ArrowLeft className="h-4 w-4" />}>
               Back
             </Button>
           </Link>
         </div>
         <Button
-          onClick={() => router.push(`/Prompts/edit/${PromptId}`)}
+          onClick={() => router.push(`/prompts/edit/${promptId}`)}
           variant="primary"
           size="sm"
           icon={<Pencil className="w-4 h-4" />}
@@ -116,94 +112,29 @@ export default function PromptDetails({ PromptId }: PromptDetailsProps) {
       </div>
 
       <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-        {Prompt.title}
+        {prompt.title}
       </h1>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
-          <div className="flex items-center">
-            <div className="p-2 bg-blue-100 dark:bg-blue-900/20 rounded-lg">
-              <DollarSign className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-            </div>
-            <div className="ml-4">
-              <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
-                Price
-              </p>
-              <p className="text-2xl font-bold text-gray-900 dark:text-white">
-                ${Prompt.price.toFixed(2)}
-              </p>
-            </div>
-          </div>
-        </div>
 
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
-          <div className="flex items-center">
-            <div className="p-2 bg-green-100 dark:bg-green-900/20 rounded-lg">
-              <Clock className="w-5 h-5 text-green-600 dark:text-green-400" />
-            </div>
-            <div className="ml-4">
-              <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
-                Duration
-              </p>
-              <p className="text-2xl font-bold text-gray-900 dark:text-white">
-                {Prompt.duration} days
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
-          <div className="flex items-center">
-            <div className="p-2 bg-purple-100 dark:bg-purple-900/20 rounded-lg">
-              <MessageSquare className="w-5 h-5 text-purple-600 dark:text-purple-400" />
-            </div>
-            <div className="ml-4">
-              <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
-                Chat Limit
-              </p>
-              <p className="text-2xl font-bold text-gray-900 dark:text-white">
-                {Prompt.chatLimit}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
-          <div className="flex items-center">
-            <div className="p-2 bg-orange-100 dark:bg-orange-900/20 rounded-lg">
-              <Percent className="w-5 h-5 text-orange-600 dark:text-orange-400" />
-            </div>
-            <div className="ml-4">
-              <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
-                VAT
-              </p>
-              <p className="text-2xl font-bold text-gray-900 dark:text-white">
-                {Prompt.vat}%
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="bg-white dark:bg-gray-800 rounded-lg    shadow-sm">
-        <div className="p-6  bg-gray-50 dark:bg-gray-800/50">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+        <div className="p-6 bg-gray-50 dark:bg-gray-800/50">
           <div className="flex items-center text-sm text-gray-500 dark:text-gray-400 space-x-6">
             <div className="flex items-center">
               <FileText className="w-4 h-4 mr-2" />
-              <span>Prompt ID: {Prompt.id}</span>
+              <span>Prompt ID: {prompt.id}</span>
             </div>
-            {Prompt.createdAt && (
+            {prompt.createdAt && (
               <div className="flex items-center">
                 <Calendar className="w-4 h-4 mr-2" />
                 <span>
-                  Created: {new Date(Prompt.createdAt).toLocaleString()}
+                  Created: {new Date(prompt.createdAt).toLocaleString()}
                 </span>
               </div>
             )}
-            {Prompt.updatedAt && (
+            {prompt.updatedAt && (
               <div className="flex items-center">
                 <Clock className="w-4 h-4 mr-2" />
                 <span>
-                  Updated: {new Date(Prompt.updatedAt).toLocaleString()}
+                  Updated: {new Date(prompt.updatedAt).toLocaleString()}
                 </span>
               </div>
             )}
@@ -218,31 +149,33 @@ export default function PromptDetails({ PromptId }: PromptDetailsProps) {
               </h3>
             </div>
             <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-              {Prompt.description || "No description available"}
+              {prompt.description || "No description available"}
             </p>
           </div>
 
           <div>
             <div className="flex items-center mb-4">
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
-                Features
+                Parameters
               </h3>
             </div>
-            <div className=" ">
-              {Prompt.features && Prompt.features.length > 0 ? (
+            <div>
+              {prompt.parameters && prompt.parameters.length > 0 ? (
                 <ul className="space-y-2">
-                  {Prompt.features.map((feature: string, index: number) => (
+                  {prompt.parameters.map((param: Parameter, index: number) => (
                     <li
                       key={index}
                       className="flex items-start text-gray-700 dark:text-gray-300"
                     >
-                      <span>{feature}</span>
+                      <span>
+                        <strong>{param.name}</strong> (Type: {param.type}, {param.required ? "Required" : "Optional"}): {param.description}
+                      </span>
                     </li>
                   ))}
                 </ul>
               ) : (
                 <p className="text-gray-500 dark:text-gray-400 italic">
-                  No features listed
+                  No parameters listed
                 </p>
               )}
             </div>

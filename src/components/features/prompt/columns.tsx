@@ -10,7 +10,7 @@ function formatDate(dateString: string): string {
     const date = parseISO(dateString);
     return format(date, "MMMM d, yyyy, h:mm a");
   } catch (error) {
-    console.log(error);
+    console.error("Error formatting date:", error);
     return "Invalid Date";
   }
 }
@@ -18,58 +18,65 @@ function formatDate(dateString: string): string {
 export const PromptsColumns: ColumnDef<Prompt>[] = [
   {
     accessorKey: "title",
-    header: () => {
-      return <h1 className="">Prompt Title</h1>;
-    },
+    header: () => <div className="text-left font-semibold">Prompt Title</div>,
     cell: ({ row }) => {
       const data = row.original;
       return (
-        <div>
-          <span>{data.title}</span>{" "}
+        <div className="text-gray-900 dark:text-gray-100">
+          <span>{data.title}</span>
         </div>
       );
     },
   },
   {
-    accessorKey: "duration",
-    header: () => {
-      return <h1 className="text-center">Duration (days)</h1>;
-    },
-    cell: ({ row }) => {
-      const data = row.original;
-      return <h1 className="">{data.duration}</h1>;
-    },
-  },
-  {
-    accessorKey: "price",
-    header: () => {
-      return <h1 className="flex justify-center">Price ($)</h1>;
-    },
+    accessorKey: "description",
+    header: () => <div className="text-left font-semibold">Description</div>,
     cell: ({ row }) => {
       const data = row.original;
       return (
-        <div className="flex">
-          <span className="">${data.price}</span>
+        <div className="text-gray-600 dark:text-gray-400">
+          {data.description || "No description"}
+        </div>
+      );
+    },
+  },
+  {
+    accessorKey: "parameters",
+    header: () => <div className="text-left font-semibold">Parameters</div>,
+    cell: ({ row }) => {
+      const data = row.original;
+      return (
+        <div className="text-gray-600 dark:text-gray-400">
+          {data.parameters && data.parameters.length > 0 ? (
+            <ul className="list-disc list-inside">
+              {data.parameters.map((param, index) => (
+                <li key={index}>
+                  {param.name} (Type: {param.type}, {param.required ? "Required" : "Optional"})
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <span>No parameters</span>
+          )}
         </div>
       );
     },
   },
   {
     accessorKey: "createdAt",
-    header: () => {
-      return <h1 className="text-center">Creation Date</h1>;
-    },
+    header: () => <div className="text-left font-semibold">Creation Date</div>,
     cell: ({ row }) => {
       const data = row.original;
       return (
-        <h1 className="text-gray-500">
+        <div className="text-gray-500 dark:text-gray-400">
           {formatDate(data.createdAt)}
-        </h1>
+        </div>
       );
     },
   },
   {
     id: "actions",
+    header: () => <div className="text-left font-semibold">Actions</div>,
     cell: ({ row }) => <ColumnAction row={row} />,
   },
 ];
