@@ -14,7 +14,7 @@ export default function PromptHeader() {
         </p>
       </div>
       <div className="flex items-center gap-3">
-        <Link href="/Prompts/create">
+        <Link href="/prompts/create">
           <Button
             variant="primary"
             size="sm"

@@ -58,13 +58,11 @@ export default function PlanTable() {
         </div>
 
         <div className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden">
-          <div className="p-6 border-b dark:border-gray-700">
-            <div className="flex items-center justify-between">
-              <Skeleton className="h-8 w-40" />
-              <div className="flex space-x-3">
-                <Skeleton className="h-10 w-32" />
-                <Skeleton className="h-10 w-24" />
-              </div>
+          <div className="flex items-center justify-between">
+            <Skeleton className="h-8 w-40" />
+            <div className="flex space-x-3">
+              <Skeleton className="h-10 w-32" />
+              <Skeleton className="h-10 w-24" />
             </div>
           </div>
           <div className="divide-y dark:divide-gray-700">

@@ -25,7 +25,8 @@ export default function PromptTable() {
   const searchParams = useSearchParams();
   const page = Number(searchParams.get("page")) || 1;
   const perPage = Number(searchParams.get("perPage")) || 8;
-  const { prompts, isLoading, totalPrompts, isError, error } = useGetAllPrompts();
+  const { prompts, isLoading, totalPrompts, isError, error } =
+    useGetAllPrompts();
 
   const queryClient = useQueryClient();
 
@@ -44,44 +45,54 @@ export default function PromptTable() {
   if (isLoading) {
     return (
       <div className="space-y-6">
-        <div className="bg-white dark:bg-gray-800 rounded-lg p-6">
+        {/* Header Skeleton */}
+        <div className="bg-white dark:bg-gray-800 rounded-lg p-6 animate-pulse">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <Skeleton className="h-8 w-8 rounded-lg" />
+              <Skeleton className="h-10 w-10 rounded-lg bg-gray-200 dark:bg-gray-700" />
               <div className="space-y-2">
-                <Skeleton className="h-6 w-32" />
-                <Skeleton className="h-4 w-48" />
+                <Skeleton className="h-6 w-32 bg-gray-200 dark:bg-gray-700" />
+                <Skeleton className="h-4 w-48 bg-gray-200 dark:bg-gray-700" />
               </div>
             </div>
-            <Skeleton className="h-10 w-24" />
+            <Skeleton className="h-10 w-24 bg-gray-200 dark:bg-gray-700" />
           </div>
         </div>
 
-        <div className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden">
-          <div className="p-6 border-b dark:border-gray-700">
-            <div className="flex items-center justify-between">
-              <Skeleton className="h-8 w-40" />
-              <div className="flex space-x-3">
-                <Skeleton className="h-10 w-32" />
-                <Skeleton className="h-10 w-24" />
-              </div>
+        {/* Table Skeleton */}
+        <div className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden animate-pulse">
+          <div className="flex items-center justify-between">
+            <Skeleton className="h-8 w-40 bg-gray-200 dark:bg-gray-700" />
+            <div className="flex space-x-3">
+              <Skeleton className="h-10 w-32 bg-gray-200 dark:bg-gray-700" />
+              <Skeleton className="h-10 w-24 bg-gray-200 dark:bg-gray-700" />
             </div>
           </div>
           <div className="divide-y dark:divide-gray-700">
             {Array.from({ length: perPage }).map((_, index) => (
-              <div key={index} className="p-6 flex items-center space-x-4">
-                <Skeleton className="h-12 w-12 rounded-full" />
+              <div
+                key={index}
+                className="p-6 flex items-center justify-between"
+              >
                 <div className="flex-1 space-y-2">
-                  <Skeleton className="h-5 w-3/4" />
-                  <Skeleton className="h-4 w-1/2" />
+                  <Skeleton className="h-5 w-3/4 bg-gray-200 dark:bg-gray-700" />
+                  <Skeleton className="h-4 w-1/2 bg-gray-200 dark:bg-gray-700" />
                 </div>
-                <div className="flex space-x-2">
-                  <Skeleton className="h-8 w-16" />
-                  <Skeleton className="h-8 w-16" />
-                  <Skeleton className="h-8 w-8" />
-                </div>
+                <Skeleton className="h-8 w-8 bg-gray-200 dark:bg-gray-700 rounded-full" />
               </div>
             ))}
+          </div>
+        </div>
+
+        {/* Pagination Skeleton */}
+        <div className="bg-white dark:bg-gray-800 rounded-lg p-6 animate-pulse">
+          <div className="flex items-center justify-between">
+            <Skeleton className="h-6 w-48 bg-gray-200 dark:bg-gray-700" />
+            <div className="flex items-center space-x-2">
+              <Skeleton className="h-10 w-24 bg-gray-200 dark:bg-gray-700" />
+              <Skeleton className="h-10 w-40 bg-gray-200 dark:bg-gray-700" />
+              <Skeleton className="h-10 w-24 bg-gray-200 dark:bg-gray-700" />
+            </div>
           </div>
         </div>
       </div>
@@ -89,7 +100,10 @@ export default function PromptTable() {
   }
 
   if (isError) {
-    const errorMessage = error instanceof Error ? error.message : "An error occurred while fetching prompts.";
+    const errorMessage =
+      error instanceof Error
+        ? error.message
+        : "An error occurred while fetching prompts.";
 
     toast.error(errorMessage, {
       action: {

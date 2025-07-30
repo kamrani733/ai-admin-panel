@@ -244,7 +244,7 @@ export default function PromptForm({ isEditing, initialData }: PromptFormProps) 
             <div className="px-6">
               <div className="space-y-4">
                 {fields.map((field, index) => (
-                  <div key={field.id} className="space-y-4 border-b pb-4">
+                  <div key={field.id} className="space-y-4 pb-4">
                     <FormField
                       control={form.control}
                       name={`parameters.${index}.name`}
