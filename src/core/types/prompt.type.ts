@@ -1,43 +1,77 @@
+
 export interface Prompt {
   id: string;
   title: string;
   description: string;
-  features: string[];
-  duration: number;
-  price: number;
-  chatLimit: number;
-  vat: number;
+  parameters: Parameter[];
   createdAt: string;
   updatedAt: string;
 }
 
+
+export interface Parameter {
+  name: string;
+  type: number;
+  description: string;
+  required: boolean;
+}
+
+
 export interface CreatePromptData {
   title: string;
   description: string;
-  features: string[];
-  duration: number;
-  price: number;
-  chatLimit: number;
-  vat: number;
+  prompt: string;
+  parameters: Parameter[];
+  visible: boolean;
 }
+
 
 export type PromptFormData = CreatePromptData;
 
-export interface Promptfeatures {
-  id?: string;
-  description: string;
-  enabled?: boolean;
+
+export interface UpdatePromptData {
+  title?: string;
+  description?: string;
+  prompt?: string;
+  parameters?: Parameter[];
+  visible?: boolean;
 }
+
 
 export interface EditPromptParams {
   id: string;
-  data: Partial<CreatePromptData>;
+  data: UpdatePromptData;
 }
+
+
+export interface ApiResponse<T = Prompt | Prompt[]> {
+  success: boolean;
+  data?: T;
+  message?: string;
+  code?: number;
+}
+
+
+export interface PromptResponse extends ApiResponse<Prompt> {
+  success: boolean;
+  data?: Prompt;
+  message?: string;
+  code?: number;
+}
+
+
+export interface PromptsResponse extends ApiResponse<Prompt[]> {
+  success: boolean;
+  data?: Prompt[];
+  message?: string;
+  code?: number;
+}
+
 
 export interface MutationCallbacks<
   TData = Prompt,
   TError = Error,
-  TVariables = CreatePromptData
+  TVariables = CreatePromptData | UpdatePromptData
 > {
   onSuccess?: (data: TData, variables: TVariables) => void;
   onError?: (error: TError, variables: TVariables) => void;
@@ -49,27 +83,13 @@ export interface MutationCallbacks<
   onMutate?: (variables: TVariables) => void | Promise<unknown>;
 }
 
-export interface ApiResponse<T = Prompt> {
-  success: boolean;
-  data?: T;
-  message?: string;
-  code?: number;
-}
-
-export interface PromptResponse extends ApiResponse<Prompt> {
-  success: boolean;
-  data?: Prompt;
-  message?: string;
-  code?: number;
-}
-
-export type UpdatePromptRequest = Partial<CreatePromptData>;
 
 export interface UpdatePromptParams {
   id: string;
 }
 
+
 export interface UpdatePromptAPI {
   params: UpdatePromptParams;
-  body: CreatePromptData;
+  body: UpdatePromptData;
 }
