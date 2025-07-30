@@ -1,20 +1,20 @@
 "use client";
 import React from "react";
-import PlanForm from "@/components/features/plan/plan-form";
-import useGetPlan from "@/core/hook/plan/useGetplan";
+import PromptForm from "@/components/features/prompt/prompt-form";
+import useGetPrompt from "@/core/hook/prompt/useGetPrompt";
 import { Skeleton } from "@/components/ui/skeleton";
 
-interface EditPlanPageProps {
+interface EditPromptPageProps {
   params: Promise<{
-    planid: string;
+    Promptid: string;
   }>;
 }
 
-export default function EditPlanPage({ params }: EditPlanPageProps) {
+export default function EditPromptPage({ params }: EditPromptPageProps) {
   const unwrappedParams = React.use(params);
-  const { planid } = unwrappedParams;
+  const { Promptid } = unwrappedParams;
 
-  const { plan, isLoading } = useGetPlan({ planId: planid });
+  const { Prompt, isLoading } = useGetPrompt({ PromptId: Promptid });
 
   if (isLoading) {
     return (
@@ -29,15 +29,15 @@ export default function EditPlanPage({ params }: EditPlanPageProps) {
     );
   }
 
-  if (!plan) {
+  if (!Prompt) {
     return (
       <div>
         <div className="p-4 border rounded-md bg-red-50 text-red-600">
-          Plan not found. It may have been deleted or is unavailable.
+          Prompt not found. It may have been deleted or is unavailable.
         </div>
       </div>
     );
   }
 
-  return <PlanForm isEditing initialData={plan} />;
+  return <PromptForm isEditing initialData={Prompt} />;
 }

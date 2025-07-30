@@ -1,8 +1,8 @@
 "use client";
 
-import PlanForm from "@/components/features/plan/plan-form";
+import PromptForm from "@/components/features/prompt/prompt-form";
 import React from "react";
 
-export default function CreatePlanPage() {
-  return <PlanForm />;
+export default function CreatePromptPage() {
+  return <PromptForm />;
 }
