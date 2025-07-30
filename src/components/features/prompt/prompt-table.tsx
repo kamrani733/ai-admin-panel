@@ -25,8 +25,7 @@ export default function PromptTable() {
   const searchParams = useSearchParams();
   const page = Number(searchParams.get("page")) || 1;
   const perPage = Number(searchParams.get("perPage")) || 8;
-  const { Prompts, isLoading, totalPrompt, isError, error } =
-    useGetAllPrompts();
+  const { prompts, isLoading, totalPrompts, isError, error } = useGetAllPrompts();
 
   const queryClient = useQueryClient();
 
@@ -40,7 +39,7 @@ export default function PromptTable() {
     router.push(`?${newParams.toString()}`);
   };
 
-  const totalPages = totalPrompt ? Math.ceil(totalPrompt / perPage) : 0;
+  const totalPages = totalPrompts ? Math.ceil(totalPrompts / perPage) : 0;
 
   if (isLoading) {
     return (
@@ -90,9 +89,7 @@ export default function PromptTable() {
   }
 
   if (isError) {
-    const errorMessage =
-      (error as Error)?.message ||
-      "Authentication failed. Please log in again.";
+    const errorMessage = error instanceof Error ? error.message : "An error occurred while fetching prompts.";
 
     toast.error(errorMessage, {
       action: {
@@ -133,7 +130,7 @@ export default function PromptTable() {
     );
   }
 
-  if (!Prompts || Prompts.length === 0) {
+  if (!prompts || prompts.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20">
         <div className="bg-white dark:bg-gray-800 rounded-lg p-8 max-w-md w-full text-center">
@@ -141,14 +138,14 @@ export default function PromptTable() {
             <FileX className="w-8 h-8 text-gray-600 dark:text-gray-400" />
           </div>
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-            No Prompts found
+            No prompts found
           </h3>
           <p className="text-gray-600 dark:text-gray-400 mb-6">
-            There are no matching Prompts to display. Try adjusting your filters
-            or create a new Prompt.
+            There are no matching prompts to display. Try adjusting your filters
+            or create a new prompt.
           </p>
           <button
-            onClick={() => router.push("/Prompts/create")}
+            onClick={() => router.push("/prompts/create")}
             className="flex items-center justify-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors w-full"
           >
             Create New Prompt
@@ -171,9 +168,9 @@ export default function PromptTable() {
                 Prompts Overview
               </h2>
               <p className="text-sm text-gray-600 dark:text-gray-400">
-                {totalPrompt
-                  ? `${totalPrompt} total Prompts`
-                  : "Manage your subscription Prompts"}
+                {totalPrompts
+                  ? `${totalPrompts} total prompts`
+                  : "Manage your prompts"}
               </p>
             </div>
           </div>
@@ -187,15 +184,15 @@ export default function PromptTable() {
       </div>
 
       <div className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden">
-        <DataTable columns={PromptsColumns} data={Prompts as Prompt[]} />
+        <DataTable columns={PromptsColumns} data={prompts as Prompt[]} />
       </div>
 
-      {totalPrompt && totalPrompt > perPage && (
+      {totalPrompts && totalPrompts > perPage && (
         <div className="bg-white dark:bg-gray-800 rounded-lg p-6">
           <div className="flex items-center justify-between">
             <div className="text-sm text-gray-600 dark:text-gray-400">
               Showing {(page - 1) * perPage + 1} to{" "}
-              {Math.min(page * perPage, totalPrompt)} of {totalPrompt} Prompts
+              {Math.min(page * perPage, totalPrompts)} of {totalPrompts} prompts
             </div>
 
             <div className="flex items-center space-x-2">
