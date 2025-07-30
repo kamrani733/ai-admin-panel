@@ -2,7 +2,7 @@
 
 import Button from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import useGetPlan from "@/core/hook/plan/useGetplan";
+import useGetPrompt from "@/core/hook/prompt/useGetPrompt";
 import {
   ArrowLeft,
   Pencil,
@@ -17,12 +17,12 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-interface PlanDetailsProps {
-  planId: string;
+interface PromptDetailsProps {
+  PromptId: string;
 }
 
-export default function PlanDetails({ planId }: PlanDetailsProps) {
-  const { plan, isLoading, isError, error } = useGetPlan({ planId });
+export default function PromptDetails({ PromptId }: PromptDetailsProps) {
+  const { Prompt, isLoading, isError, error } = useGetPrompt({ PromptId });
   const router = useRouter();
 
   if (isLoading) {
@@ -43,12 +43,12 @@ export default function PlanDetails({ planId }: PlanDetailsProps) {
     return (
       <div className="space-y-6">
         <div className="flex items-center">
-          <Link href="/plans" className="mr-2">
+          <Link href="/Prompts" className="mr-2">
             <Button variant="ghost" icon={<ArrowLeft className="h-4 w-4" />}>
               Back
             </Button>
           </Link>
-          <h1 className="font-medium text-lg md:text-xl">Plan Not Found</h1>
+          <h1 className="font-medium text-lg md:text-xl">Prompt Not Found</h1>
         </div>
         <div className="p-4 border rounded-lg bg-red-50 dark:bg-red-900/10 text-red-600 dark:text-red-400 border-red-200 dark:border-red-800">
           <div className="flex items-center">
@@ -56,7 +56,7 @@ export default function PlanDetails({ planId }: PlanDetailsProps) {
               <FileText className="w-5 h-5 text-red-600 dark:text-red-400" />
             </div>
             <div>
-              <p className="font-medium">Error loading plan</p>
+              <p className="font-medium">Error loading Prompt</p>
               <p className="text-sm opacity-90">
                 {error?.message || "Unknown error"}
               </p>
@@ -67,16 +67,16 @@ export default function PlanDetails({ planId }: PlanDetailsProps) {
     );
   }
 
-  if (!plan) {
+  if (!Prompt) {
     return (
       <div className="space-y-6">
         <div className="flex items-center">
-          <Link href="/plans" className="mr-2">
+          <Link href="/Prompts" className="mr-2">
             <Button variant="ghost" icon={<ArrowLeft className="h-4 w-4" />}>
               Back
             </Button>
           </Link>
-          <h1 className="font-medium text-lg md:text-xl">Plan Not Found</h1>
+          <h1 className="font-medium text-lg md:text-xl">Prompt Not Found</h1>
         </div>
         <div className="p-4 border rounded-lg bg-amber-50 dark:bg-amber-900/10 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-800">
           <div className="flex items-center">
@@ -84,7 +84,7 @@ export default function PlanDetails({ planId }: PlanDetailsProps) {
               <FileText className="w-5 h-5 text-amber-600 dark:text-amber-400" />
             </div>
             <div>
-              <p className="font-medium">Plan not found</p>
+              <p className="font-medium">Prompt not found</p>
               <p className="text-sm opacity-90">
                 It may have been deleted or is unavailable.
               </p>
@@ -99,24 +99,24 @@ export default function PlanDetails({ planId }: PlanDetailsProps) {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div className="flex items-center">
-          <Link href="/plans" className="mr-4">
+          <Link href="/Prompts" className="mr-4">
             <Button variant="ghost" icon={<ArrowLeft className="h-4 w-4" />}>
               Back
             </Button>
           </Link>
         </div>
         <Button
-          onClick={() => router.push(`/plans/edit/${planId}`)}
+          onClick={() => router.push(`/Prompts/edit/${PromptId}`)}
           variant="primary"
           size="sm"
           icon={<Pencil className="w-4 h-4" />}
         >
-          Edit plan
+          Edit Prompt
         </Button>
       </div>
 
       <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-        {plan.title}
+        {Prompt.title}
       </h1>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
@@ -129,7 +129,7 @@ export default function PlanDetails({ planId }: PlanDetailsProps) {
                 Price
               </p>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">
-                ${plan.price.toFixed(2)}
+                ${Prompt.price.toFixed(2)}
               </p>
             </div>
           </div>
@@ -145,7 +145,7 @@ export default function PlanDetails({ planId }: PlanDetailsProps) {
                 Duration
               </p>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">
-                {plan.duration} days
+                {Prompt.duration} days
               </p>
             </div>
           </div>
@@ -161,7 +161,7 @@ export default function PlanDetails({ planId }: PlanDetailsProps) {
                 Chat Limit
               </p>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">
-                {plan.chatLimit}
+                {Prompt.chatLimit}
               </p>
             </div>
           </div>
@@ -177,7 +177,7 @@ export default function PlanDetails({ planId }: PlanDetailsProps) {
                 VAT
               </p>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">
-                {plan.vat}%
+                {Prompt.vat}%
               </p>
             </div>
           </div>
@@ -189,21 +189,21 @@ export default function PlanDetails({ planId }: PlanDetailsProps) {
           <div className="flex items-center text-sm text-gray-500 dark:text-gray-400 space-x-6">
             <div className="flex items-center">
               <FileText className="w-4 h-4 mr-2" />
-              <span>Plan ID: {plan.id}</span>
+              <span>Prompt ID: {Prompt.id}</span>
             </div>
-            {plan.createdAt && (
+            {Prompt.createdAt && (
               <div className="flex items-center">
                 <Calendar className="w-4 h-4 mr-2" />
                 <span>
-                  Created: {new Date(plan.createdAt).toLocaleString()}
+                  Created: {new Date(Prompt.createdAt).toLocaleString()}
                 </span>
               </div>
             )}
-            {plan.updatedAt && (
+            {Prompt.updatedAt && (
               <div className="flex items-center">
                 <Clock className="w-4 h-4 mr-2" />
                 <span>
-                  Updated: {new Date(plan.updatedAt).toLocaleString()}
+                  Updated: {new Date(Prompt.updatedAt).toLocaleString()}
                 </span>
               </div>
             )}
@@ -218,7 +218,7 @@ export default function PlanDetails({ planId }: PlanDetailsProps) {
               </h3>
             </div>
             <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-              {plan.description || "No description available"}
+              {Prompt.description || "No description available"}
             </p>
           </div>
 
@@ -229,9 +229,9 @@ export default function PlanDetails({ planId }: PlanDetailsProps) {
               </h3>
             </div>
             <div className=" ">
-              {plan.features && plan.features.length > 0 ? (
+              {Prompt.features && Prompt.features.length > 0 ? (
                 <ul className="space-y-2">
-                  {plan.features.map((feature: string, index: number) => (
+                  {Prompt.features.map((feature: string, index: number) => (
                     <li
                       key={index}
                       className="flex items-start text-gray-700 dark:text-gray-300"

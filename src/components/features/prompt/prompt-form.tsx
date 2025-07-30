@@ -20,9 +20,9 @@ import {
   Type,
 } from "lucide-react";
 
-import { Plan } from "@/core/types/plan.type";
-import { useCreatePlan } from "@/core/hook/plan/useCreatePlan";
-import { useEditPlan } from "@/core/hook/plan/useEditPlan";
+import { Prompt } from "@/core/types/prompt.type";
+import { useCreatePrompt } from "@/core/hook/prompt/useCreatePrompt";
+import { useEditPrompt } from "@/core/hook/prompt/useEditPrompt";
 
 import Button from "@/components/ui/button";
 import {
@@ -54,15 +54,15 @@ const formSchema = z.object({
 
 type FormData = z.infer<typeof formSchema>;
 
-type PlanFormProps = {
+type PromptFormProps = {
   isEditing?: boolean;
-  initialData?: Plan;
+  initialData?: Prompt;
 };
 
-export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
+export default function PromptForm({ isEditing, initialData }: PromptFormProps) {
   const router = useRouter();
-  const { mutate: createPlan, isPending: isCreating } = useCreatePlan();
-  const { mutate: editPlan, isPending: isUpdating } = useEditPlan();
+  const { mutate: createPrompt, isPending: isCreating } = useCreatePrompt();
+  const { mutate: editPrompt, isPending: isUpdating } = useEditPrompt();
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -85,16 +85,16 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
   const onSubmit = async (values: FormData) => {
     try {
       if (isEditing && initialData) {
-        await editPlan({
+        await editPrompt({
           id: initialData.id,
           data: values,
         });
       } else {
-        await createPlan(values);
+        await createPrompt(values);
       }
 
       setTimeout(() => {
-        router.push("/plans");
+        router.push("/Prompts");
       }, 500);
     } catch (error) {
       console.error("Form submission failed:", error);
@@ -108,12 +108,12 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
       <div>
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
-            {isEditing ? "Edit Plan" : "Create New Plan"}
+            {isEditing ? "Edit Prompt" : "Create New Prompt"}
           </h1>
           <p className="text-gray-600 dark:text-gray-400 mt-1">
             {isEditing
-              ? "Update your plan details"
-              : "Set up a new subscription plan"}
+              ? "Update your Prompt details"
+              : "Set up a new subscription Prompt"}
           </p>
         </div>
 
@@ -134,11 +134,11 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel className="text-sm font-medium mt-5 text-gray-700 dark:text-gray-300">
-                        Plan Title
+                        Prompt Title
                       </FormLabel>
                       <FormControl>
                         <Input
-                          placeholder="Enter a descriptive plan title"
+                          placeholder="Enter a descriptive Prompt title"
                           {...field}
                           disabled={isPending}
                           className="h-11 bg-gray-50 dark:bg-gray-700 border-gray-200 dark:border-gray-600 focus:border-blue-500 dark:focus:border-blue-400"
@@ -159,7 +159,7 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
                       </FormLabel>
                       <FormControl>
                         <Textarea
-                          placeholder="Describe what this plan offers to customers"
+                          placeholder="Describe what this Prompt offers to customers"
                           className="min-h-[120px] bg-gray-50 dark:bg-gray-700 border-gray-200 dark:border-gray-600 focus:border-blue-500 dark:focus:border-blue-400 resize-none"
                           {...field}
                           disabled={isPending}
@@ -176,10 +176,10 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
                   <div className="flex items-center">
                     <div>
                       <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
-                        Plan Features
+                        Prompt Features
                       </h2>
                       <p className="text-sm text-gray-600 mb-5 dark:text-gray-400">
-                        Add the key features and benefits of this plan
+                        Add the key features and benefits of this Prompt
                       </p>
                     </div>
                   </div>
@@ -214,7 +214,7 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
                                 <Input
                                   placeholder={`Feature ${
                                     index + 1
-                                  } - What does this plan include?`}
+                                  } - What does this Prompt include?`}
                                   {...formField}
                                   disabled={isPending}
                                   className="h-11 bg-gray-50 dark:bg-gray-700 border-gray-200 dark:border-gray-600 focus:border-yellow-500 dark:focus:border-yellow-400"
@@ -249,7 +249,7 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
                       Pricing & Configuration
                     </h2>
                     <p className="text-sm text-gray-600 dark:text-gray-400">
-                      Set the pricing and limits for this plan
+                      Set the pricing and limits for this Prompt
                     </p>
                   </div>
                 </div>
@@ -370,12 +370,12 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-lg font-medium text-gray-900 dark:text-white">
-                    Ready to {isEditing ? "update" : "create"} your plan?
+                    Ready to {isEditing ? "update" : "create"} your Prompt?
                   </h3>
                   <p className="text-sm text-gray-600 dark:text-gray-400">
                     {isEditing
                       ? "Your changes will be saved and applied immediately."
-                      : "Your new plan will be available for customers to subscribe to."}
+                      : "Your new Prompt will be available for customers to subscribe to."}
                   </p>
                 </div>
                 <Button
@@ -388,7 +388,7 @@ export default function PlanForm({ isEditing, initialData }: PlanFormProps) {
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                   )}
                   {!isPending && <Save className="mr-2 h-4 w-4" />}
-                  {isEditing ? "Update Plan" : "Create Plan"}
+                  {isEditing ? "Update Prompt" : "Create Prompt"}
                 </Button>
               </div>
             </div>

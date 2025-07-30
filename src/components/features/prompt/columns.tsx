@@ -1,7 +1,7 @@
 "use client";
 
 import { ColumnDef } from "@tanstack/react-table";
-import { Plan } from "@/core/types/plan.type";
+import { Prompt } from "@/core/types/prompt.type";
 import { parseISO, format } from "date-fns";
 import ColumnAction from "./column-action";
 
@@ -15,11 +15,11 @@ function formatDate(dateString: string): string {
   }
 }
 
-export const PlansColumns: ColumnDef<Plan>[] = [
+export const PromptsColumns: ColumnDef<Prompt>[] = [
   {
     accessorKey: "title",
     header: () => {
-      return <h1 className="">Plan Title</h1>;
+      return <h1 className="">Prompt Title</h1>;
     },
     cell: ({ row }) => {
       const data = row.original;

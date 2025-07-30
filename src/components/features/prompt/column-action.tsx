@@ -16,28 +16,28 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useDeletePlan } from "@/core/hook/plan/useDeletePlan";
-import { Plan } from "@/core/types/plan.type";
+import { useDeletePrompt } from "@/core/hook/prompt/useDeletePrompt";
+import { Prompt } from "@/core/types/prompt.type";
 import { Row } from "@tanstack/react-table";
 import { MoreHorizontal } from "lucide-react";
 import { useRouter } from "next/navigation";
 
-const ColumnAction = ({ row }: { row: Row<Plan> }) => {
+const ColumnAction = ({ row }: { row: Row<Prompt> }) => {
   const router = useRouter();
   const data = row.original;
   const [open, setOpen] = React.useState(false);
   const [openDrop, setOpenDrop] = React.useState(false);
-  const { isPending, mutate: DeletePlan } = useDeletePlan({
-    queryKey: "plans",
+  const { isPending, mutate: DeletePrompt } = useDeletePrompt({
+    queryKey: "Prompts",
   });
 
   const handleViewDetail = () => {
-  router.push(`/plans/${data.id}`); 
+  router.push(`/Prompts/${data.id}`); 
     setOpenDrop(false);
   };
 
   const deleteHandler = () => {
-    DeletePlan(data.id);
+    DeletePrompt(data.id);
     setOpen(false);
     setOpenDrop(false);
   };
@@ -58,14 +58,14 @@ const ColumnAction = ({ row }: { row: Row<Plan> }) => {
           <DropdownMenuItem
             onSelect={() => navigator.clipboard.writeText(data.id)}
           >
-            Copy Plan ID
+            Copy Prompt ID
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={handleViewDetail}>
             View Detail
           </DropdownMenuItem>
           <DropdownMenuItem variant="destructive" onSelect={handleDeleteClick}>
-            Delete Plan
+            Delete Prompt
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -74,12 +74,12 @@ const ColumnAction = ({ row }: { row: Row<Plan> }) => {
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
             <DialogTitle className="text-red-600 text-[22px]">
-              Delete Plan
+              Delete Prompt
             </DialogTitle>
             <DialogDescription className="text-[16px]">
               Are you sure you want to
               <span className="text-red-600 font-extrabold"> delete </span>
-              the Plan with
+              the Prompt with
               <span className="font-bold"> {data.id} </span> ID?
             </DialogDescription>
           </DialogHeader>

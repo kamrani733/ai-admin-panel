@@ -1,12 +1,12 @@
 import React from "react";
-import PlanTable from "./prompt-table";
-import PlanHeader from "./prompt-header";
+import PromptTable from "./prompt-table";
+import PromptHeader from "./prompt-header";
 
 const page = () => {
   return (
     <div className="">
-      <PlanHeader />
-      <PlanTable />
+      <PromptHeader />
+      <PromptTable />
     </div>
   );
 };

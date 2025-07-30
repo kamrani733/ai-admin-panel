@@ -2,14 +2,14 @@
 
 import * as React from "react";
 import { DataTable } from "@/components/ui/data-table";
-import { PlansColumns } from "./columns";
+import { PromptsColumns } from "./columns";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
-import useGetAllPlans from "@/core/hook/plan/useGetAllPlans";
+import useGetAllPrompts from "@/core/hook/prompt/useGetAllPrompt";
 import { useQueryClient } from "@tanstack/react-query";
-import { getPlans } from "@/core/services/api/plan/plans";
+import { getPrompts } from "@/core/services/api/prompt/prompt";
 import { toast } from "sonner";
-import { Plan } from "@/core/types/plan.type";
+import { Prompt } from "@/core/types/prompt.type";
 import {
   ChevronLeft,
   ChevronRight,
@@ -20,26 +20,27 @@ import {
   RefreshCw,
 } from "lucide-react";
 
-export default function PlanTable() {
+export default function PromptTable() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = Number(searchParams.get("page")) || 1;
   const perPage = Number(searchParams.get("perPage")) || 8;
-  const { plans, isLoading, totalPlan, isError, error } = useGetAllPlans();
+  const { Prompts, isLoading, totalPrompt, isError, error } =
+    useGetAllPrompts();
 
   const queryClient = useQueryClient();
 
   const prefetchPage = async (nextPage: number) => {
     await queryClient.prefetchQuery({
-      queryKey: ["plans", nextPage, perPage],
-      queryFn: () => getPlans({ page: nextPage, perPage }),
+      queryKey: ["Prompts", nextPage, perPage],
+      queryFn: () => getPrompts({ page: nextPage, perPage }),
     });
     const newParams = new URLSearchParams(searchParams.toString());
     newParams.set("page", nextPage.toString());
     router.push(`?${newParams.toString()}`);
   };
 
-  const totalPages = totalPlan ? Math.ceil(totalPlan / perPage) : 0;
+  const totalPages = totalPrompt ? Math.ceil(totalPrompt / perPage) : 0;
 
   if (isLoading) {
     return (
@@ -132,7 +133,7 @@ export default function PlanTable() {
     );
   }
 
-  if (!plans || plans.length === 0) {
+  if (!Prompts || Prompts.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20">
         <div className="bg-white dark:bg-gray-800 rounded-lg p-8 max-w-md w-full text-center">
@@ -140,17 +141,17 @@ export default function PlanTable() {
             <FileX className="w-8 h-8 text-gray-600 dark:text-gray-400" />
           </div>
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-            No plans found
+            No Prompts found
           </h3>
           <p className="text-gray-600 dark:text-gray-400 mb-6">
-            There are no matching plans to display. Try adjusting your filters
-            or create a new plan.
+            There are no matching Prompts to display. Try adjusting your filters
+            or create a new Prompt.
           </p>
           <button
-            onClick={() => router.push("/plans/create")}
+            onClick={() => router.push("/Prompts/create")}
             className="flex items-center justify-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors w-full"
           >
-            Create New Plan
+            Create New Prompt
           </button>
         </div>
       </div>
@@ -167,12 +168,12 @@ export default function PlanTable() {
             </div>
             <div>
               <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
-                Plans Overview
+                Prompts Overview
               </h2>
               <p className="text-sm text-gray-600 dark:text-gray-400">
-                {totalPlan
-                  ? `${totalPlan} total plans`
-                  : "Manage your subscription plans"}
+                {totalPrompt
+                  ? `${totalPrompt} total Prompts`
+                  : "Manage your subscription Prompts"}
               </p>
             </div>
           </div>
@@ -186,15 +187,15 @@ export default function PlanTable() {
       </div>
 
       <div className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden">
-        <DataTable columns={PlansColumns} data={plans as Plan[]} />
+        <DataTable columns={PromptsColumns} data={Prompts as Prompt[]} />
       </div>
 
-      {totalPlan && totalPlan > perPage && (
+      {totalPrompt && totalPrompt > perPage && (
         <div className="bg-white dark:bg-gray-800 rounded-lg p-6">
           <div className="flex items-center justify-between">
             <div className="text-sm text-gray-600 dark:text-gray-400">
               Showing {(page - 1) * perPage + 1} to{" "}
-              {Math.min(page * perPage, totalPlan)} of {totalPlan} plans
+              {Math.min(page * perPage, totalPrompt)} of {totalPrompt} Prompts
             </div>
 
             <div className="flex items-center space-x-2">
