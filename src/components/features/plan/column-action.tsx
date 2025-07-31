@@ -20,19 +20,19 @@ import { useDeletePlan } from "@/core/hook/plan/useDeletePlan";
 import { Plan } from "@/core/types/plan.type";
 import { Row } from "@tanstack/react-table";
 import { MoreHorizontal } from "lucide-react";
-import { useRouter } from "next/navigation";
+import PlanDetailsModal from "./plan-details-modal";
 
 const ColumnAction = ({ row }: { row: Row<Plan> }) => {
-  const router = useRouter();
   const data = row.original;
   const [open, setOpen] = React.useState(false);
   const [openDrop, setOpenDrop] = React.useState(false);
+  const [detailsOpen, setDetailsOpen] = React.useState(false);
   const { isPending, mutate: DeletePlan } = useDeletePlan({
     queryKey: "plans",
   });
 
   const handleViewDetail = () => {
-  router.push(`/plans/${data.id}`); 
+    setDetailsOpen(true);
     setOpenDrop(false);
   };
 
@@ -105,6 +105,12 @@ const ColumnAction = ({ row }: { row: Row<Plan> }) => {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <PlanDetailsModal
+        planId={data.id}
+        isOpen={detailsOpen}
+        onClose={() => setDetailsOpen(false)}
+      />
     </div>
   );
 };
