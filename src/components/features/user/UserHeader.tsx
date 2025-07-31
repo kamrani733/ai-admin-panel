@@ -16,6 +16,7 @@ interface UserHeaderProps {
   onRefresh: () => void;
   isRefreshing?: boolean;
   totalUsers?: number;
+  onFilterUpdate?: (key: keyof UserFilters, value: string) => void;
 }
 
 export default function UserHeader({
@@ -26,7 +27,16 @@ export default function UserHeader({
   onRefresh,
   isRefreshing = false,
   totalUsers = 0,
+  onFilterUpdate,
 }: UserHeaderProps) {
+  const handleFilterChange = (key: keyof UserFilters, value: string) => {
+    if (onFilterUpdate) {
+      onFilterUpdate(key, value);
+    } else {
+      onFiltersChange({ ...filters, [key]: value });
+    }
+  };
+
   return (
     <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6 space-y-4">
       <div className="flex items-center justify-between">
@@ -79,17 +89,13 @@ export default function UserHeader({
           <Input
             placeholder="Search by name or email..."
             value={filters.search}
-            onChange={(e) =>
-              onFiltersChange({ ...filters, search: e.target.value })
-            }
+            onChange={(e) => handleFilterChange("search", e.target.value)}
           />
         </div>
 
         <UserFilterSelect
           value={filters.accountVerified}
-          onChange={(value) =>
-            onFiltersChange({ ...filters, accountVerified: value })
-          }
+          onChange={(value) => handleFilterChange("accountVerified", value)}
           options={[
             {
               value: USER_FILTER_OPTIONS.ACCOUNT_VERIFIED.ALL,
@@ -108,9 +114,7 @@ export default function UserHeader({
 
         <UserFilterSelect
           value={filters.isBlocked}
-          onChange={(value) =>
-            onFiltersChange({ ...filters, isBlocked: value })
-          }
+          onChange={(value) => handleFilterChange("isBlocked", value)}
           options={[
             { value: USER_FILTER_OPTIONS.BLOCK_STATUS.ALL, label: "All Users" },
             {
