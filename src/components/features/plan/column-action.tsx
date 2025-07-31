@@ -27,12 +27,18 @@ const ColumnAction = ({ row }: { row: Row<Plan> }) => {
   const [open, setOpen] = React.useState(false);
   const [openDrop, setOpenDrop] = React.useState(false);
   const [detailsOpen, setDetailsOpen] = React.useState(false);
+  const [editOpen, setEditOpen] = React.useState(false);
   const { isPending, mutate: DeletePlan } = useDeletePlan({
     queryKey: "plans",
   });
 
   const handleViewDetail = () => {
     setDetailsOpen(true);
+    setOpenDrop(false);
+  };
+
+  const handleEdit = () => {
+    setEditOpen(true);
     setOpenDrop(false);
   };
 
@@ -63,6 +69,9 @@ const ColumnAction = ({ row }: { row: Row<Plan> }) => {
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={handleViewDetail}>
             View Detail
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={handleEdit}>
+            Edit Plan
           </DropdownMenuItem>
           <DropdownMenuItem variant="destructive" onSelect={handleDeleteClick}>
             Delete Plan
@@ -111,6 +120,8 @@ const ColumnAction = ({ row }: { row: Row<Plan> }) => {
         isOpen={detailsOpen}
         onClose={() => setDetailsOpen(false)}
       />
+
+     
     </div>
   );
 };
