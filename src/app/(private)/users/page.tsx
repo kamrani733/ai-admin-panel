@@ -1,13 +1,14 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useMemo } from "react";
 import { toast } from "sonner";
 import {
   useUsers,
   useBlockUser,
   useUnblockUser,
 } from "@/core/hook/user/useUsers";
-import { UserData, UserFilters, ViewMode } from "@/core/types/user.types";
+import { useUsersPageState } from "@/core/hook/user/useUsersPageState";
+import { UserData } from "@/core/types/user.types";
 import { USER_PAGINATION, USER_FILTER_OPTIONS } from "@/core/constants/user";
 import UserHeader from "@/components/features/user/UserHeader";
 import UserContent from "@/components/features/user/UserContent";
@@ -17,13 +18,8 @@ import UserPagination from "@/components/features/user/components/UserPagination
 import { useDebounce } from "@/lib/use-debounce";
 
 export default function UsersPage() {
-  const [viewMode, setViewMode] = useState<ViewMode>("grid");
-  const [filters, setFilters] = useState<UserFilters>({
-    search: "",
-    accountVerified: USER_FILTER_OPTIONS.ACCOUNT_VERIFIED.ALL,
-    isBlocked: USER_FILTER_OPTIONS.BLOCK_STATUS.ALL,
-  });
-  const [currentPage, setCurrentPage] = useState(1);
+  const { state, actions } = useUsersPageState();
+  const { viewMode, filters, currentPage } = state;
 
   const debouncedSearch = useDebounce(
     filters.search,
@@ -104,9 +100,9 @@ export default function UsersPage() {
     <div className="space-y-6">
       <UserHeader
         viewMode={viewMode}
-        onViewModeChange={setViewMode}
+        onViewModeChange={actions.setViewMode}
         filters={filters}
-        onFiltersChange={setFilters}
+        onFiltersChange={actions.setFilters}
         onRefresh={handleRefresh}
         isRefreshing={isRefetching}
         totalUsers={totalUsers}
@@ -125,7 +121,7 @@ export default function UsersPage() {
           totalPages={data.data.meta.totalPages}
           totalItems={data.data.meta.totalItems}
           itemsPerPage={USER_PAGINATION.DEFAULT_PAGE_SIZE}
-          onPageChange={setCurrentPage}
+          onPageChange={actions.setCurrentPage}
         />
       )}
     </div>
