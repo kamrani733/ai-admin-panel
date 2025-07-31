@@ -10,7 +10,6 @@ import { useLoginForm } from "@/core/hook/auth/useLoginForm";
 
 
 export default function LoginPage() {
-
    const {
     formData,
     errors,
