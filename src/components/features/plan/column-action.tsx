@@ -20,30 +20,37 @@ import { useDeletePlan } from "@/core/hook/plan/useDeletePlan";
 import { Plan } from "@/core/types/plan.type";
 import { Row } from "@tanstack/react-table";
 import { MoreHorizontal } from "lucide-react";
-import { useRouter } from "next/navigation";
+import PlanDetailsModal from "./plan-details-modal";
+import PlanCreateModal from "./plan-create-modal";
 
 const ColumnAction = ({ row }: { row: Row<Plan> }) => {
-  const router = useRouter();
   const data = row.original;
   const [open, setOpen] = React.useState(false);
   const [openDrop, setOpenDrop] = React.useState(false);
+  const [detailsOpen, setDetailsOpen] = React.useState(false);
+  const [editOpen, setEditOpen] = React.useState(false);
   const { isPending, mutate: DeletePlan } = useDeletePlan({
     queryKey: "plans",
   });
 
   const handleViewDetail = () => {
-  router.push(`/plans/${data.id}`); 
+    setDetailsOpen(true);
+    setOpenDrop(false);
+  };
+
+  const handleEdit = () => {
+    setEditOpen(true);
+    setOpenDrop(false);
+  };
+
+  const handleDeleteClick = () => {
+    setOpen(true);
     setOpenDrop(false);
   };
 
   const deleteHandler = () => {
     DeletePlan(data.id);
     setOpen(false);
-    setOpenDrop(false);
-  };
-
-  const handleDeleteClick = () => {
-    setOpen(true);
     setOpenDrop(false);
   };
 
@@ -63,6 +70,9 @@ const ColumnAction = ({ row }: { row: Row<Plan> }) => {
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={handleViewDetail}>
             View Detail
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={handleEdit}>
+            Edit Plan
           </DropdownMenuItem>
           <DropdownMenuItem variant="destructive" onSelect={handleDeleteClick}>
             Delete Plan
@@ -105,6 +115,19 @@ const ColumnAction = ({ row }: { row: Row<Plan> }) => {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <PlanDetailsModal
+        planId={data.id}
+        isOpen={detailsOpen}
+        onClose={() => setDetailsOpen(false)}
+      />
+
+      <PlanCreateModal
+        isOpen={editOpen}
+        onClose={() => setEditOpen(false)}
+        isEditing={true}
+        initialData={data}  
+      />
     </div>
   );
 };

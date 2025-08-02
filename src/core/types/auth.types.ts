@@ -12,3 +12,9 @@ export interface LoginRequest {
   username: string;
   password: string;
 }
+
+export interface UseLoginOptions {
+  onSuccess?: (data: LoginResponse) => void;
+  onError?: (error: Error) => void;
+  redirectTo?: string;
+}

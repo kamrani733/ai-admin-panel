@@ -43,49 +43,27 @@ export default function PlanTable() {
 
   if (isLoading) {
     return (
-      <div className="space-y-6">
-        <div className="bg-white dark:bg-gray-800 rounded-lg p-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <Skeleton className="h-8 w-8 rounded-lg" />
-              <div className="space-y-2">
-                <Skeleton className="h-6 w-32" />
-                <Skeleton className="h-4 w-48" />
-              </div>
+      <div className="gap-3" aria-busy="true">
+        {Array.from({ length: 5 }).map((_, index) => (
+          <div
+            key={index}
+            className="p-6 grid bg-white mb-3 rounded-md grid-cols-[60px_1fr_200px] gap-4 items-center"
+          >
+            <Skeleton className="h-12 w-12 rounded-full" />
+            <div className="space-y-2">
+              <Skeleton className="h-5 w-3/4" />
+              <Skeleton className="h-4 w-1/2" />
             </div>
-            <Skeleton className="h-10 w-24" />
-          </div>
-        </div>
-
-        <div className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden">
-          <div className="flex items-center justify-between">
-            <Skeleton className="h-8 w-40" />
-            <div className="flex space-x-3">
-              <Skeleton className="h-10 w-32" />
-              <Skeleton className="h-10 w-24" />
+            <div className="flex space-x-2">
+              <Skeleton className="h-8 w-16" />
+              <Skeleton className="h-8 w-16" />
+              <Skeleton className="h-8 w-8" />
             </div>
           </div>
-          <div className="divide-y dark:divide-gray-700">
-            {Array.from({ length: perPage }).map((_, index) => (
-              <div key={index} className="p-6 flex items-center space-x-4">
-                <Skeleton className="h-12 w-12 rounded-full" />
-                <div className="flex-1 space-y-2">
-                  <Skeleton className="h-5 w-3/4" />
-                  <Skeleton className="h-4 w-1/2" />
-                </div>
-                <div className="flex space-x-2">
-                  <Skeleton className="h-8 w-16" />
-                  <Skeleton className="h-8 w-16" />
-                  <Skeleton className="h-8 w-8" />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        ))}
       </div>
     );
   }
-
   if (isError) {
     const errorMessage =
       (error as Error)?.message ||
@@ -119,7 +97,7 @@ export default function PlanTable() {
               Try Again
             </button>
             <button
-              onClick={() => router.push("/login")}
+              onClick={() => router.push("/auth/login")}
               className="flex items-center justify-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
             >
               Log In
@@ -183,9 +161,7 @@ export default function PlanTable() {
         </div>
       </div>
 
-      <div className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden">
-        <DataTable columns={PlansColumns} data={plans as Plan[]} />
-      </div>
+      <DataTable columns={PlansColumns} data={plans as Plan[]} />
 
       {totalPlan && totalPlan > perPage && (
         <div className="bg-white dark:bg-gray-800 rounded-lg p-6">
@@ -193,63 +169,6 @@ export default function PlanTable() {
             <div className="text-sm text-gray-600 dark:text-gray-400">
               Showing {(page - 1) * perPage + 1} to{" "}
               {Math.min(page * perPage, totalPlan)} of {totalPlan} plans
-            </div>
-
-            <div className="flex items-center space-x-2">
-              <button
-                className={`flex items-center px-4 py-2 text-sm font-medium rounded-lg border transition-colors ${
-                  page === 1
-                    ? "bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 border-gray-200 dark:border-gray-600 cursor-not-allowed"
-                    : "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700"
-                }`}
-                onClick={() => prefetchPage(page - 1)}
-                disabled={page === 1}
-              >
-                <ChevronLeft className="w-4 h-4 mr-1" />
-                Previous
-              </button>
-
-              <div className="flex items-center space-x-1">
-                {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
-                  let pageNumber;
-                  if (totalPages <= 5) {
-                    pageNumber = i + 1;
-                  } else if (page <= 3) {
-                    pageNumber = i + 1;
-                  } else if (page >= totalPages - 2) {
-                    pageNumber = totalPages - 4 + i;
-                  } else {
-                    pageNumber = page - 2 + i;
-                  }
-
-                  return (
-                    <button
-                      key={pageNumber}
-                      className={`w-10 h-10 text-sm font-medium rounded-lg transition-colors ${
-                        page === pageNumber
-                          ? "bg-blue-600 text-white"
-                          : "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700"
-                      }`}
-                      onClick={() => prefetchPage(pageNumber)}
-                    >
-                      {pageNumber}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <button
-                className={`flex items-center px-4 py-2 text-sm font-medium rounded-lg border transition-colors ${
-                  page === totalPages
-                    ? "bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 border-gray-200 dark:border-gray-600 cursor-not-allowed"
-                    : "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700"
-                }`}
-                onClick={() => prefetchPage(page + 1)}
-                disabled={page === totalPages}
-              >
-                Next
-                <ChevronRight className="w-4 h-4 ml-1" />
-              </button>
             </div>
           </div>
         </div>
