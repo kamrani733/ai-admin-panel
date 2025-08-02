@@ -34,7 +34,34 @@ export function useBlockUser() {
 
   return useMutation({
     mutationFn: blockUser,
-    onSuccess: () => {
+    onSuccess: (data, userId) => {
+      queryClient.setQueryData([USER_QUERY_KEY], (oldData: any) => {
+        if (oldData?.data?.items) {
+          return {
+            ...oldData,
+            data: {
+              ...oldData.data,
+              items: oldData.data.items.map((user: any) =>
+                user.id === userId
+                  ? { ...user, blocked: true, isBlocked: true }
+                  : user
+              ),
+            },
+          };
+        }
+        return oldData;
+      });
+
+      queryClient.setQueryData([USER_QUERY_KEY, userId], (oldData: any) => {
+        if (oldData?.data) {
+          return {
+            ...oldData,
+            data: { ...oldData.data, blocked: true, isBlocked: true },
+          };
+        }
+        return oldData;
+      });
+
       queryClient.invalidateQueries({ queryKey: [USER_QUERY_KEY] });
       toast.success("User blocked successfully!");
     },
@@ -49,7 +76,34 @@ export function useUnblockUser() {
 
   return useMutation({
     mutationFn: unblockUser,
-    onSuccess: () => {
+    onSuccess: (data, userId) => {
+      queryClient.setQueryData([USER_QUERY_KEY], (oldData: any) => {
+        if (oldData?.data?.items) {
+          return {
+            ...oldData,
+            data: {
+              ...oldData.data,
+              items: oldData.data.items.map((user: any) =>
+                user.id === userId
+                  ? { ...user, blocked: false, isBlocked: false }
+                  : user
+              ),
+            },
+          };
+        }
+        return oldData;
+      });
+
+      queryClient.setQueryData([USER_QUERY_KEY, userId], (oldData: any) => {
+        if (oldData?.data) {
+          return {
+            ...oldData,
+            data: { ...oldData.data, blocked: false, isBlocked: false },
+          };
+        }
+        return oldData;
+      });
+
       queryClient.invalidateQueries({ queryKey: [USER_QUERY_KEY] });
       toast.success("User unblocked successfully!");
     },
