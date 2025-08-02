@@ -45,7 +45,6 @@ export default function PromptTable() {
   if (isLoading) {
     return (
       <div className="space-y-6">
-        {/* Header Skeleton */}
         <div className="bg-white dark:bg-gray-800 rounded-lg p-6 animate-pulse">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
@@ -59,7 +58,6 @@ export default function PromptTable() {
           </div>
         </div>
 
-        {/* Table Skeleton */}
         <div className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden animate-pulse">
           <div className="flex items-center justify-between">
             <Skeleton className="h-8 w-40 bg-gray-200 dark:bg-gray-700" />
@@ -68,7 +66,7 @@ export default function PromptTable() {
               <Skeleton className="h-10 w-24 bg-gray-200 dark:bg-gray-700" />
             </div>
           </div>
-          <div className="divide-y dark:divide-gray-700">
+          <div className="">
             {Array.from({ length: perPage }).map((_, index) => (
               <div
                 key={index}
@@ -81,18 +79,6 @@ export default function PromptTable() {
                 <Skeleton className="h-8 w-8 bg-gray-200 dark:bg-gray-700 rounded-full" />
               </div>
             ))}
-          </div>
-        </div>
-
-        {/* Pagination Skeleton */}
-        <div className="bg-white dark:bg-gray-800 rounded-lg p-6 animate-pulse">
-          <div className="flex items-center justify-between">
-            <Skeleton className="h-6 w-48 bg-gray-200 dark:bg-gray-700" />
-            <div className="flex items-center space-x-2">
-              <Skeleton className="h-10 w-24 bg-gray-200 dark:bg-gray-700" />
-              <Skeleton className="h-10 w-40 bg-gray-200 dark:bg-gray-700" />
-              <Skeleton className="h-10 w-24 bg-gray-200 dark:bg-gray-700" />
-            </div>
           </div>
         </div>
       </div>
@@ -197,9 +183,7 @@ export default function PromptTable() {
         </div>
       </div>
 
-      <div className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden">
-        <DataTable columns={PromptsColumns} data={prompts as Prompt[]} />
-      </div>
+      <DataTable columns={PromptsColumns} data={prompts as Prompt[]} />
 
       {totalPrompts && totalPrompts > perPage && (
         <div className="bg-white dark:bg-gray-800 rounded-lg p-6">

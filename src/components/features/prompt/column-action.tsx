@@ -22,6 +22,8 @@ import { Row } from "@tanstack/react-table";
 import { MoreHorizontal } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Button from "@/components/ui/button";
+import PromptDetailsModal from "./prompt-details-modal";
+import PromptCreateModal from "./prompt-create-modal";
 
 interface ColumnActionProps {
   row: Row<Prompt>;
@@ -32,12 +34,19 @@ const ColumnAction = ({ row }: ColumnActionProps) => {
   const data = row.original;
   const [open, setOpen] = React.useState(false);
   const [openDrop, setOpenDrop] = React.useState(false);
+  const [detailsOpen, setDetailsOpen] = React.useState(false);
+  const [editOpen, setEditOpen] = React.useState(false);
   const { isPending, mutate: deletePrompt } = useDeletePrompt({
     queryKey: ["Prompts"],
   });
 
   const handleViewDetail = () => {
-    router.push(`/prompts/${data.id}`);
+    setDetailsOpen(true);
+    setOpenDrop(false);
+  };
+
+  const handleEdit = () => {
+    setEditOpen(true);
     setOpenDrop(false);
   };
 
@@ -83,6 +92,12 @@ const ColumnAction = ({ row }: ColumnActionProps) => {
             View Details
           </DropdownMenuItem>
           <DropdownMenuItem
+            onSelect={handleEdit}
+            className="text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
+          >
+            Edit Prompt
+          </DropdownMenuItem>
+          <DropdownMenuItem
             onSelect={handleDeleteClick}
             className="text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20"
           >
@@ -125,6 +140,19 @@ const ColumnAction = ({ row }: ColumnActionProps) => {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <PromptDetailsModal
+        promptId={data.id}
+        isOpen={detailsOpen}
+        onClose={() => setDetailsOpen(false)}
+      />
+
+      <PromptCreateModal
+        isOpen={editOpen}
+        onClose={() => setEditOpen(false)}
+        isEditing={true}
+        initialData={data}
+      />
     </div>
   );
 };
