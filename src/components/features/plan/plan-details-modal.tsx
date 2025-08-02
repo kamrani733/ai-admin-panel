@@ -86,13 +86,7 @@ export default function PlanDetailsModal({
               </div>
             </DialogDescription>
           </DialogHeader>
-          <div className="flex justify-end">
-            <DialogClose>
-              <Button variant="ghost" icon={<ArrowLeft className="h-4 w-4" />}>
-                Close
-              </Button>
-            </DialogClose>
-          </div>
+        
         </DialogContent>
       </Dialog>
     );

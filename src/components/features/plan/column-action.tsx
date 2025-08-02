@@ -21,6 +21,7 @@ import { Plan } from "@/core/types/plan.type";
 import { Row } from "@tanstack/react-table";
 import { MoreHorizontal } from "lucide-react";
 import PlanDetailsModal from "./plan-details-modal";
+import PlanCreateModal from "./plan-create-modal";
 
 const ColumnAction = ({ row }: { row: Row<Plan> }) => {
   const data = row.original;
@@ -42,14 +43,14 @@ const ColumnAction = ({ row }: { row: Row<Plan> }) => {
     setOpenDrop(false);
   };
 
-  const deleteHandler = () => {
-    DeletePlan(data.id);
-    setOpen(false);
+  const handleDeleteClick = () => {
+    setOpen(true);
     setOpenDrop(false);
   };
 
-  const handleDeleteClick = () => {
-    setOpen(true);
+  const deleteHandler = () => {
+    DeletePlan(data.id);
+    setOpen(false);
     setOpenDrop(false);
   };
 
@@ -121,7 +122,12 @@ const ColumnAction = ({ row }: { row: Row<Plan> }) => {
         onClose={() => setDetailsOpen(false)}
       />
 
-     
+      <PlanCreateModal
+        isOpen={editOpen}
+        onClose={() => setEditOpen(false)}
+        isEditing={true}
+        initialData={data}  
+      />
     </div>
   );
 };

@@ -95,7 +95,6 @@ export default function PlanCreateModal({
     name: "features" as FieldArrayPath<FormData>,
   });
 
-  // Reset form when modal opens with new initialData
   React.useEffect(() => {
     if (isOpen) {
       form.reset({
@@ -153,27 +152,16 @@ export default function PlanCreateModal({
           <DialogTitle className="text-2xl font-bold text-gray-900 dark:text-white">
             {isEditing ? "Edit Plan" : "Create New Plan"}
           </DialogTitle>
-          <DialogDescription>
-            {isEditing
-              ? "Update your plan details below."
-              : "Set up a new subscription plan for your customers."}
-          </DialogDescription>
         </DialogHeader>
-
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-            {/* Display form-level error if any */}
             {form.formState.errors.root && (
               <div className="p-3 bg-red-50 dark:bg-red-900/10 text-red-600 dark:text-red-400 rounded-lg">
                 {form.formState.errors.root.message}
               </div>
             )}
 
-            {/* Basic Information Section */}
-            <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                Basic Information
-              </h3>
+            <div className="space-y-4 mt-5">
               <FormField
                 control={form.control}
                 name="title"
@@ -216,7 +204,6 @@ export default function PlanCreateModal({
               />
             </div>
 
-            {/* Plan Features Section */}
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
@@ -284,7 +271,6 @@ export default function PlanCreateModal({
               </div>
             </div>
 
-            {/* Pricing & Configuration Section */}
             <div className="space-y-4">
               <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
                 Pricing & Configuration
@@ -395,27 +381,14 @@ export default function PlanCreateModal({
               </div>
             </div>
 
-            {/* Submit Section */}
             <div className="flex items-center justify-between">
-              <DialogClose>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  icon={<ArrowLeft className="h-4 w-4" />}
-                  disabled={isPending}
-                >
-                  Cancel
-                </Button>
-              </DialogClose>
               <Button
                 type="submit"
                 disabled={isPending}
                 size="lg"
                 className="bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-700 text-white px-8 py-3 h-auto"
               >
-                {isPending && (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                )}
+                {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 {!isPending && <Save className="mr-2 h-4 w-4" />}
                 {isEditing ? "Update Plan" : "Create Plan"}
               </Button>

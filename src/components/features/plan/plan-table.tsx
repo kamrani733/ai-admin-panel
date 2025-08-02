@@ -159,9 +159,7 @@ export default function PlanTable() {
         </div>
       </div>
 
-      <div className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden">
-        <DataTable columns={PlansColumns} data={plans as Plan[]} />
-      </div>
+      <DataTable columns={PlansColumns} data={plans as Plan[]} />
 
       {totalPlan && totalPlan > perPage && (
         <div className="bg-white dark:bg-gray-800 rounded-lg p-6">
@@ -173,10 +171,10 @@ export default function PlanTable() {
 
             <div className="flex items-center space-x-2">
               <button
-                className={`flex items-center px-4 py-2 text-sm font-medium rounded-lg border transition-colors ${
+                className={`flex items-center px-4 py-2 text-sm font-medium rounded-lg   transition-colors ${
                   page === 1
-                    ? "bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 border-gray-200 dark:border-gray-600 cursor-not-allowed"
-                    : "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700"
+                    ? "bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 cursor-not-allowed"
+                    : "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
                 }`}
                 onClick={() => prefetchPage(page - 1)}
                 disabled={page === 1}
@@ -204,7 +202,7 @@ export default function PlanTable() {
                       className={`w-10 h-10 text-sm font-medium rounded-lg transition-colors ${
                         page === pageNumber
                           ? "bg-blue-600 text-white"
-                          : "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700"
+                          : "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
                       }`}
                       onClick={() => prefetchPage(pageNumber)}
                     >
@@ -215,10 +213,10 @@ export default function PlanTable() {
               </div>
 
               <button
-                className={`flex items-center px-4 py-2 text-sm font-medium rounded-lg border transition-colors ${
+                className={`flex items-center px-4 py-2 text-sm font-medium rounded-lg   transition-colors ${
                   page === totalPages
-                    ? "bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 border-gray-200 dark:border-gray-600 cursor-not-allowed"
-                    : "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700"
+                    ? "bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500  cursor-not-allowed"
+                    : "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300  hover:bg-gray-50 dark:hover:bg-gray-700"
                 }`}
                 onClick={() => prefetchPage(page + 1)}
                 disabled={page === totalPages}
