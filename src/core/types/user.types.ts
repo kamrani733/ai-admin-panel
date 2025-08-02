@@ -28,7 +28,7 @@ export interface UserData {
   updatedAt: string;
   activePlan: any | null;
   devices: DeviceData[];
-  isBlocked?: boolean;
+  isBlocked: boolean;
 }
 
 export interface UserResponse {
