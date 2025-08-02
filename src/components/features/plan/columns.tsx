@@ -96,7 +96,7 @@ export const PlansColumns: ColumnDef<Plan>[] = [
     ),
     cell: ({ row }) => {
       const data = row.original;
-      const price = parseFloat(data.price);
+      const price = Number(data.price);
       
       let priceColor = "text-gray-900 dark:text-gray-100";
       let bgColor = "bg-gray-50 dark:bg-gray-700";
@@ -138,7 +138,7 @@ export const PlansColumns: ColumnDef<Plan>[] = [
       return (
         <div className="space-y-1">
           <div className="text-sm font-medium text-gray-900 dark:text-gray-100">
-            {formatDate(data.createdAt)}
+          {formatDate(data.createdAt)}
           </div>
           <div className="text-xs text-gray-500 dark:text-gray-400" title={formatDateFull(data.createdAt)}>
             {formatDateFull(data.createdAt)}
