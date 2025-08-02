@@ -1,3 +1,12 @@
+export interface DeviceData {
+  id: string;
+  deviceName: string;
+  ipAddress: string;
+  userAgent: string;
+  lastActivity: string;
+  token: string;
+}
+
 export interface UserData {
   id: string;
   email: string;
@@ -14,9 +23,11 @@ export interface UserData {
   taxId: string | null;
   signupMethod: number;
   accountVerified: boolean;
+  blocked: boolean;
   createdAt: string;
   updatedAt: string;
-  devices: any[];
+  activePlan: any | null;
+  devices: DeviceData[];
   isBlocked?: boolean;
 }
 
