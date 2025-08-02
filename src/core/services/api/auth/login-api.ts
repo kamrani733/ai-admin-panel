@@ -12,8 +12,8 @@ async function Login({
     password: password,
   });
 
-  if (response.data && response.data.success && response.data.data.token) {
-    setAuthToken(response.data.data.token);
+  if (response.data && response.data.success && response.data.data.accessToken && response.data.data.refreshToken) {
+    setAuthToken(response.data.data.accessToken,response.data.data.refreshToken);
   }
 
   return response.data;

@@ -1,9 +1,10 @@
 "use client";
 
-export const setAuthToken = (token: string) => {
+export const setAuthToken = (token: string ,refreshToken: string) => {
   document.cookie = `auth-token=${token}; path=/; secure; samesite=strict; max-age=${
     7 * 24 * 60 * 60
   }`; // 7 days
+  document.cookie = `refresh-token=${refreshToken}; path=/; secure; samesite=strict; max-age=${30 * 24 * 60 * 60}`;
 };
 
 export const getAuthToken = (): string | null => {
@@ -21,9 +22,20 @@ export const getAuthToken = (): string | null => {
   return null;
 };
 
+
+export const getRefreshToken = (): string | null => {
+  if (typeof document === "undefined") return null;
+  const cookies = document.cookie.split(";");
+  const match = cookies.find((c) => c.trim().startsWith("refresh-token="));
+  return match ? match.split("=")[1] : null;
+};
+
+
 export const removeAuthToken = () => {
   document.cookie =
     "auth-token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+    document.cookie =
+    "refresh-token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
 };
 
 export const isAuthenticated = (): boolean => {

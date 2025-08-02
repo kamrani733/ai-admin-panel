@@ -23,7 +23,7 @@ export function useLogin(options?: UseLoginOptions) {
     await toast.promise(
       (async () => {
         const res = await mutateAsync(data);
-        if (!res.success || !res.data?.token) {
+        if (!res.success || !res.data?.accessToken) {
           throw new Error(res.message || "Login failed");
         }
         if(options?.onSuccess) {
