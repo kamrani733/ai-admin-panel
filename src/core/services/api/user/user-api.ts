@@ -22,6 +22,14 @@ export async function getUsers(params?: {
     : ApiRoutes.user;
 
   const response = await http.get<UserResponse>(url);
+
+  if (response.data.data?.items) {
+    response.data.data.items = response.data.data.items.map((user) => ({
+      ...user,
+      isBlocked: user.blocked,
+    }));
+  }
+
   return response.data;
 }
 
@@ -29,6 +37,14 @@ export async function getUserById(id: string): Promise<SingleUserResponse> {
   const response = await http.get<SingleUserResponse>(
     `${ApiRoutes.user}/${id}`
   );
+
+  if (response.data.data) {
+    response.data.data = {
+      ...response.data.data,
+      isBlocked: response.data.data.blocked,
+    };
+  }
+
   return response.data;
 }
 
