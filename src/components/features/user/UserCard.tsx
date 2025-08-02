@@ -1,14 +1,7 @@
 "use client";
 
 import React from "react";
-import {
-  User,
-  Mail,
-  Calendar,
-  Shield,
-  ShieldOff,
-  Eye,
-} from "lucide-react";
+import { User, Mail, Calendar, Shield, ShieldOff, Eye } from "lucide-react";
 import Button from "@/components/ui/button";
 import { UserCardProps } from "@/core/types/user.types";
 import { format } from "date-fns";
@@ -28,73 +21,71 @@ export default function UserCard({ user, onBlock, onUnblock }: UserCardProps) {
     <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 space-y-4 border border-gray-200 dark:border-gray-700">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <UserAvatar 
-            firstName={user.firstName}
-            email={user.email}
-            size="md"
-          />
+          <UserAvatar firstName={user.firstName} email={user.email} size="md" />
           <div>
             <h3 className="font-semibold text-gray-900 dark:text-white">
               {user.firstName} {user.lastName}
             </h3>
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
               <SignupMethodText method={user.signupMethod} />
             </p>
           </div>
         </div>
 
-        <UserStatusBadge 
+        <UserStatusBadge
           isVerified={user.accountVerified}
           isBlocked={user.isBlocked}
         />
       </div>
 
-      <div className="space-y-2">
-        <div className="flex items-center gap-2">
-          <Mail size={16} className="text-gray-400" />
-          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-            Email
-          </span>
-        </div>
-        <p className="text-sm text-gray-900 dark:text-white break-all pl-6">
-          {user.email}
-        </p>
-      </div>
-
-      <div className="space-y-2">
-        <div className="flex items-center gap-2">
-          <Calendar size={16} className="text-gray-400" />
-          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-            Joined
-          </span>
-        </div>
-        <p className="text-sm text-gray-900 dark:text-white pl-6">
-          {format(new Date(user.createdAt), "MMM dd, yyyy")}
-        </p>
-      </div>
-
-      {(user.phone || user.country || user.city) && (
-        <div className="space-y-2">
+      <div className="min-h-36 flex flex-col items-start gap-4 mt-6">
+        <div className="space-y-2 w-full flex items-center gap-2">
           <div className="flex items-center gap-2">
-            <User size={16} className="text-gray-400" />
+            <Mail size={16} className="text-gray-400" />
             <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-              Contact
+              Email
             </span>
           </div>
-          <div className="pl-6 space-y-1">
-            {user.phone && (
-              <p className="text-sm text-gray-900 dark:text-white">
-                📞 {user.phone}
-              </p>
-            )}
-            {(user.country || user.city) && (
-              <p className="text-sm text-gray-900 dark:text-white">
-                📍 {[user.city, user.country].filter(Boolean).join(", ")}
-              </p>
-            )}
-          </div>
+          <p className="text-sm text-gray-900 dark:text-white break-all pl-6">
+            {user.email}
+          </p>
         </div>
-      )}
+
+        <div className="space-y-2 w-full flex items-center gap-2">
+          <div className="flex items-center gap-2">
+            <Calendar size={16} className="text-gray-400" />
+            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+              Joined
+            </span>
+          </div>
+          <p className="text-sm text-gray-900 dark:text-white pl-6">
+            {format(new Date(user.createdAt), "MMM dd, yyyy")}
+          </p>
+        </div>
+
+        {(user.phone || user.country || user.city) && (
+          <div className="space-y-2 flex items-center gap-6">
+            <div className="flex items-center gap-2">
+              <User size={16} className="text-gray-400" />
+              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                Contact
+              </span>
+            </div>
+            <div className="space-y-1">
+              {user.phone && (
+                <p className="text-sm text-gray-900 dark:text-white">
+                  📞 {user.phone}
+                </p>
+              )}
+              {(user.country || user.city) && (
+                <p className="text-sm text-gray-900 dark:text-white">
+                  📍 {[user.city, user.country].filter(Boolean).join(", ")}
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
 
       <div className="flex gap-2 pt-4 border-t border-gray-200 dark:border-gray-700">
         <Button

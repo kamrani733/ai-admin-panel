@@ -2,7 +2,6 @@ import { useReducer, useCallback } from "react";
 import {
   usersPageReducer,
   initialUsersPageState,
-  UsersPageAction,
 } from "@/core/reducers/usersPageReducer";
 import { UserFilters, ViewMode } from "@/core/types/user.types";
 
