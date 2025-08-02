@@ -11,14 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  Loader2,
-  Plus,
-  Trash2,
-  FileText,
-  Type,
-  Save,
-} from "lucide-react";
+import { Loader2, Plus, Trash2, FileText, Type, Save } from "lucide-react";
 import { Prompt } from "@/core/types/prompt.type";
 import { useCreatePrompt } from "@/core/hook/prompt/useCreatePrompt";
 import { useEditPrompt } from "@/core/hook/prompt/useEditPrompt";
@@ -33,12 +26,22 @@ import {
 } from "@/components/ui/form";
 import Input from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 const parameterSchema = z.object({
   name: z.string().min(1, { message: "Parameter name is required" }),
-  type: z.coerce.number().min(0, { message: "Parameter type must be a valid number" }),
-  description: z.string().min(1, { message: "Parameter description is required" }),
+  type: z.coerce
+    .number()
+    .min(0, { message: "Parameter type must be a valid number" }),
+  description: z
+    .string()
+    .min(1, { message: "Parameter description is required" }),
   required: z.boolean(),
 });
 
@@ -154,7 +157,6 @@ export default function PromptCreateModal({
               </div>
             )}
 
-            {/* Basic Information */}
             <div className="space-y-4 mt-5">
               <FormField
                 control={form.control}
@@ -230,7 +232,9 @@ export default function PromptCreateModal({
                     <FormControl>
                       <Select
                         value={field.value ? "true" : "false"}
-                        onValueChange={(value) => field.onChange(value === "true")}
+                        onValueChange={(value) =>
+                          field.onChange(value === "true")
+                        }
                         disabled={isPending}
                       >
                         <SelectTrigger className="h-11 bg-gray-50 dark:bg-gray-700 border-gray-200 dark:border-gray-600 focus:border-blue-500 dark:focus:border-blue-400">
@@ -248,7 +252,6 @@ export default function PromptCreateModal({
               />
             </div>
 
-            {/* Parameters Section */}
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
@@ -274,7 +277,10 @@ export default function PromptCreateModal({
 
               <div className="space-y-4">
                 {fields.map((field, index) => (
-                  <div key={field.id} className="border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-gray-50 dark:bg-gray-800/50 space-y-3">
+                  <div
+                    key={field.id}
+                    className="border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-gray-50 dark:bg-gray-800/50 space-y-3"
+                  >
                     <div className="flex items-center justify-between">
                       <h4 className="font-medium text-gray-900 dark:text-white">
                         Parameter {index + 1}
@@ -370,7 +376,9 @@ export default function PromptCreateModal({
                           <FormControl>
                             <Select
                               value={field.value ? "true" : "false"}
-                              onValueChange={(value) => field.onChange(value === "true")}
+                              onValueChange={(value) =>
+                                field.onChange(value === "true")
+                              }
                               disabled={isPending}
                             >
                               <SelectTrigger className="h-10 bg-white dark:bg-gray-700 border-gray-200 dark:border-gray-600">
