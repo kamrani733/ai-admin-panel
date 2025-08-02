@@ -69,19 +69,11 @@ export default function UsersPage() {
   };
 
   const handleBlockUser = (user: UserData) => {
-    blockUserMutation.mutate(user.id, {
-      onSuccess: () => {
-        user.isBlocked = true;
-      },
-    });
+    blockUserMutation.mutate(user.id);
   };
 
   const handleUnblockUser = (user: UserData) => {
-    unblockUserMutation.mutate(user.id, {
-      onSuccess: () => {
-        user.isBlocked = false;
-      },
-    });
+    unblockUserMutation.mutate(user.id);
   };
 
   const handleRetry = () => {
