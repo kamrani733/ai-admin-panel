@@ -1,7 +1,7 @@
 export const ApiRoutes = {
   login: "/admin/auth",
   refreshToken:"/admin/auth/refresh",
-  logOut:"/admin/auth/logout",
+  logout:"/admin/auth/logout",
   google: "/auth/google",
   apple: "/auth/apple",
   plan: "/admin/plan",
