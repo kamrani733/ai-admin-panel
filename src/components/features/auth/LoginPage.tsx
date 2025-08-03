@@ -1,69 +1,79 @@
 "use client";
 
-import React, { useState } from "react";
+// import React, { useState } from "react";
 import Button from "@/components/ui/button";
 import Input from "@/components/ui/input";
 import Image from "next/image";
-import { useLogin } from "@/core/hook/auth/useLogin";
+// import { useLogin } from "@/core/hook/auth/useLogin";
+import { useLoginForm } from "@/core/hook/auth/useLoginForm";
+
+
 
 export default function LoginPage() {
-  const [formData, setFormData] = useState({
-    username: "",
-    password: "",
-  });
-  const [errors, setErrors] = useState({
-    username: "",
-    password: "",
-  });
+   const {
+    formData,
+    errors,
+    isLoading,
+    handleInputChange,
+    handleSubmit,
+  } = useLoginForm();
+  // const [formData, setFormData] = useState({
+  //   username: "",
+  //   password: "",
+  // });
+  // const [errors, setErrors] = useState({
+  //   username: "",
+  //   password: "",
+  // });
 
-  const { mutate: login, isPending: isLoading } = useLogin();
+  // const { mutate: login, isPending: isLoading } = useLogin();
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-    if (errors[name as keyof typeof errors]) {
-      setErrors((prev) => ({
-        ...prev,
-        [name]: "",
-      }));
-    }
-  };
+  // const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  //   const { name, value } = e.target;
+  //   setFormData((prev) => ({
+  //     ...prev,
+  //     [name]: value,
+  //   }));
+  //   if (errors[name as keyof typeof errors]) {
+  //     setErrors((prev) => ({
+  //       ...prev,
+  //       [name]: "",
+  //     }));
+  //   }
+  // };
 
-  const validateForm = () => {
-    const newErrors = {
-      username: "",
-      password: "",
-    };
+  // const validateForm = () => {
+  //   const newErrors = {
+  //     username: "",
+  //     password: "",
+  //   };
 
-    if (!formData.username.trim()) {
-      newErrors.username = "Username is required";
-    }
+  //   if (!formData.username.trim()) {
+  //     newErrors.username = "Username is required";
+  //   }
 
-    if (!formData.password.trim()) {
-      newErrors.password = "Password is required";
-    } else if (formData.password.length < 4) {
-      newErrors.password = "Password must be at least 4 characters";
-    }
+  //   if (!formData.password.trim()) {
+  //     newErrors.password = "Password is required";
+  //   } else if (formData.password.length < 4) {
+  //     newErrors.password = "Password must be at least 4 characters";
+  //   }
 
-    setErrors(newErrors);
-    return !newErrors.username && !newErrors.password;
-  };
+  //   setErrors(newErrors);
+  //   return !newErrors.username && !newErrors.password;
+  // };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  // const handleSubmit = async (e: React.FormEvent) => {
+  //   e.preventDefault();
 
-    if (!validateForm()) {
-      return;
-    }
+  //   if (!validateForm()) {
+  //     return;
+  //   }
 
-    login({
-      username: formData.username,
-      password: formData.password,
-    });
-  };
+  //   login({
+  //     username: formData.username,
+  //     password: formData.password,
+  //   });
+  // };
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-background dark:bg-background transition-colors">
