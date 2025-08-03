@@ -16,8 +16,6 @@ import {
   FileX,
   Crown,
   AlertCircle,
-  Database,
-  Filter,
   RefreshCw,
 } from "lucide-react";
 

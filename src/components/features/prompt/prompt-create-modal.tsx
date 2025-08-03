@@ -11,7 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Loader2, Plus, Trash2, FileText, Type, Save } from "lucide-react";
+import { Loader2, Plus, Trash2, Save } from "lucide-react";
 import { Prompt } from "@/core/types/prompt.type";
 import { useCreatePrompt } from "@/core/hook/prompt/useCreatePrompt";
 import { useEditPrompt } from "@/core/hook/prompt/useEditPrompt";

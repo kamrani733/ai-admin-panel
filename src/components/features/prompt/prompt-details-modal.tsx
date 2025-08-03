@@ -9,10 +9,8 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
-import Button from "@/components/ui/button";
 import useGetPrompt from "@/core/hook/prompt/useGetPrompt";
 import {
-  Pencil,
   Calendar,
   FileText,
   Clock,
@@ -21,7 +19,7 @@ import {
   CheckCircle,
   XCircle,
 } from "lucide-react";
-import { useRouter } from "next/navigation";
+
 import { Parameter } from "@/core/types/prompt.type";
 
 interface PromptDetailsModalProps {
@@ -36,12 +34,6 @@ export default function PromptDetailsModal({
   onClose,
 }: PromptDetailsModalProps) {
   const { prompt, isLoading, isError, error } = useGetPrompt({ promptId });
-  const router = useRouter();
-
-  const handleEditClick = () => {
-    router.push(`/prompts/edit/${promptId}`);
-    onClose();
-  };
 
   if (isLoading) {
     return (
