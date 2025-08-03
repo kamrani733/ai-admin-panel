@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Edit, Trash2 } from "lucide-react";
+import { Edit, Trash2, Eye } from "lucide-react";
 import Button from "@/components/ui/button";
 import {
   Table,
@@ -14,7 +14,7 @@ import {
 import { AdminTableProps } from "@/core/types/admin.types";
 import { format } from "date-fns";
 
-export default function AdminTable({ admins, onEdit, onDelete }: AdminTableProps) {
+export default function AdminTable({ admins, onEdit, onDelete, onViewDetails }: AdminTableProps) {
   return (
     <div className="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
       <Table>
@@ -55,8 +55,18 @@ export default function AdminTable({ admins, onEdit, onDelete }: AdminTableProps
                   <Button
                     variant="ghost"
                     size="sm"
+                    onClick={() => onViewDetails?.(admin)}
+                    className="p-2 text-blue-600 hover:text-blue-700 hover:bg-blue-50 dark:hover:bg-blue-900/20"
+                    title="View Details"
+                  >
+                    <Eye className="h-4 w-4" />
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="sm"
                     onClick={() => onEdit?.(admin)}
                     className="p-2"
+                    title="Edit"
                   >
                     <Edit className="h-4 w-4" />
                   </Button>
@@ -65,6 +75,7 @@ export default function AdminTable({ admins, onEdit, onDelete }: AdminTableProps
                     size="sm"
                     onClick={() => onDelete?.(admin)}
                     className="p-2 text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-900/20"
+                    title="Delete"
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>
