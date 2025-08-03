@@ -6,5 +6,6 @@ export const ApiRoutes = {
   apple: "/auth/apple",
   plan: "/admin/plan",
   wallet: "/admin/wallet",
+  user: "/admin/user",
   prompt: "/admin/prompt",
 };
