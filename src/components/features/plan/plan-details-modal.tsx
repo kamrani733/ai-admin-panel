@@ -7,14 +7,10 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
-  DialogClose,
 } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
-import Button from "@/components/ui/button";
 import useGetPlan from "@/core/hook/plan/useGetplan";
 import {
-  ArrowLeft,
-  Pencil,
   Calendar,
   DollarSign,
   MessageSquare,
@@ -22,7 +18,6 @@ import {
   Clock,
   FileText,
 } from "lucide-react";
-import { useRouter } from "next/navigation";
 
 interface PlanDetailsModalProps {
   planId: string;
@@ -36,12 +31,8 @@ export default function PlanDetailsModal({
   onClose,
 }: PlanDetailsModalProps) {
   const { plan, isLoading, isError, error } = useGetPlan({ planId });
-  const router = useRouter();
 
-  const handleEditClick = () => {
-    router.push(`/plans/edit/${planId}`);
-    onClose();
-  };
+
 
   if (isLoading) {
     return (

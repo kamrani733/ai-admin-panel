@@ -22,8 +22,8 @@ export function useLogout() {
       {
         loading: "Logging out...",
         success: "Logged out successfully!",
-        error: (err) =>
-          (err as any)?.response?.data?.message || err.message || "Logout failed",
+        error: (err: Error) =>
+          (err as Error & { response?: { data?: { message?: string } } })?.response?.data?.message || err.message || "Logout failed",
       }
     );
   };

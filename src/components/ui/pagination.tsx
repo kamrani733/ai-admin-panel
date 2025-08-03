@@ -1,7 +1,7 @@
 import * as React from "react";
 import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react";
 import { cn } from "@/lib/utils";
-import Button from "@/components/ui/button";
+
 
 // Helper function to create button variants similar to shadcn
 function getButtonVariantClasses(variant: "outline" | "ghost" | "default", size: "icon" | "default" | "sm") {

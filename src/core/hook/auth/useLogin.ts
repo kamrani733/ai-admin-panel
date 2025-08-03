@@ -38,7 +38,7 @@ export function useLogin(options?: UseLoginOptions) {
         loading: "Logging in...",
         success: "Login successful!",
         error: (err) => {
-        const message = (err as any)?.response?.data?.message || err.message || "Login failed";
+        const message = (err as Error & { response?: { data?: { message?: string } } })?.response?.data?.message || err.message || "Login failed";
         return message;
       },
       }
