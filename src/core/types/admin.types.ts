@@ -42,12 +42,14 @@ export interface AdminCardProps {
   admin: AdminData;
   onEdit?: (admin: AdminData) => void;
   onDelete?: (admin: AdminData) => void;
+  onViewDetails?: (admin: AdminData) => void;
 }
 
 export interface AdminTableProps {
   admins: AdminData[];
   onEdit?: (admin: AdminData) => void;
   onDelete?: (admin: AdminData) => void;
+  onViewDetails?: (admin: AdminData) => void;
 }
 
 export interface AdminFilters {
