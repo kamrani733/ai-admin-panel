@@ -61,7 +61,9 @@ export default function PrivateLayout({ children }: PrivateLayoutProps) {
       {/* Sidebar - فقط در موبایل با کلیک نمایش داده می‌شود */}
       <div
         className={`fixed top-8 left-8 bottom-8 z-50 transform transition-all duration-300 ease-in-out lg:transform-none ${
-          isSidebarOpen ? "translate-x-0 opacity-100" : "-translate-x-full opacity-0 lg:opacity-100"
+          isSidebarOpen
+            ? "translate-x-0 opacity-100"
+            : "-translate-x-full opacity-0 lg:opacity-100"
         } lg:translate-x-0`}
       >
         <div className="h-full drop-shadow-2xl lg:drop-shadow-none">
@@ -83,7 +85,7 @@ export default function PrivateLayout({ children }: PrivateLayoutProps) {
           />
 
           {/* Main Content */}
-          <main className="p-4 -4">
+          <main className="py-4">
             <div className="transition-colors">{children}</div>
           </main>
         </div>
