@@ -6,4 +6,5 @@ export const ApiRoutes = {
   plan: "/admin/plan",
   wallet: "/admin/wallet",
   prompt: "/admin/prompt",
+  admin: "/admin/admin",
 };
