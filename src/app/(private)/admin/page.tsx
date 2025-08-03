@@ -11,24 +11,23 @@ import AdminLoadingState from "@/components/features/admin/AdminLoadingState";
 import AdminErrorState from "@/components/features/admin/AdminErrorState";
 import AdminModal from "@/components/features/admin/AdminModal";
 import DeleteAdminModal from "@/components/features/admin/DeleteAdminModal";
+import AdminDetailsModal from "@/components/features/admin/AdminDetailsModal";
 
 export default function AdminPage() {
-  const [viewMode, setViewMode] = useState<ViewMode>("grid");
-  const [filters, setFilters] = useState<AdminFilters>({
-    search: "",
-  });
+  const { data: admins, isLoading, error, refetch, isFetching } = useAdmins();
+  const [viewMode, setViewMode] = useState<ViewMode>("table");
+  const [filters, setFilters] = useState<AdminFilters>({ search: "" });
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [modalMode, setModalMode] = useState<"create" | "edit">("create");
-  const [selectedAdmin, setSelectedAdmin] = useState<AdminData | null>(null);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
+  const [selectedAdmin, setSelectedAdmin] = useState<AdminData | null>(null);
   const [adminToDelete, setAdminToDelete] = useState<AdminData | null>(null);
-
-  const { data, isLoading, error, refetch, isRefetching } = useAdmins();
+  const [modalMode, setModalMode] = useState<"create" | "edit">("create");
 
   const { filteredAdmins } = useMemo(() => {
-    const admins = data?.data || [];
+    const adminsList = admins?.data || [];
 
-    const filtered = admins.filter((admin) => {
+    const filtered = adminsList.filter((admin: AdminData) => {
       const matchesSearch = admin.username
         .toLowerCase()
         .includes(filters.search.toLowerCase());
@@ -38,7 +37,7 @@ export default function AdminPage() {
     return {
       filteredAdmins: filtered,
     };
-  }, [data?.data, filters]);
+  }, [admins?.data, filters]);
 
   const handleRefresh = () => {
     refetch();
@@ -70,6 +69,16 @@ export default function AdminPage() {
   const closeDeleteModal = () => {
     setIsDeleteModalOpen(false);
     setAdminToDelete(null);
+  };
+
+  const handleViewDetails = (admin: AdminData) => {
+    setSelectedAdmin(admin);
+    setIsDetailsModalOpen(true);
+  };
+
+  const closeDetailsModal = () => {
+    setIsDetailsModalOpen(false);
+    setSelectedAdmin(null);
   };
 
   if (isLoading) {
@@ -108,11 +117,11 @@ export default function AdminPage() {
           <Button
             variant="outline"
             onClick={handleRefresh}
-            disabled={isRefetching}
+            disabled={isFetching}
             className="flex items-center gap-2"
           >
             <RefreshCw
-              className={`h-4 w-4 ${isRefetching ? "animate-spin" : ""}`}
+              className={`h-4 w-4 ${isFetching ? "animate-spin" : ""}`}
             />
             Refresh
           </Button>
@@ -139,10 +148,12 @@ export default function AdminPage() {
           viewMode={viewMode}
           onEdit={handleEditAdmin}
           onDelete={handleDeleteAdmin}
+          onViewDetails={handleViewDetails}
           onAddAdmin={handleAddAdmin}
         />
       </div>
 
+      {/* Modals */}
       <AdminModal
         isOpen={isModalOpen}
         onClose={closeModal}
@@ -154,6 +165,12 @@ export default function AdminPage() {
         isOpen={isDeleteModalOpen}
         onClose={closeDeleteModal}
         admin={adminToDelete}
+      />
+
+      <AdminDetailsModal
+        isOpen={isDetailsModalOpen}
+        onClose={closeDetailsModal}
+        admin={selectedAdmin}
       />
     </div>
   );
