@@ -1,19 +1,18 @@
 "use client";
 
 import React from "react";
-import { Edit, Trash2, User, Calendar, Eye } from "lucide-react";
+import { Trash2, User, Calendar, Eye } from "lucide-react";
 import Button from "@/components/ui/button";
 import { AdminData } from "@/core/types/admin.types";
 import { format } from "date-fns";
 
 interface AdminCardProps {
   admin: AdminData;
-  onEdit?: (admin: AdminData) => void;
   onDelete?: (admin: AdminData) => void;
   onViewDetails?: (admin: AdminData) => void;
 }
 
-export default function AdminCard({ admin, onEdit, onDelete, onViewDetails }: AdminCardProps) {
+export default function AdminCard({ admin, onDelete, onViewDetails }: AdminCardProps) {
   return (
     <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6 hover:shadow-md transition-shadow">
       <div className="flex items-start justify-between mb-4">
@@ -39,15 +38,6 @@ export default function AdminCard({ admin, onEdit, onDelete, onViewDetails }: Ad
             title="View Details"
           >
             <Eye className="h-4 w-4" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => onEdit?.(admin)}
-            className="p-2"
-            title="Edit"
-          >
-            <Edit className="h-4 w-4" />
           </Button>
           <Button
             variant="ghost"

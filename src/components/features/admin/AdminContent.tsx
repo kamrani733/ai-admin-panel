@@ -9,7 +9,6 @@ import { AdminData, ViewMode } from "@/core/types/admin.types";
 interface AdminContentProps {
   admins: AdminData[];
   viewMode: ViewMode;
-  onEdit?: (admin: AdminData) => void;
   onDelete?: (admin: AdminData) => void;
   onViewDetails?: (admin: AdminData) => void;
   onAddAdmin?: () => void;
@@ -18,7 +17,6 @@ interface AdminContentProps {
 export default function AdminContent({
   admins,
   viewMode,
-  onEdit,
   onDelete,
   onViewDetails,
   onAddAdmin,
@@ -50,7 +48,6 @@ export default function AdminContent({
           <AdminCard
             key={admin.id}
             admin={admin}
-            onEdit={onEdit}
             onDelete={onDelete}
             onViewDetails={onViewDetails}
           />
@@ -62,7 +59,6 @@ export default function AdminContent({
   return (
     <AdminTable
       admins={admins}
-      onEdit={onEdit}
       onDelete={onDelete}
       onViewDetails={onViewDetails}
     />

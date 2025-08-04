@@ -1,10 +1,6 @@
 import { useState, useCallback, useEffect } from "react";
 import { useCreateAdmin, useUpdateAdmin } from "./useAdmins";
-import type {
-  CreateAdminRequest,
-  UpdateAdminRequest,
-  AdminData,
-} from "@/core/types/admin.types";
+import type { CreateAdminRequest, AdminData } from "@/core/types/admin.types";
 
 interface UseAdminFormProps {
   mode: "create" | "edit";
@@ -26,7 +22,8 @@ export function useAdminForm({ mode, admin, onSuccess }: UseAdminFormProps) {
   const createAdminMutation = useCreateAdmin();
   const updateAdminMutation = useUpdateAdmin();
 
-  const isLoading = createAdminMutation.isPending || updateAdminMutation.isPending;
+  const isLoading =
+    createAdminMutation.isPending || updateAdminMutation.isPending;
 
   useEffect(() => {
     if (mode === "edit" && admin) {
@@ -44,69 +41,78 @@ export function useAdminForm({ mode, admin, onSuccess }: UseAdminFormProps) {
       username: "",
       password: "",
     });
-  }, [mode, admin?.id]);
+  }, [mode, admin]);
 
-  const handleInputChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+  const handleInputChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      const { name, value } = e.target;
+      setFormData((prev) => ({
+        ...prev,
+        [name]: value,
+      }));
 
-    if (errors[name as keyof typeof errors]) {
-      setErrors((prev) => ({ ...prev, [name]: "" }));
-    }
-  }, [errors]);
+      if (errors[name as keyof typeof errors]) {
+        setErrors((prev) => ({
+          ...prev,
+          [name]: "",
+        }));
+      }
+    },
+    [errors]
+  );
 
   const validateForm = useCallback(() => {
-    const newErrors = { username: "", password: "" };
+    const newErrors = {
+      username: "",
+      password: "",
+    };
 
     if (!formData.username.trim()) {
       newErrors.username = "Username is required";
     }
+
     if (!formData.password.trim()) {
       newErrors.password = "Password is required";
-    } else if (formData.password.length < 4) {
-      newErrors.password = "Password must be at least 4 characters";
+    } else if (formData.password.length < 6) {
+      newErrors.password = "Password must be at least 6 characters";
     }
 
     setErrors(newErrors);
-    return !newErrors.username && !newErrors.password;
-  }, [formData.username, formData.password]);
+    return !Object.values(newErrors).some((error) => error !== "");
+  }, [formData]);
 
-  const handleSubmit = useCallback(async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!validateForm()) return;
+  const handleSubmit = useCallback(
+    async (e: React.FormEvent) => {
+      e.preventDefault();
 
-    try {
-      if (mode === "create") {
-        await createAdminMutation.mutateAsync(formData);
-      } else if (mode === "edit" && admin) {
-        await updateAdminMutation.mutateAsync({
-          id: admin.id,
-          data: formData,
-        });
+      if (!validateForm()) {
+        return;
       }
-      onSuccess?.();
-    } catch (error) {
-      console.error("Form submission error:", error);
-    }
-  }, [mode, admin, formData, validateForm, createAdminMutation, updateAdminMutation, onSuccess]);
 
-  const resetForm = useCallback(() => {
-    if (mode === "edit" && admin) {
-      setFormData({
-        username: admin.username,
-        password: "",
-      });
-    } else {
-      setFormData({
-        username: "",
-        password: "",
-      });
-    }
-    setErrors({
-      username: "",
-      password: "",
-    });
-  }, [mode, admin?.username]);
+      try {
+        if (mode === "create") {
+          await createAdminMutation.mutateAsync(formData);
+        } else if (admin) {
+          await updateAdminMutation.mutateAsync({
+            id: admin.id,
+            data: formData,
+          });
+        }
+        onSuccess?.();
+      } catch (error) {
+        console.error("Form submission error:", error);
+      }
+    },
+    [
+      mode,
+      formData,
+      validateForm,
+      createAdminMutation,
+      updateAdminMutation,
+      admin,
+      onSuccess,
+    ]
+  );
 
   return {
     formData,
@@ -114,6 +120,5 @@ export function useAdminForm({ mode, admin, onSuccess }: UseAdminFormProps) {
     isLoading,
     handleInputChange,
     handleSubmit,
-    resetForm,
   };
 }
