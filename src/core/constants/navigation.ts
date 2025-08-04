@@ -5,6 +5,7 @@ export interface SidebarMenuItem {
   icon: React.ComponentType<{ size?: number }>;
   name: string;
   route: string;
+  requireSuperAdmin?: boolean;
 }
 
 export const SIDEBAR_MENU_LIST: SidebarMenuItem[] = [
@@ -31,6 +32,7 @@ export const SIDEBAR_MENU_LIST: SidebarMenuItem[] = [
     icon: User,
     name: "Admin List",
     route: "/admin",
+    requireSuperAdmin: true,
   },
   {
     id: 5,

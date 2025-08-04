@@ -11,6 +11,7 @@ import {
   DEFAULT_USER_INFO,
 } from "@/core/constants";
 import { useLogout } from "@/core/hook/auth/useLogout";
+import { getSuperAdmin } from "@/core/utils/cookie.service";
 
 interface SidebarMenuProps {
   onItemClick?: () => void;
@@ -18,10 +19,18 @@ interface SidebarMenuProps {
 
 const SidebarMenu = ({ onItemClick }: SidebarMenuProps) => {
   const pathname = usePathname();
+  const isSuperAdmin = getSuperAdmin();
+
+  const filteredMenuItems = SIDEBAR_MENU_LIST.filter(item => {
+    if (item.requireSuperAdmin) {
+      return isSuperAdmin;
+    }
+    return true;
+  });
 
   return (
     <div className="flex flex-col items-start gap-2 rounded-[20px]">
-      {SIDEBAR_MENU_LIST.map((item) => {
+      {filteredMenuItems.map((item) => {
         const IconComponent = item.icon;
         const isActive = pathname === item.route;
 
