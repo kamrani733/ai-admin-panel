@@ -1,92 +1,55 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
-import { Plus, RefreshCw, Grid, List } from "lucide-react";
+import React from "react";
+import { Grid, List, Plus, RefreshCw } from "lucide-react";
 import Button from "@/components/ui/button";
-import { useAdmins } from "@/core/hook/admin/useAdmins";
-import { AdminData, ViewMode, AdminFilters } from "@/core/types/admin.types";
-import { toast } from "sonner";
 import AdminContent from "@/components/features/admin/AdminContent";
+import AdminModal from "@/components/features/admin/AdminModal";
+import AdminDetailsModal from "@/components/features/admin/AdminDetailsModal";
 import AdminLoadingState from "@/components/features/admin/AdminLoadingState";
 import AdminErrorState from "@/components/features/admin/AdminErrorState";
-import AdminModal from "@/components/features/admin/AdminModal";
 import DeleteAdminModal from "@/components/features/admin/DeleteAdminModal";
-import AdminDetailsModal from "@/components/features/admin/AdminDetailsModal";
+import { useAdminPage } from "@/core/hook/admin/useAdminPage";
 
 export default function AdminPage() {
-  const { data: admins, isLoading, error, refetch, isFetching } = useAdmins();
-  const [viewMode, setViewMode] = useState<ViewMode>("table");
-  const [filters, setFilters] = useState<AdminFilters>({ search: "" });
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
-  const [selectedAdmin, setSelectedAdmin] = useState<AdminData | null>(null);
-  const [adminToDelete, setAdminToDelete] = useState<AdminData | null>(null);
-  const [modalMode, setModalMode] = useState<"create" | "edit">("create");
+  const {
+    // State
+    viewMode,
+    filters,
+    isModalOpen,
+    modalMode,
+    isDeleteModalOpen,
+    isDetailsModalOpen,
+    selectedAdmin,
+    adminToDelete,
+    isSuperAdmin,
+    isLoading,
+    error,
+    isFetching,
+    filteredAdmins,
+    
+    // Actions
+    handleRefresh,
+    handleAddAdmin,
+    closeModal,
+    handleDeleteAdmin,
+    closeDeleteModal,
+    handleViewDetails,
+    closeDetailsModal,
+    setViewMode,
+    setFilters,
+  } = useAdminPage();
 
-  const { filteredAdmins } = useMemo(() => {
-    const adminsList = admins?.data || [];
-
-    const filtered = adminsList.filter((admin: AdminData) => {
-      const matchesSearch = admin.username
-        .toLowerCase()
-        .includes(filters.search.toLowerCase());
-      return matchesSearch;
-    });
-
-    return {
-      filteredAdmins: filtered,
-    };
-  }, [admins?.data, filters]);
-
-  const handleRefresh = () => {
-    refetch();
-    toast.success("Admins refreshed successfully!");
-  };
-
-  const handleAddAdmin = () => {
-    setModalMode("create");
-    setSelectedAdmin(null);
-    setIsModalOpen(true);
-  };
-
-  const handleEditAdmin = (admin: AdminData) => {
-    setModalMode("edit");
-    setSelectedAdmin(admin);
-    setIsModalOpen(true);
-  };
-
-  const handleDeleteAdmin = (admin: AdminData) => {
-    setAdminToDelete(admin);
-    setIsDeleteModalOpen(true);
-  };
-
-  const closeModal = () => {
-    setIsModalOpen(false);
-    setSelectedAdmin(null);
-  };
-
-  const closeDeleteModal = () => {
-    setIsDeleteModalOpen(false);
-    setAdminToDelete(null);
-  };
-
-  const handleViewDetails = (admin: AdminData) => {
-    setSelectedAdmin(admin);
-    setIsDetailsModalOpen(true);
-  };
-
-  const closeDetailsModal = () => {
-    setIsDetailsModalOpen(false);
-    setSelectedAdmin(null);
-  };
+  if (!isSuperAdmin) {
+    return null;
+  }
 
   if (isLoading) {
     return <AdminLoadingState />;
   }
 
   if (error) {
-    return <AdminErrorState onRetry={refetch} />;
+    return <AdminErrorState onRetry={handleRefresh} />;
   }
 
   return (
@@ -146,7 +109,6 @@ export default function AdminPage() {
         <AdminContent
           admins={filteredAdmins}
           viewMode={viewMode}
-          onEdit={handleEditAdmin}
           onDelete={handleDeleteAdmin}
           onViewDetails={handleViewDetails}
           onAddAdmin={handleAddAdmin}
