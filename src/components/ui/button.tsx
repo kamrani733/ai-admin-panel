@@ -3,7 +3,14 @@ import { cn } from "@/lib/utils";
 import { Loader2 } from "lucide-react";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "outline" | "ghost" | "destructive";
+  variant?:
+    | "primary"
+    | "secondary"
+    | "outline"
+    | "ghost"
+    | "destructive"
+    | "outlineDestructive"
+    | "default";
   size?: "sm" | "md" | "lg";
   loading?: boolean;
   icon?: React.ReactElement<React.HTMLAttributes<HTMLElement>>;
@@ -36,6 +43,10 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       ghost:
         "hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-900 dark:text-white focus:ring-gray-500",
       destructive: "bg-red-600 hover:bg-red-500 text-white focus:ring-red-500",
+      outlineDestructive:
+        "border border-red-500 dark:border-red-600 bg-transparent hover:bg-red-50 dark:hover:bg-red-600 text-red-50 dark:text-red-100 focus:ring-red-500",
+      default:
+        "bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-gray-500",
     };
 
     const sizes = {
