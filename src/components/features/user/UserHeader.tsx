@@ -55,6 +55,7 @@ export default function UserHeader({
             onClick={onRefresh}
             disabled={isRefreshing}
             className="flex items-center gap-2"
+            data-testid="refresh-button"
           >
             <RefreshCw
               size={16}

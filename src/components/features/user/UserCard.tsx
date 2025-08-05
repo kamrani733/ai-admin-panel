@@ -104,6 +104,7 @@ export default function UserCard({ user, onBlock, onUnblock }: UserCardProps) {
             size="sm"
             onClick={() => onUnblock?.(user)}
             className="text-green-600 hover:text-green-700 border-green-300 hover:border-green-400"
+            data-testid={`unblock-user-${user.id}`}
           >
             <Shield size={16} className="mr-2" />
             Unblock
@@ -114,6 +115,7 @@ export default function UserCard({ user, onBlock, onUnblock }: UserCardProps) {
             size="sm"
             onClick={() => onBlock?.(user)}
             className="text-red-600 hover:text-red-700 border-red-300 hover:border-red-400"
+            data-testid={`block-user-${user.id}`}
           >
             <ShieldOff size={16} className="mr-2" />
             Block

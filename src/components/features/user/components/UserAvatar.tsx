@@ -19,13 +19,13 @@ export default function UserAvatar({
     lg: "w-16 h-16 text-xl",
   };
 
-  const initial = firstName?.charAt(0) || email.charAt(0).toUpperCase();
+  const initial = firstName?.charAt(0) || email?.charAt(0) || "U";
 
   return (
     <div
       className={`bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold ${sizeClasses[size]}`}
     >
-      {initial}
+      {initial.toUpperCase()}
     </div>
   );
 }
