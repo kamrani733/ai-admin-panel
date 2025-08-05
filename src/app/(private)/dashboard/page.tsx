@@ -6,7 +6,6 @@ import {
   Sparkles,
   Wallet,
   BarChart3,
-  Users,
   TrendingUp,
   Plus,
   ArrowRight,

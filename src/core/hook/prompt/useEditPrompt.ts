@@ -7,7 +7,6 @@ import {
   EditPromptParams,
   MutationCallbacks,
   Prompt,
-  UpdatePromptData,
 } from "@/core/types/prompt.type";
 
 export function useEditPrompt() {

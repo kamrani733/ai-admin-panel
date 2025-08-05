@@ -20,7 +20,7 @@ import { useDeletePrompt } from "@/core/hook/prompt/useDeletePrompt";
 import { Prompt } from "@/core/types/prompt.type";
 import { Row } from "@tanstack/react-table";
 import { MoreHorizontal } from "lucide-react";
-import { useRouter } from "next/navigation";
+
 import Button from "@/components/ui/button";
 import PromptDetailsModal from "./prompt-details-modal";
 import PromptCreateModal from "./prompt-create-modal";
@@ -30,7 +30,6 @@ interface ColumnActionProps {
 }
 
 const ColumnAction = ({ row }: ColumnActionProps) => {
-  const router = useRouter();
   const data = row.original;
   const [open, setOpen] = React.useState(false);
   const [openDrop, setOpenDrop] = React.useState(false);

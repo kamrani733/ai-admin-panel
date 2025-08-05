@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { createPortal } from "react-dom";
 import { XIcon } from "lucide-react";
 
 interface DialogProps {
@@ -60,15 +61,24 @@ const DialogContent: React.FC<DialogContentProps> = ({
   className,
 }) => {
   const { open, setOpen } = React.useContext(DialogContext);
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+    return () => setMounted(false);
+  }, []);
 
   React.useEffect(() => {
     if (open) {
       document.body.style.overflow = "hidden";
+      document.body.style.paddingRight = "0px";
     } else {
       document.body.style.overflow = "";
+      document.body.style.paddingRight = "";
     }
     return () => {
       document.body.style.overflow = "";
+      document.body.style.paddingRight = "";
     };
   }, [open]);
 
@@ -78,23 +88,26 @@ const DialogContent: React.FC<DialogContentProps> = ({
         setOpen(false);
       }
     };
-    document.addEventListener("keydown", handleKeyDown);
+    if (open) {
+      document.addEventListener("keydown", handleKeyDown);
+    }
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [setOpen]);
+  }, [setOpen, open]);
 
-  if (!open) return null;
+  if (!open || !mounted) return null;
 
-  return (
-    <div className="fixed inset-0 z-50">
+  const modalContent = (
+    <div className="fixed inset-0 z-[99999] flex items-center justify-center">
       <DialogOverlay />
       <div
-        className={`fixed top-1/2 left-1/2 z-50 w-full max-w-[calc(100%-2rem)] sm:max-w-lg bg-white rounded-lg border p-6 shadow-lg transform -translate-x-1/2 -translate-y-1/2 transition-all duration-200 ${
+        className={`relative z-[100000] w-full max-w-[calc(100%-2rem)] sm:max-w-lg bg-white dark:bg-gray-800 rounded-lg p-6 shadow-xl transform transition-all duration-200 max-h-[90vh] overflow-y-auto ${
           open ? "opacity-100 scale-100" : "opacity-0 scale-95"
         } ${className}`}
+        onClick={(e) => e.stopPropagation()}
       >
         {children}
         <button
-          className="absolute top-4 right-4 opacity-70 hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 focus:outline-none rounded-xs transition-opacity"
+          className="absolute top-4 right-4 opacity-70 hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 focus:outline-none rounded-xs transition-opacity z-[100001]"
           onClick={() => setOpen(false)}
           aria-label="Close"
         >
@@ -103,13 +116,15 @@ const DialogContent: React.FC<DialogContentProps> = ({
       </div>
     </div>
   );
+
+  return createPortal(modalContent, document.body);
 };
 
 const DialogOverlay: React.FC<{ className?: string }> = ({ className }) => {
   const { setOpen } = React.useContext(DialogContext);
   return (
     <div
-      className={`fixed inset-0 z-50 bg-black/50 transition-opacity duration-200 ${
+      className={`absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-200 ${
         className || ""
       }`}
       onClick={() => setOpen(false)}

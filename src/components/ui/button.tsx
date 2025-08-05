@@ -42,7 +42,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         "border border-gray-300 dark:border-gray-600 bg-transparent hover:bg-gray-50 dark:hover:bg-gray-800 text-gray-900 dark:text-white focus:ring-gray-500",
       ghost:
         "hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-900 dark:text-white focus:ring-gray-500",
-      destructive: "bg-red-600 hover:bg-red-500 text-white focus:ring-red-500",
+      destructive: " bg-red-500 hover:bg-red-600 text-white focus:ring-red-500",
       outlineDestructive:
         "border border-red-500 dark:border-red-600 bg-transparent hover:bg-red-50 dark:hover:bg-red-600 text-red-50 dark:text-red-100 focus:ring-red-500",
       default:

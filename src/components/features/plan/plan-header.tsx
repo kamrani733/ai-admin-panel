@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Crown, DollarSign, Timer, Zap } from "lucide-react";
+import { Plus, Crown, DollarSign, Timer } from "lucide-react";
 import Button from "@/components/ui/button";
 import PlanCreateModal from "./plan-create-modal";
 import useGetAllPlans from "@/core/hook/plan/useGetAllPlans";
