@@ -35,29 +35,36 @@ export function useBlockUser() {
   return useMutation({
     mutationFn: blockUser,
     onSuccess: (data, userId) => {
-      queryClient.setQueryData([USER_QUERY_KEY], (oldData: any) => {
-        if (oldData?.data?.items) {
-          return {
-            ...oldData,
-            data: {
-              ...oldData.data,
-              items: oldData.data.items.map((user: any) =>
-                user.id === userId
-                  ? { ...user, blocked: true, isBlocked: true }
-                  : user
-              ),
-            },
-          };
+      queryClient.setQueryData([USER_QUERY_KEY], (oldData: unknown) => {
+        if (oldData && typeof oldData === 'object' && 'data' in oldData) {
+          const typedOldData = oldData as { data: { items: unknown[] } };
+          if (typedOldData?.data?.items) {
+            return {
+              ...typedOldData,
+              data: {
+                ...typedOldData.data,
+                items: typedOldData.data.items.map((user: unknown) => {
+                  const typedUser = user as { id: string; [key: string]: unknown };
+                  return typedUser.id === userId
+                    ? { ...typedUser, blocked: true, isBlocked: true }
+                    : typedUser;
+                }),
+              },
+            };
+          }
         }
         return oldData;
       });
 
-      queryClient.setQueryData([USER_QUERY_KEY, userId], (oldData: any) => {
-        if (oldData?.data) {
-          return {
-            ...oldData,
-            data: { ...oldData.data, blocked: true, isBlocked: true },
-          };
+      queryClient.setQueryData([USER_QUERY_KEY, userId], (oldData: unknown) => {
+        if (oldData && typeof oldData === 'object' && 'data' in oldData) {
+          const typedOldData = oldData as { data: unknown };
+          if (typedOldData?.data) {
+            return {
+              ...typedOldData,
+              data: { ...typedOldData.data as object, blocked: true, isBlocked: true },
+            };
+          }
         }
         return oldData;
       });
@@ -65,8 +72,11 @@ export function useBlockUser() {
       queryClient.invalidateQueries({ queryKey: [USER_QUERY_KEY] });
       toast.success("User blocked successfully!");
     },
-    onError: (error: any) => {
-      toast.error(error?.response?.data?.message || "Failed to block user");
+    onError: (error: unknown) => {
+      const errorMessage = error && typeof error === 'object' && 'response' in error 
+        ? (error as { response?: { data?: { message?: string } } }).response?.data?.message 
+        : "Failed to block user";
+      toast.error(errorMessage || "Failed to block user");
     },
   });
 }
@@ -77,29 +87,36 @@ export function useUnblockUser() {
   return useMutation({
     mutationFn: unblockUser,
     onSuccess: (data, userId) => {
-      queryClient.setQueryData([USER_QUERY_KEY], (oldData: any) => {
-        if (oldData?.data?.items) {
-          return {
-            ...oldData,
-            data: {
-              ...oldData.data,
-              items: oldData.data.items.map((user: any) =>
-                user.id === userId
-                  ? { ...user, blocked: false, isBlocked: false }
-                  : user
-              ),
-            },
-          };
+      queryClient.setQueryData([USER_QUERY_KEY], (oldData: unknown) => {
+        if (oldData && typeof oldData === 'object' && 'data' in oldData) {
+          const typedOldData = oldData as { data: { items: unknown[] } };
+          if (typedOldData?.data?.items) {
+            return {
+              ...typedOldData,
+              data: {
+                ...typedOldData.data,
+                items: typedOldData.data.items.map((user: unknown) => {
+                  const typedUser = user as { id: string; [key: string]: unknown };
+                  return typedUser.id === userId
+                    ? { ...typedUser, blocked: false, isBlocked: false }
+                    : typedUser;
+                }),
+              },
+            };
+          }
         }
         return oldData;
       });
 
-      queryClient.setQueryData([USER_QUERY_KEY, userId], (oldData: any) => {
-        if (oldData?.data) {
-          return {
-            ...oldData,
-            data: { ...oldData.data, blocked: false, isBlocked: false },
-          };
+      queryClient.setQueryData([USER_QUERY_KEY, userId], (oldData: unknown) => {
+        if (oldData && typeof oldData === 'object' && 'data' in oldData) {
+          const typedOldData = oldData as { data: unknown };
+          if (typedOldData?.data) {
+            return {
+              ...typedOldData,
+              data: { ...typedOldData.data as object, blocked: false, isBlocked: false },
+            };
+          }
         }
         return oldData;
       });
@@ -107,8 +124,11 @@ export function useUnblockUser() {
       queryClient.invalidateQueries({ queryKey: [USER_QUERY_KEY] });
       toast.success("User unblocked successfully!");
     },
-    onError: (error: any) => {
-      toast.error(error?.response?.data?.message || "Failed to unblock user");
+    onError: (error: unknown) => {
+      const errorMessage = error && typeof error === 'object' && 'response' in error 
+        ? (error as { response?: { data?: { message?: string } } }).response?.data?.message 
+        : "Failed to unblock user";
+      toast.error(errorMessage || "Failed to unblock user");
     },
   });
 }

@@ -26,7 +26,7 @@ export interface UserData {
   blocked: boolean;
   createdAt: string;
   updatedAt: string;
-  activePlan: any | null;
+  activePlan: Record<string, unknown> | null;
   devices: DeviceData[];
   isBlocked: boolean;
 }

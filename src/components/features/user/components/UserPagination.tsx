@@ -73,9 +73,9 @@ export default function UserPagination({
 
   return (
     <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white dark:bg-gray-800 rounded-lg shadow p-4">
-      {/* <div className="text-sm text-gray-500 dark:text-gray-400">
+      <div className="text-sm text-gray-500 dark:text-gray-400">
         Showing {startItem} to {endItem} of {totalItems} results
-      </div> */}
+      </div>
 
       <Pagination>
         <PaginationContent>
