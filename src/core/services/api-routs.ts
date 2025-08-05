@@ -8,4 +8,5 @@ export const ApiRoutes = {
   wallet: "/admin/wallet",
   user: "/admin/user",
   prompt: "/admin/prompt",
+  admin: "/admin/admin",
 };

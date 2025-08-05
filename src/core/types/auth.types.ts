@@ -2,8 +2,9 @@ export interface LoginResponse {
   success: boolean;
   data: {
     accessToken: string;
-    refreshToken:string;
-     newUser: boolean;
+    refreshToken: string;
+    newUser: boolean;
+    superAdmin: boolean;
   };
   message: string;
   code: number;

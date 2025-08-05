@@ -13,7 +13,11 @@ async function Login({
   });
 
   if (response.data && response.data.success && response.data.data.accessToken && response.data.data.refreshToken) {
-    setAuthToken(response.data.data.accessToken,response.data.data.refreshToken);
+    setAuthToken(
+      response.data.data.accessToken,
+      response.data.data.refreshToken,
+      response.data.data.superAdmin
+    );
   }
 
   return response.data;
