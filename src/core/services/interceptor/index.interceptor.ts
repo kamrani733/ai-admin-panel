@@ -1,8 +1,14 @@
-import { getAuthToken,getRefreshToken,setAuthToken,removeAuthToken } from "@/core/utils/cookie.service";
+import {
+  getAuthToken,
+  getRefreshToken,
+  setAuthToken,
+  removeAuthToken,
+  getSuperAdmin,
+} from "@/core/utils/cookie.service";
 import { ApiRoutes } from "@/core/services/api-routs";
 import axios from "axios";
 
-const API_BASE_URL ="http://65.109.170.10:2021" ;
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 // http://65.109.170.10:2021
 // process.env.NEXT_PUBLIC_API_BASE_URL
 const instance = axios.create({
@@ -13,15 +19,13 @@ const instance = axios.create({
   withCredentials: false,
 });
 
-instance.interceptors.request.use((config) =>{
+instance.interceptors.request.use((config) => {
   const token = getAuthToken();
   if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
-      }
-    return config;
-}
-);
-
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
 
 instance.interceptors.response.use(
   (response) => response,
@@ -40,7 +44,7 @@ instance.interceptors.response.use(
       try {
         const response = await axios.post(
           `${API_BASE_URL}${ApiRoutes.refreshToken}`,
-          {}, 
+          {},
           {
             headers: {
               "x-refresh-token": refreshToken,
@@ -50,24 +54,26 @@ instance.interceptors.response.use(
         );
 
         const newAccessToken = response.data?.data?.accessToken;
-        const newRefreshToken = response.data?.data?.refreshToken ?  response.data?.data?.refreshToken : refreshToken;
+        const newRefreshToken = response.data?.data?.refreshToken
+          ? response.data?.data?.refreshToken
+          : refreshToken;
 
         if (newAccessToken && newRefreshToken) {
-          setAuthToken(newAccessToken, newRefreshToken);
+          const currentSuperAdmin = getSuperAdmin();
+          setAuthToken(newAccessToken, newRefreshToken, currentSuperAdmin);
           originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
-          return instance(originalRequest); 
+          return instance(originalRequest);
         }
       } catch (refreshError) {
         console.error("🔁 Refresh token failed", refreshError);
         removeAuthToken();
-         window.location.href = ApiRoutes.login;
+        window.location.href = ApiRoutes.login;
       }
     }
 
     return Promise.reject(error);
   }
 );
-
 
 const apiMethods = {
   get: instance.get,

@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect } from "react";
 import { useCreateWallet, useUpdateWallet } from "./useWallets";
-import type { CreateWalletRequest, UpdateWalletRequest, WalletData } from "@/core/types/wallet.types";
+import type { CreateWalletRequest, WalletData } from "@/core/types/wallet.types";
 
 interface UseWalletFormProps {
   mode: "create" | "edit";
@@ -50,7 +50,7 @@ export function useWalletForm({ mode, wallet, onSuccess }: UseWalletFormProps) {
       mnemonic: "",
       mainAddress: "",
     });
-  }, [mode, wallet?.id]);
+  }, [mode, wallet]);
 
   const handleInputChange = useCallback((e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -127,7 +127,7 @@ export function useWalletForm({ mode, wallet, onSuccess }: UseWalletFormProps) {
       mnemonic: "",
       mainAddress: "",
     });
-  }, [mode, wallet?.title, wallet?.network, wallet?.mnemonic, wallet?.mainAddress]);
+  }, [mode, wallet]);
 
   return {
     formData,
