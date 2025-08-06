@@ -4,7 +4,7 @@ import UsersPage from './page';
 import { useUsers, useBlockUser, useUnblockUser } from '@/core/hook/user/useUsers';
 import { useUsersPageState } from '@/core/hook/user/useUsersPageState';
 import { useDebounce } from '@/lib/use-debounce';
-import { USER_PAGINATION, USER_FILTER_OPTIONS } from '@/core/constants/user';
+import {  USER_FILTER_OPTIONS } from '@/core/constants/user';
 import { UserData } from '@/core/types/user.types';
 
 // Mock dependencies with TypeScript types
