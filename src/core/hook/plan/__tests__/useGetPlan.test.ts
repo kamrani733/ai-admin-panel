@@ -112,7 +112,7 @@ describe("useGetPlan", () => {
 
   it("should handle undefined planId gracefully", () => {
     const { result } = renderHook(
-      () => useGetPlan({ planId: undefined as any }),
+      () => useGetPlan({ planId: undefined as unknown as string }),
       {
         wrapper: createWrapper(),
       }
