@@ -60,11 +60,11 @@ export default function UserDevicesCard({ user }: UserDevicesCardProps) {
         </h2>
         <div className="flex items-center gap-4 text-sm">
           <div className="flex items-center gap-1 text-green-600">
-            <Wifi size={16} />
+            <Wifi size={16} data-testid="wifi-icon" />
             <span>{activeDevices.length} Active</span>
           </div>
           <div className="flex items-center gap-1 text-gray-500">
-            <WifiOff size={16} />
+            <WifiOff size={16} data-testid="wifi-off-icon" />
             <span>{inactiveDevices.length} Inactive</span>
           </div>
         </div>
@@ -110,7 +110,7 @@ export default function UserDevicesCard({ user }: UserDevicesCardProps) {
         </div>
       ) : (
         <div className="text-center py-8">
-          <Smartphone size={48} className="mx-auto text-gray-400 mb-4" />
+          <Smartphone size={48} className="mx-auto text-gray-400 mb-4" data-testid="smartphone-icon" />
           <p className="text-gray-500 dark:text-gray-400">
             No devices connected
           </p>
