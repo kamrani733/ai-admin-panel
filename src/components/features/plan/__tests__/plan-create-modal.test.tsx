@@ -22,7 +22,7 @@ jest.mock("next/navigation", () => ({
 }));
 
 jest.mock("@/components/ui/dialog", () => ({
-  Dialog: ({ children, open, onOpenChange }: any) => (
+  Dialog: ({ children, open, onOpenChange }: { children: React.ReactNode; open: boolean; onOpenChange: (open: boolean) => void }) => (
     <div data-testid="dialog" data-open={open}>
       {open && children}
       <button data-testid="dialog-close" onClick={() => onOpenChange(false)}>
@@ -30,38 +30,45 @@ jest.mock("@/components/ui/dialog", () => ({
       </button>
     </div>
   ),
-  DialogContent: ({ children }: any) => (
+  DialogContent: ({ children }: { children: React.ReactNode }) => (
     <div data-testid="dialog-content">{children}</div>
   ),
-  DialogHeader: ({ children }: any) => (
+  DialogHeader: ({ children }: { children: React.ReactNode }) => (
     <div data-testid="dialog-header">{children}</div>
   ),
-  DialogTitle: ({ children }: any) => (
+  DialogTitle: ({ children }: { children: React.ReactNode }) => (
     <h2 data-testid="dialog-title">{children}</h2>
   ),
 }));
 
 jest.mock("@/components/ui/form", () => ({
-  Form: ({ children }: any) => <div data-testid="form">{children}</div>,
-  FormControl: ({ children }: any) => (
+  Form: ({ children }: { children: React.ReactNode }) => <div data-testid="form">{children}</div>,
+  FormControl: ({ children }: { children: React.ReactNode }) => (
     <div data-testid="form-control">{children}</div>
   ),
-  FormField: ({ render, name }: any) => (
+  FormField: ({ render, name }: { render: (props: { field: { name: string; onChange: () => void; value: string } }) => React.ReactNode; name: string }) => (
     <div data-testid={`form-field-${name}`}>
       {render({ field: { name, onChange: jest.fn(), value: "" } })}
     </div>
   ),
-  FormItem: ({ children }: any) => (
+  FormItem: ({ children }: { children: React.ReactNode }) => (
     <div data-testid="form-item">{children}</div>
   ),
-  FormLabel: ({ children }: any) => (
+  FormLabel: ({ children }: { children: React.ReactNode }) => (
     <label data-testid="form-label">{children}</label>
   ),
   FormMessage: () => <div data-testid="form-message"></div>,
 }));
 
 jest.mock("@/components/ui/input", () => {
-  return function MockInput(props: any) {
+  const MockInput = (props: {
+    name?: string;
+    placeholder?: string;
+    disabled?: boolean;
+    type?: string;
+    step?: string;
+    [key: string]: unknown;
+  }) => {
     return (
       <input
         data-testid={`input-${props.name || "default"}`}
@@ -73,10 +80,16 @@ jest.mock("@/components/ui/input", () => {
       />
     );
   };
+  MockInput.displayName = 'MockInput';
+  return MockInput;
 });
 
 jest.mock("@/components/ui/textarea", () => ({
-  Textarea: (props: any) => (
+  Textarea: (props: {
+    placeholder?: string;
+    disabled?: boolean;
+    [key: string]: unknown;
+  }) => (
     <textarea
       data-testid="textarea"
       placeholder={props.placeholder}
@@ -87,16 +100,23 @@ jest.mock("@/components/ui/textarea", () => ({
 }));
 
 jest.mock("@/components/ui/button", () => {
-  return function MockButton({
+  const MockButton = ({
     children,
     onClick,
     disabled,
     type,
-    variant,
-    size,
     className,
     ...props
-  }: any) {
+  }: {
+    children?: React.ReactNode;
+    onClick?: () => void;
+    disabled?: boolean;
+    type?: string;
+    variant?: string;
+    size?: string;
+    className?: string;
+    [key: string]: unknown;
+  }) => {
     return (
       <button
         data-testid={`button-${type || "button"}`}
@@ -109,6 +129,8 @@ jest.mock("@/components/ui/button", () => {
       </button>
     );
   };
+  MockButton.displayName = 'MockButton';
+  return MockButton;
 });
 
 jest.mock("lucide-react", () => ({
@@ -138,9 +160,11 @@ const createWrapper = () => {
       },
     },
   });
-  return ({ children }: { children: React.ReactNode }) => (
+  const Wrapper = ({ children }: { children: React.ReactNode }) => (
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
+  Wrapper.displayName = 'TestWrapper';
+  return Wrapper;
 };
 
 const mockPlan: Plan = {

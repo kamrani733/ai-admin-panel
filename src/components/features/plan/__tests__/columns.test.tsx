@@ -6,13 +6,15 @@ import { Plan } from "@/core/types/plan.type";
 import { ColumnDef } from "@tanstack/react-table";
 
 jest.mock("../column-action", () => {
-  return function MockColumnAction({ row }: any) {
+  const MockColumnAction = ({ row }: { row: { original: { id: string } } }) => {
     return (
       <div data-testid="column-action" data-plan-id={row.original.id}>
         Column Action
       </div>
     );
   };
+  MockColumnAction.displayName = "MockColumnAction";
+  return MockColumnAction;
 });
 
 jest.mock("lucide-react", () => ({
@@ -31,9 +33,11 @@ const createWrapper = () => {
       },
     },
   });
-  return ({ children }: { children: React.ReactNode }) => (
+  const Wrapper = ({ children }: { children: React.ReactNode }) => (
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
+  Wrapper.displayName = "TestWrapper";
+  return Wrapper;
 };
 
 const mockPlan: Plan = {
@@ -51,12 +55,13 @@ const mockPlan: Plan = {
 
 const mockRow = {
   original: mockPlan,
-  getValue: (key: string) => (mockPlan as any)[key],
+  getValue: (key: string) =>
+    (mockPlan as unknown as Record<string, unknown>)[key],
 };
 
 const renderColumnHeader = (column: ColumnDef<Plan>) => {
   if (typeof column.header === "function") {
-    const HeaderComponent = column.header as any;
+    const HeaderComponent = column.header as React.ComponentType;
     return render(<HeaderComponent />, { wrapper: createWrapper() });
   }
   return null;
@@ -64,7 +69,9 @@ const renderColumnHeader = (column: ColumnDef<Plan>) => {
 
 const renderColumnCell = (column: ColumnDef<Plan>, row = mockRow) => {
   if (typeof column.cell === "function") {
-    const CellComponent = column.cell as any;
+    const CellComponent = column.cell as React.ComponentType<{
+      row: typeof row;
+    }>;
     return render(<CellComponent row={row} />, { wrapper: createWrapper() });
   }
   return null;
@@ -79,7 +86,9 @@ describe("PlansColumns", () => {
     const titleColumn = PlansColumns[0];
 
     it("should have correct accessor key", () => {
-      expect((titleColumn as any).accessorKey).toBe("title");
+      expect((titleColumn as { accessorKey: string }).accessorKey).toBe(
+        "title"
+      );
     });
 
     it("should render header with crown icon and title", () => {
@@ -102,7 +111,9 @@ describe("PlansColumns", () => {
     const durationColumn = PlansColumns[1];
 
     it("should have correct accessor key", () => {
-      expect((durationColumn as any).accessorKey).toBe("duration");
+      expect((durationColumn as { accessorKey: string }).accessorKey).toBe(
+        "duration"
+      );
     });
 
     it("should render header with clock icon and duration", () => {
@@ -179,7 +190,9 @@ describe("PlansColumns", () => {
     const priceColumn = PlansColumns[2];
 
     it("should have correct accessor key", () => {
-      expect((priceColumn as any).accessorKey).toBe("price");
+      expect((priceColumn as { accessorKey: string }).accessorKey).toBe(
+        "price"
+      );
     });
 
     it("should render header with dollar sign icon and price", () => {
@@ -234,7 +247,9 @@ describe("PlansColumns", () => {
     const createdAtColumn = PlansColumns[3];
 
     it("should have correct accessor key", () => {
-      expect((createdAtColumn as any).accessorKey).toBe("createdAt");
+      expect((createdAtColumn as { accessorKey: string }).accessorKey).toBe(
+        "createdAt"
+      );
     });
 
     it("should render header with calendar icon and created", () => {
@@ -302,9 +317,11 @@ describe("PlansColumns", () => {
 
       PlansColumns.forEach((column, index) => {
         if (index < 4) {
-          expect((column as any).accessorKey).toBe(expectedColumns[index]);
+          expect((column as { accessorKey: string }).accessorKey).toBe(
+            expectedColumns[index]
+          );
         } else {
-          expect((column as any).id).toBe(expectedColumns[index]);
+          expect((column as { id: string }).id).toBe(expectedColumns[index]);
         }
       });
     });

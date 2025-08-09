@@ -12,7 +12,7 @@ const mockUseDeletePlan = useDeletePlan as jest.MockedFunction<
 >;
 
 jest.mock("../plan-details-modal", () => {
-  return function MockPlanDetailsModal({ isOpen, onClose, planId }: any) {
+  const MockPlanDetailsModal = ({ isOpen, onClose, planId }: { isOpen: boolean; onClose: () => void; planId: string }) => {
     return (
       <div
         data-testid="plan-details-modal"
@@ -30,15 +30,22 @@ jest.mock("../plan-details-modal", () => {
       </div>
     );
   };
+  MockPlanDetailsModal.displayName = 'MockPlanDetailsModal';
+  return MockPlanDetailsModal;
 });
 
 jest.mock("../plan-create-modal", () => {
-  return function MockPlanCreateModal({
+  const MockPlanCreateModal = ({
     isOpen,
     onClose,
     isEditing,
     initialData,
-  }: any) {
+  }: {
+    isOpen: boolean;
+    onClose: () => void;
+    isEditing: boolean;
+    initialData?: unknown;
+  }) => {
     return (
       <div
         data-testid="plan-create-modal"
@@ -57,10 +64,12 @@ jest.mock("../plan-create-modal", () => {
       </div>
     );
   };
+  MockPlanCreateModal.displayName = 'MockPlanCreateModal';
+  return MockPlanCreateModal;
 });
 
 jest.mock("@/components/ui/dialog", () => ({
-  Dialog: ({ children, open, onOpenChange }: any) => (
+  Dialog: ({ children, open, onOpenChange }: { children: React.ReactNode; open: boolean; onOpenChange: (open: boolean) => void }) => (
     <div data-testid="dialog" data-open={open}>
       {open && children}
       <button data-testid="dialog-close" onClick={() => onOpenChange(false)}>
@@ -68,33 +77,33 @@ jest.mock("@/components/ui/dialog", () => ({
       </button>
     </div>
   ),
-  DialogContent: ({ children }: any) => (
+  DialogContent: ({ children }: { children: React.ReactNode }) => (
     <div data-testid="dialog-content">{children}</div>
   ),
-  DialogHeader: ({ children }: any) => (
+  DialogHeader: ({ children }: { children: React.ReactNode }) => (
     <div data-testid="dialog-header">{children}</div>
   ),
-  DialogTitle: ({ children }: any) => (
+  DialogTitle: ({ children }: { children: React.ReactNode }) => (
     <h2 data-testid="dialog-title">{children}</h2>
   ),
-  DialogDescription: ({ children }: any) => (
+  DialogDescription: ({ children }: { children: React.ReactNode }) => (
     <div data-testid="dialog-description">{children}</div>
   ),
-  DialogFooter: ({ children }: any) => (
+  DialogFooter: ({ children }: { children: React.ReactNode }) => (
     <div data-testid="dialog-footer">{children}</div>
   ),
 }));
 
 jest.mock("@/components/ui/dropdown-menu", () => ({
-  DropdownMenu: ({ children, open, onOpenChange }: any) => (
+  DropdownMenu: ({ children, open, onOpenChange }: { children: React.ReactNode; open?: boolean; onOpenChange?: (open: boolean) => void }) => (
     <div data-testid="dropdown-menu" data-open={open}>
       {children}
-      <button data-testid="dropdown-close" onClick={() => onOpenChange(false)}>
+      <button data-testid="dropdown-close" onClick={() => onOpenChange?.(false)}>
         Close Dropdown
       </button>
     </div>
   ),
-  DropdownMenuTrigger: ({ children, className, onClick }: any) => (
+  DropdownMenuTrigger: ({ children, className, onClick }: { children: React.ReactNode; className?: string; onClick?: () => void }) => (
     <button
       data-testid="dropdown-trigger"
       className={className}
@@ -103,10 +112,10 @@ jest.mock("@/components/ui/dropdown-menu", () => ({
       {children}
     </button>
   ),
-  DropdownMenuContent: ({ children }: any) => (
+  DropdownMenuContent: ({ children }: { children: React.ReactNode }) => (
     <div data-testid="dropdown-content">{children}</div>
   ),
-  DropdownMenuItem: ({ children, onSelect, variant }: any) => (
+  DropdownMenuItem: ({ children, onSelect, variant }: { children: React.ReactNode; onSelect?: () => void; variant?: string }) => (
     <button
       data-testid="dropdown-item"
       data-variant={variant}
@@ -139,9 +148,11 @@ const createWrapper = () => {
       },
     },
   });
-  return ({ children }: { children: React.ReactNode }) => (
+  const Wrapper = ({ children }: { children: React.ReactNode }) => (
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
+  Wrapper.displayName = 'TestWrapper';
+  return Wrapper;
 };
 
 const mockPlan: Plan = {

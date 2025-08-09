@@ -7,7 +7,7 @@ import useGetAllPlans from "@/core/hook/plan/useGetAllPlans";
 // Mock dependencies
 jest.mock("@/core/hook/plan/useGetAllPlans");
 jest.mock("../plan-create-modal", () => {
-  return function MockPlanCreateModal({ isOpen, onClose, isEditing }: any) {
+  const MockPlanCreateModal = ({ isOpen, onClose, isEditing }: { isOpen: boolean; onClose: () => void; isEditing: boolean }) => {
     return isOpen ? (
       <div data-testid="plan-create-modal">
         <div>Plan Create Modal</div>
@@ -18,6 +18,8 @@ jest.mock("../plan-create-modal", () => {
       </div>
     ) : null;
   };
+  MockPlanCreateModal.displayName = 'MockPlanCreateModal';
+  return MockPlanCreateModal;
 });
 
 jest.mock("lucide-react", () => ({
@@ -28,13 +30,19 @@ jest.mock("lucide-react", () => ({
 }));
 
 jest.mock("@/components/ui/button", () => {
-  return function MockButton({
+  const MockButton = ({
     children,
     onClick,
     className,
     icon,
     ...props
-  }: any) {
+  }: {
+    children?: React.ReactNode;
+    onClick?: () => void;
+    className?: string;
+    icon?: React.ReactNode;
+    [key: string]: unknown;
+  }) => {
     return (
       <button onClick={onClick} className={className} {...props}>
         {icon}
@@ -42,6 +50,8 @@ jest.mock("@/components/ui/button", () => {
       </button>
     );
   };
+  MockButton.displayName = 'MockButton';
+  return MockButton;
 });
 
 const mockUseGetAllPlans = useGetAllPlans as jest.MockedFunction<
@@ -56,9 +66,11 @@ const createWrapper = () => {
       },
     },
   });
-  return ({ children }: { children: React.ReactNode }) => (
+  const Wrapper = ({ children }: { children: React.ReactNode }) => (
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
+  Wrapper.displayName = 'TestWrapper';
+  return Wrapper;
 };
 
 describe("PlanHeader", () => {

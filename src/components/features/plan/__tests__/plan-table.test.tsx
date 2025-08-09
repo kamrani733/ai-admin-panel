@@ -19,7 +19,7 @@ jest.mock("sonner", () => ({
 }));
 
 jest.mock("@/components/ui/data-table", () => ({
-  DataTable: ({ columns, data }: any) => (
+  DataTable: ({ data }: { columns: unknown; data: unknown }) => (
     <div data-testid="data-table">
       <div data-testid="table-data">{JSON.stringify(data)}</div>
     </div>
@@ -40,7 +40,7 @@ jest.mock("../columns", () => ({
 }));
 
 jest.mock("@/components/ui/skeleton", () => ({
-  Skeleton: ({ className }: any) => (
+  Skeleton: ({ className }: { className?: string }) => (
     <div data-testid="skeleton" className={className}></div>
   ),
 }));
@@ -68,9 +68,11 @@ const createWrapper = () => {
       },
     },
   });
-  return ({ children }: { children: React.ReactNode }) => (
+  const Wrapper = ({ children }: { children: React.ReactNode }) => (
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
+  Wrapper.displayName = "TestWrapper";
+  return Wrapper;
 };
 
 describe("PlanTable", () => {
@@ -84,7 +86,9 @@ describe("PlanTable", () => {
       prefetch: jest.fn(),
     });
 
-    mockUseSearchParams.mockReturnValue(mockSearchParams as any);
+    mockUseSearchParams.mockReturnValue(
+      mockSearchParams as unknown as ReturnType<typeof useSearchParams>
+    );
     mockSearchParams.get.mockImplementation((key: string) => {
       if (key === "page") return "1";
       if (key === "perPage") return "8";

@@ -11,7 +11,7 @@ const mockUseGetPlan = useGetPlan as jest.MockedFunction<typeof useGetPlan>;
 
 // Mock UI components
 jest.mock("@/components/ui/dialog", () => ({
-  Dialog: ({ children, open, onOpenChange }: any) => (
+  Dialog: ({ children, open, onOpenChange }: { children: React.ReactNode; open: boolean; onOpenChange: (open: boolean) => void }) => (
     <div data-testid="dialog" data-open={open}>
       {open && children}
       <button data-testid="dialog-close" onClick={() => onOpenChange(false)}>
@@ -19,22 +19,22 @@ jest.mock("@/components/ui/dialog", () => ({
       </button>
     </div>
   ),
-  DialogContent: ({ children }: any) => (
+  DialogContent: ({ children }: { children: React.ReactNode }) => (
     <div data-testid="dialog-content">{children}</div>
   ),
-  DialogHeader: ({ children }: any) => (
+  DialogHeader: ({ children }: { children: React.ReactNode }) => (
     <div data-testid="dialog-header">{children}</div>
   ),
-  DialogTitle: ({ children }: any) => (
+  DialogTitle: ({ children }: { children: React.ReactNode }) => (
     <h2 data-testid="dialog-title">{children}</h2>
   ),
-  DialogDescription: ({ children }: any) => (
+  DialogDescription: ({ children }: { children: React.ReactNode }) => (
     <div data-testid="dialog-description">{children}</div>
   ),
 }));
 
 jest.mock("@/components/ui/skeleton", () => ({
-  Skeleton: ({ className }: any) => (
+  Skeleton: ({ className }: { className?: string }) => (
     <div data-testid="skeleton" className={className}></div>
   ),
 }));
@@ -57,9 +57,11 @@ const createWrapper = () => {
       },
     },
   });
-  return ({ children }: { children: React.ReactNode }) => (
+  const Wrapper = ({ children }: { children: React.ReactNode }) => (
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
+  Wrapper.displayName = 'TestWrapper';
+  return Wrapper;
 };
 
 const mockPlan: Plan = {
