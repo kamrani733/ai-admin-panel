@@ -20,7 +20,6 @@ async function getPlans({
 }
 
 async function getPlanById(id: string) {
-  console.log(`${ApiRoutes.plan}/${id}` ,'This is `${ApiRoutes.plan}/${id}`')
   const response = await http.get(`${ApiRoutes.plan}/${id}`);
   return response.data;
 }
