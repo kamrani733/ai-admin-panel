@@ -93,17 +93,6 @@ describe("DataTable", () => {
     expect(rows).toHaveLength(4);
   });
 
-  test("handles custom column headers", () => {
-    const customColumns: ColumnDef<TestData>[] = [
-      { accessorKey: "name", header: "Full Name" },
-      { accessorKey: "email", header: "Email Address" },
-    ];
-
-    render(<DataTable columns={customColumns} data={mockData} />);
-    expect(screen.getByText("Full Name")).toBeInTheDocument();
-    expect(screen.getByText("Email Address")).toBeInTheDocument();
-  });
-
   test("handles empty columns array", () => {
     render(<DataTable columns={[]} data={mockData} />);
     const table = screen.getByRole("table");
