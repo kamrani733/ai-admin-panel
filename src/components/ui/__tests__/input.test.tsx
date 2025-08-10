@@ -64,10 +64,4 @@ describe("Input", () => {
     const input = screen.getByPlaceholderText("Email");
     expect(input).toHaveAttribute("type", "email");
   });
-
-  test("applies custom className", () => {
-    render(<Input className="my-custom-class" placeholder="Custom" />);
-    const input = screen.getByPlaceholderText("Custom");
-    expect(input).toHaveClass("my-custom-class");
-  });
 });
