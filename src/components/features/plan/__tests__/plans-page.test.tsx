@@ -2,111 +2,135 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import PlansPage from "../plans-page";
+import useGetAllPlans from "@/core/hook/plan/useGetAllPlans";
 
-jest.mock("../plan-header", () => {
-  return function MockPlanHeader() {
-    return <div data-testid="plan-header">Plan Header</div>;
+jest.mock("@/core/hook/plan/useGetAllPlans");
+
+// Mock UI components
+jest.mock("@/components/ui/button", () => {
+  return function Button({ children, ...props }: React.ButtonHTMLAttributes<HTMLButtonElement> & { children: React.ReactNode }) {
+    return <button {...props}>{children}</button>;
   };
 });
 
-jest.mock("../plan-table", () => {
-  return function MockPlanTable() {
-    return <div data-testid="plan-table">Plan Table</div>;
-  };
-});
+jest.mock("@/components/ui/data-table", () => ({
+  DataTable: ({ data }: { data: Array<{ title: string }> }) => (
+    <div>
+      <table role="table">
+        <thead>
+          <tr>
+            <th>Plans</th>
+          </tr>
+        </thead>
+        <tbody>
+          {data?.map((item: { title: string }, index: number) => (
+            <tr key={index}>
+              <td>{item.title}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  ),
+}));
 
+jest.mock("@/components/ui/skeleton", () => ({
+  Skeleton: ({ className }: { className?: string }) => <div className={className} />,
+}));
+
+// Mock lucide-react icons
+jest.mock("lucide-react", () => ({
+  Plus: () => <div data-testid="plus-icon" />,
+  Crown: () => <div data-testid="crown-icon" />,
+  DollarSign: () => <div data-testid="dollar-icon" />,
+  Timer: () => <div data-testid="timer-icon" />,
+  ChevronLeft: () => <div data-testid="chevron-left-icon" />,
+  ChevronRight: () => <div data-testid="chevron-right-icon" />,
+  FileX: () => <div data-testid="file-x-icon" />,
+  AlertCircle: () => <div data-testid="alert-circle-icon" />,
+  RefreshCw: () => <div data-testid="refresh-icon" />,
+}));
+
+// Mock next/navigation
 jest.mock("next/navigation", () => ({
   useSearchParams: () => ({
-    get: jest.fn((key: string) => {
-      if (key === "page") return "1";
-      if (key === "perPage") return "8";
-      return null;
-    }),
+    get: () => null,
+    toString: () => "",
   }),
   useRouter: () => ({
     push: jest.fn(),
-    replace: jest.fn(),
-    prefetch: jest.fn(),
   }),
 }));
 
-const createWrapper = () => {
-  const queryClient = new QueryClient({
-    defaultOptions: {
-      queries: {
-        retry: false,
-      },
-    },
-  });
-
-  return function TestWrapper({ children }: { children: React.ReactNode }) {
-    return (
-      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-    );
+// Mock PlanCreateModal
+jest.mock("../plan-create-modal", () => {
+  return function PlanCreateModal({ isOpen }: { isOpen: boolean }) {
+    return isOpen ? <div data-testid="plan-create-modal">Modal</div> : null;
   };
-};
+});
+
+const mockUseGetAllPlans = useGetAllPlans as jest.MockedFunction<
+  typeof useGetAllPlans
+>;
+
+const TestWrapper = ({ children }: { children: React.ReactNode }) => (
+  <QueryClientProvider client={new QueryClient()}>
+    {children}
+  </QueryClientProvider>
+);
 
 describe("PlansPage", () => {
   beforeEach(() => {
-    jest.clearAllMocks();
+    mockUseGetAllPlans.mockReturnValue({
+      plans: [],
+      isLoading: false,
+      isError: false,
+      error: null,
+      totalPlan: 0,
+    });
   });
 
-  it("should render without crashing", () => {
-    render(<PlansPage />, { wrapper: createWrapper() });
-
-    expect(screen.getByTestId("plan-header")).toBeInTheDocument();
-    expect(screen.getByTestId("plan-table")).toBeInTheDocument();
+  it("renders page", () => {
+    render(<PlansPage />, { wrapper: TestWrapper });
+    expect(screen.getByText("Admin Plans")).toBeInTheDocument();
   });
 
-  it("should have correct CSS classes for layout", () => {
-    const { container } = render(<PlansPage />, { wrapper: createWrapper() });
-
-    const mainDiv = container.firstChild as HTMLElement;
-    expect(mainDiv).toHaveClass(
-      "min-h-screen",
-      "bg-gradient-to-br",
-      "from-slate-50",
-      "via-green-50/30",
-      "to-emerald-50/20",
-      "dark:from-gray-900",
-      "dark:via-gray-900",
-      "dark:to-gray-800"
-    );
-
-    const innerDiv = mainDiv.firstChild as HTMLElement;
-    expect(innerDiv).toHaveClass("space-y-8");
+  it("shows header and table", () => {
+    mockUseGetAllPlans.mockReturnValue({
+      plans: [
+        {
+          id: "1",
+          title: "Test Plan",
+          description: "Test Description",
+          features: ["Feature 1"],
+          duration: 30,
+          price: 99.99,
+          chatLimit: 1000,
+          vat: 20,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        },
+      ],
+      isLoading: false,
+      isError: false,
+      error: null,
+      totalPlan: 1,
+    });
+    render(<PlansPage />, { wrapper: TestWrapper });
+    expect(screen.getByText("Admin Plans")).toBeInTheDocument();
+    expect(screen.getByRole("table")).toBeInTheDocument();
   });
 
-  it("should render PlanHeader and PlanTable components in correct order", () => {
-    render(<PlansPage />, { wrapper: createWrapper() });
+  it("handles loading state", () => {
+    mockUseGetAllPlans.mockReturnValue({
+      plans: [],
+      isLoading: true,
+      isError: false,
+      error: null,
+      totalPlan: 0,
+    });
 
-    const planHeader = screen.getByTestId("plan-header");
-    const planTable = screen.getByTestId("plan-table");
-
-    expect(planHeader).toBeInTheDocument();
-    expect(planTable).toBeInTheDocument();
-
-    const container = screen.getByTestId("plan-header").parentElement;
-    const children = Array.from(container?.children || []);
-    const headerIndex = children.findIndex(
-      (child) => child.getAttribute("data-testid") === "plan-header"
-    );
-    const tableIndex = children.findIndex(
-      (child) => child.getAttribute("data-testid") === "plan-table"
-    );
-
-    expect(headerIndex).toBeLessThan(tableIndex);
-  });
-
-  it("should have proper structure with main container and inner wrapper", () => {
-    const { container } = render(<PlansPage />, { wrapper: createWrapper() });
-
-    const mainDiv = container.firstChild as HTMLElement;
-    expect(mainDiv.tagName).toBe("DIV");
-    expect(mainDiv.children).toHaveLength(1);
-
-    const innerDiv = mainDiv.firstChild as HTMLElement;
-    expect(innerDiv.tagName).toBe("DIV");
-    expect(innerDiv.children).toHaveLength(2);
+    render(<PlansPage />, { wrapper: TestWrapper });
+    expect(screen.getByText("Loading...")).toBeInTheDocument();
   });
 });
