@@ -56,7 +56,11 @@ const renderCell = (columnIndex: number, customRow = mockRow) => {
     };
 
     const CellComponent = () => {
-      const result = (column.cell as any)(mockContext);
+      const result = (
+        column.cell as unknown as (
+          context: typeof mockContext
+        ) => React.ReactNode
+      )(mockContext);
       return <>{result}</>;
     };
 
