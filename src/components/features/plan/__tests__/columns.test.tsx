@@ -3,7 +3,6 @@ import { render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { PlansColumns } from "../columns";
 import { Plan } from "@/core/types/plan.type";
-import { ColumnDef } from "@tanstack/react-table";
 
 jest.mock("lucide-react", () => ({
   Calendar: () => <div data-testid="calendar-icon" />,
@@ -14,7 +13,9 @@ jest.mock("lucide-react", () => ({
 }));
 
 const TestProvider = ({ children }: { children: React.ReactNode }) => (
-  <QueryClientProvider client={new QueryClient()}>{children}</QueryClientProvider>
+  <QueryClientProvider client={new QueryClient()}>
+    {children}
+  </QueryClientProvider>
 );
 
 const mockPlan: Plan = {
@@ -30,44 +31,35 @@ const mockPlan: Plan = {
   updatedAt: "2024-01-01T00:00:00Z",
 };
 
-const testRow = {
+const mockRow = {
   original: mockPlan,
-  getValue: (key: string) => (mockPlan as unknown as Record<string, unknown>)[key],
+  getValue: (key: string) => mockPlan[key as keyof Plan],
 };
 
-const renderCell = (column: ColumnDef<Plan>, row = testRow) => {
+const renderCell = (columnIndex: number, customRow = mockRow) => {
+  const column = PlansColumns[columnIndex];
+
   if (typeof column.cell === "function") {
-    const CellComponent = () => {
-      const mockCell = {
+    const mockContext = {
+      row: customRow,
+      column,
+      table: {},
+      getValue: customRow.getValue,
+      renderValue: () => null,
+      cell: {
         column,
-        getContext: () => ({}),
-        getValue: row.getValue,
-        id: 'test-cell',
-        row,
+        getValue: customRow.getValue,
+        row: customRow,
         table: {},
         renderValue: () => null,
-        getIsAggregated: () => false,
-        getIsGrouped: () => false,
-        getIsPlaceholder: () => false,
-        getUniqueValues: () => [],
-      };
-      const cellResult = (column.cell as unknown as (context: {
-        row: typeof row;
-        column: ColumnDef<Plan>;
-        table: Record<string, unknown>;
-        getValue: (key: string) => unknown;
-        renderValue: () => null;
-        cell: typeof mockCell;
-      }) => React.ReactNode)({
-        row,
-        column,
-        table: {},
-        getValue: row.getValue,
-        renderValue: () => null,
-        cell: mockCell,
-      });
-      return <>{cellResult}</>;
+      },
     };
+
+    const CellComponent = () => {
+      const result = (column.cell as any)(mockContext);
+      return <>{result}</>;
+    };
+
     return render(<CellComponent />, { wrapper: TestProvider });
   }
   return null;
@@ -79,23 +71,23 @@ describe("PlansColumns", () => {
   });
 
   it("shows title", () => {
-    renderCell(PlansColumns[0]);
+    renderCell(0);
     expect(screen.getByText("Pro")).toBeInTheDocument();
   });
 
   it("shows duration", () => {
-    renderCell(PlansColumns[1]);
+    renderCell(1);
     expect(screen.getByText("1 month")).toBeInTheDocument();
   });
 
   it("shows price", () => {
-    renderCell(PlansColumns[2]);
+    renderCell(2);
     expect(screen.getByText("$30.00")).toBeInTheDocument();
   });
 
   it("shows free price", () => {
-    const freeRow = { ...testRow, original: { ...mockPlan, price: 0 } };
-    renderCell(PlansColumns[2], freeRow);
+    const freeRow = { ...mockRow, original: { ...mockPlan, price: 0 } };
+    renderCell(2, freeRow);
     expect(screen.getByText("Free")).toBeInTheDocument();
   });
 });
