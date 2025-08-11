@@ -86,6 +86,8 @@ describe('ColumnAction', () => {
     render(<ColumnAction row={mockRow} />, { wrapper: TestWrapper });
     
     expect(screen.getByText('Copy Plan ID')).toBeInTheDocument();
+    expect(screen.getByText('View Detail')).toBeInTheDocument();
+    expect(screen.getByText('Edit Plan')).toBeInTheDocument();
     expect(screen.getByText('Delete Plan')).toBeInTheDocument();
   });
 
@@ -94,6 +96,20 @@ describe('ColumnAction', () => {
     fireEvent.click(screen.getByText('Copy Plan ID'));
     
     expect(mockClipboard).toHaveBeenCalledWith('123');
+  });
+
+  it('opens view details modal', () => {
+    render(<ColumnAction row={mockRow} />, { wrapper: TestWrapper });
+    fireEvent.click(screen.getByText('View Detail'));
+    
+    expect(screen.getByText('Plan Details Modal')).toBeInTheDocument();
+  });
+
+  it('opens edit plan modal', () => {
+    render(<ColumnAction row={mockRow} />, { wrapper: TestWrapper });
+    fireEvent.click(screen.getByText('Edit Plan'));
+    
+    expect(screen.getByText('Plan Create Modal')).toBeInTheDocument();
   });
 
   it('deletes plan', () => {
