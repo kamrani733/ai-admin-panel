@@ -14,6 +14,7 @@ export default function useGetPlan({ planId }: { planId: string }) {
   const { data, isLoading, isError, error } = useQuery<ApiResponse>({
     queryKey: ["plan", planId],
     queryFn: () => getPlanById(planId),
+    enabled: !!planId && planId.trim() !== "",
   });
 
   console.log("API response:", { data, error });
@@ -23,5 +24,6 @@ export default function useGetPlan({ planId }: { planId: string }) {
     isLoading,
     isError,
     error,
+    data,
   };
 }
