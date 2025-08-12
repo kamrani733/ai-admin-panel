@@ -63,23 +63,33 @@ export const PlansColumns: ColumnDef<Plan>[] = [
     cell: ({ row }) => {
       const data = row.original;
       const duration = data.duration;
-      
-      let badgeColor = "bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300";
+
+      let badgeColor =
+        "bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300";
       let durationText = `${duration} days`;
-      
+
       if (duration >= 365) {
-        badgeColor = "bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300";
-        durationText = `${Math.floor(duration / 365)} year${Math.floor(duration / 365) > 1 ? 's' : ''}`;
+        badgeColor =
+          "bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300";
+        durationText = `${Math.floor(duration / 365)} year${
+          Math.floor(duration / 365) > 1 ? "s" : ""
+        }`;
       } else if (duration >= 30) {
-        badgeColor = "bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300";
-        durationText = `${Math.floor(duration / 30)} month${Math.floor(duration / 30) > 1 ? 's' : ''}`;
+        badgeColor =
+          "bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300";
+        durationText = `${Math.floor(duration / 30)} month${
+          Math.floor(duration / 30) > 1 ? "s" : ""
+        }`;
       } else if (duration === 7) {
-        badgeColor = "bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300";
+        badgeColor =
+          "bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300";
         durationText = "1 week";
       }
 
       return (
-        <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-medium ${badgeColor}`}>
+        <span
+          className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-medium ${badgeColor}`}
+        >
           <Clock className="w-3 h-3" />
           {durationText}
         </span>
@@ -97,10 +107,10 @@ export const PlansColumns: ColumnDef<Plan>[] = [
     cell: ({ row }) => {
       const data = row.original;
       const price = Number(data.price);
-      
+
       let priceColor = "text-gray-900 dark:text-gray-100";
       let bgColor = "bg-gray-50 dark:bg-gray-700";
-      
+
       if (price === 0) {
         priceColor = "text-green-700 dark:text-green-300";
         bgColor = "bg-green-50 dark:bg-green-900/20";
@@ -117,9 +127,11 @@ export const PlansColumns: ColumnDef<Plan>[] = [
 
       return (
         <div className="flex items-center gap-2">
-          <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-bold ${priceColor} ${bgColor}`}>
+          <span
+            className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-bold ${priceColor} ${bgColor}`}
+          >
             <DollarSign className="w-3 h-3" />
-            {price === 0 ? 'Free' : `$${price.toFixed(2)}`}
+            {price === 0 ? "Free" : `$${price.toFixed(2)}`}
           </span>
         </div>
       );
@@ -138,9 +150,12 @@ export const PlansColumns: ColumnDef<Plan>[] = [
       return (
         <div className="space-y-1">
           <div className="text-sm font-medium text-gray-900 dark:text-gray-100">
-          {formatDate(data.createdAt)}
+            {formatDate(data.createdAt)}
           </div>
-          <div className="text-xs text-gray-500 dark:text-gray-400" title={formatDateFull(data.createdAt)}>
+          <div
+            className="text-xs text-gray-500 dark:text-gray-400"
+            title={formatDateFull(data.createdAt)}
+          >
             {formatDateFull(data.createdAt)}
           </div>
         </div>
@@ -149,7 +164,11 @@ export const PlansColumns: ColumnDef<Plan>[] = [
   },
   {
     id: "actions",
-    header: () => <div className="text-left font-semibold text-gray-700 dark:text-gray-300">Actions</div>,
+    header: () => (
+      <div className="text-left font-semibold text-gray-700 dark:text-gray-300">
+        Actions
+      </div>
+    ),
     cell: ({ row }) => <ColumnAction row={row} />,
   },
 ];
