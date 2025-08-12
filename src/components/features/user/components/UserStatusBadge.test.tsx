@@ -1,7 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import UserStatusBadge from './UserStatusBadge';
 
-// Mock the USER_STATUS_COLORS constant
 jest.mock('@/core/constants/user', () => ({
   USER_STATUS_COLORS: {
     VERIFIED: { bg: 'bg-green-100', text: 'text-green-800' },
@@ -14,19 +13,19 @@ describe('UserStatusBadge Component', () => {
   test('renders Verified badge when isVerified is true', () => {
     render(<UserStatusBadge isVerified={true} />);
     expect(screen.getByText('Verified')).toBeInTheDocument();
-    expect(screen.getByTestId('check-circle')).toBeInTheDocument();
+    expect(screen.getByTestId('check-circle-icon')).toBeInTheDocument();
   });
 
   test('renders Unverified badge when isVerified is false', () => {
     render(<UserStatusBadge isVerified={false} />);
     expect(screen.getByText('Unverified')).toBeInTheDocument();
-    expect(screen.getByTestId('x-circle')).toBeInTheDocument();
+    expect(screen.getByTestId('x-circle-icon')).toBeInTheDocument();
   });
 
   test('renders Blocked badge when isBlocked is true', () => {
     render(<UserStatusBadge isVerified={false} isBlocked={true} />);
     expect(screen.getByText('Blocked')).toBeInTheDocument();
-    expect(screen.getByTestId('shield-off')).toBeInTheDocument();
+    expect(screen.getByTestId('shield-off-icon')).toBeInTheDocument();
   });
 
   test('applies correct size class for md', () => {
