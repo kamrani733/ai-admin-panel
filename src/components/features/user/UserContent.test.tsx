@@ -4,11 +4,11 @@ import "@testing-library/jest-dom";
 import UserContent from "./UserContent";
 import { UserData, ViewMode } from "@/core/types/user.types";
 
-jest.mock("@/components/UserCard", () => ({ user }: { user: UserData }) => (
+jest.mock("./UserCard", () => ({ user }: { user: UserData }) => (
   <div data-testid={`user-card-${user.id}`}>UserCard for {user.firstName}</div>
 ));
 jest.mock(
-  "@/components/UserTable",
+  "./UserTable",
   () =>
     ({ users }: { users: UserData[] }) =>
       <div data-testid="user-table">UserTable with {users.length} users</div>

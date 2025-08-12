@@ -4,11 +4,15 @@ import "@testing-library/jest-dom";
 import UserDevicesCard from "./UserDevicesCard";
 import { UserData, DeviceData } from "@/core/types/user.types";
 
-jest.mock("./components/DeviceItem", () => ({ device, icon: Icon }: any) => (
-  <div data-testid={`device-item-${device.id}`}>
-    <Icon size={16} /> Device {device.deviceName}
-  </div>
-));
+jest.mock("./components/DeviceItem", () => {
+  const MockDeviceItem = ({ device, icon: Icon }: { device: DeviceData; icon: React.ComponentType<{ size: number }> }) => (
+    <div data-testid={`device-item-${device.id}`}>
+      <Icon size={16} /> Device {device.deviceName}
+    </div>
+  );
+  MockDeviceItem.displayName = 'MockDeviceItem';
+  return MockDeviceItem;
+});
 
 beforeAll(() => {
   jest.useFakeTimers();
@@ -78,8 +82,8 @@ describe("UserDevicesCard Component", () => {
     render(<UserDevicesCard user={mockUserWithDevices} />);
     expect(screen.getByText("1 Active")).toBeInTheDocument();
     expect(screen.getByText("1 Inactive")).toBeInTheDocument();
-    expect(screen.getByTestId("wifi-icon")).toBeInTheDocument();
-    expect(screen.getByTestId("wifi-off-icon")).toBeInTheDocument();
+    expect(screen.getAllByTestId("wifi-icon")).toHaveLength(2);
+    expect(screen.getAllByTestId("wifi-off-icon")).toHaveLength(2);
   });
 
   it("separates active and inactive devices correctly", () => {
