@@ -7,7 +7,7 @@ import {
   updateWallet,
   deleteWallet,
 } from "@/core/services/api/wallet/wallet-api";
-import { UpdateWalletRequest } from "@/core/types/wallet.types";
+import { UpdateWalletRequest } from "@/core/types/wallet/wallet.types";
 
 const WALLET_QUERY_KEY = "wallets";
 

@@ -1,6 +1,9 @@
 import { useState, useCallback, useEffect } from "react";
 import { useCreateWallet, useUpdateWallet } from "./useWallets";
-import type { CreateWalletRequest, WalletData } from "@/core/types/wallet.types";
+import type {
+  CreateWalletRequest,
+  WalletData,
+} from "@/core/types/wallet/wallet.types";
 
 interface UseWalletFormProps {
   mode: "create" | "edit";
@@ -26,7 +29,8 @@ export function useWalletForm({ mode, wallet, onSuccess }: UseWalletFormProps) {
   const createWalletMutation = useCreateWallet();
   const updateWalletMutation = useUpdateWallet();
 
-  const isLoading = createWalletMutation.isPending || updateWalletMutation.isPending;
+  const isLoading =
+    createWalletMutation.isPending || updateWalletMutation.isPending;
 
   useEffect(() => {
     if (mode === "edit" && wallet) {
@@ -52,14 +56,17 @@ export function useWalletForm({ mode, wallet, onSuccess }: UseWalletFormProps) {
     });
   }, [mode, wallet]);
 
-  const handleInputChange = useCallback((e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+  const handleInputChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      const { name, value } = e.target;
+      setFormData((prev) => ({ ...prev, [name]: value }));
 
-    if (errors[name as keyof typeof errors]) {
-      setErrors((prev) => ({ ...prev, [name]: "" }));
-    }
-  }, [errors]);
+      if (errors[name as keyof typeof errors]) {
+        setErrors((prev) => ({ ...prev, [name]: "" }));
+      }
+    },
+    [errors]
+  );
 
   const validateForm = useCallback(() => {
     const newErrors = {
@@ -83,27 +90,38 @@ export function useWalletForm({ mode, wallet, onSuccess }: UseWalletFormProps) {
     }
 
     setErrors(newErrors);
-    return !Object.values(newErrors).some(error => error !== "");
+    return !Object.values(newErrors).some((error) => error !== "");
   }, [formData]);
 
-  const handleSubmit = useCallback(async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!validateForm()) return;
+  const handleSubmit = useCallback(
+    async (e: React.FormEvent) => {
+      e.preventDefault();
+      if (!validateForm()) return;
 
-    try {
-      if (mode === "create") {
-        await createWalletMutation.mutateAsync(formData);
-      } else if (mode === "edit" && wallet) {
-        await updateWalletMutation.mutateAsync({
-          id: wallet.id,
-          data: formData,
-        });
+      try {
+        if (mode === "create") {
+          await createWalletMutation.mutateAsync(formData);
+        } else if (mode === "edit" && wallet) {
+          await updateWalletMutation.mutateAsync({
+            id: wallet.id,
+            data: formData,
+          });
+        }
+        onSuccess?.();
+      } catch (error) {
+        console.error("Form submission error:", error);
       }
-      onSuccess?.();
-    } catch (error) {
-      console.error("Form submission error:", error);
-    }
-  }, [mode, wallet, formData, validateForm, createWalletMutation, updateWalletMutation, onSuccess]);
+    },
+    [
+      mode,
+      wallet,
+      formData,
+      validateForm,
+      createWalletMutation,
+      updateWalletMutation,
+      onSuccess,
+    ]
+  );
 
   const resetForm = useCallback(() => {
     if (mode === "edit" && wallet) {
