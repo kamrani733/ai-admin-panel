@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Copy, Eye, EyeOff, Calendar, Network, Wallet } from "lucide-react";
 import Button from "@/components/ui/button";
-import { WalletData } from "@/core/types/wallet.types";
+import { WalletData } from "@/core/types/wallet/wallet.types";
 import { toast } from "sonner";
 import { format } from "date-fns";
 
@@ -93,6 +93,7 @@ export default function WalletDetailCard({ wallet }: WalletDetailCardProps) {
             size="sm"
             onClick={() => copyToClipboard(wallet.mainAddress, "address")}
             className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+            data-testid="copy-address-button"
           >
             <Copy className="w-4 h-4 mr-2" />
             Copy
@@ -134,6 +135,7 @@ export default function WalletDetailCard({ wallet }: WalletDetailCardProps) {
               size="sm"
               onClick={() => copyToClipboard(wallet.mnemonic, "mnemonic")}
               className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+              data-testid="copy-mnemonic-button"
             >
               <Copy className="w-4 h-4 mr-2" />
               Copy

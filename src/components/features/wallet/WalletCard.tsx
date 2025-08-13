@@ -13,7 +13,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import Button from "@/components/ui/button";
-import { WalletCardProps } from "@/core/types/wallet.types";
+import { WalletCardProps } from "@/core/types/wallet/wallet.types";
 import { toast } from "sonner";
 import { format } from "date-fns";
 import { useRouter } from "next/navigation";
