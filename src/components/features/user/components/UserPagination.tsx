@@ -72,7 +72,7 @@ export default function UserPagination({
   const endItem = Math.min(currentPage * itemsPerPage, totalItems);
 
   return (
-    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white dark:bg-gray-800 rounded-lg shadow p-4">
+    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white dark:bg-gray-800 rounded-lg shadow p-4" data-testid="user-pagination">
       <div className="text-sm text-gray-500 dark:text-gray-400">
         Showing {startItem} to {endItem} of {totalItems} results
       </div>
@@ -91,6 +91,7 @@ export default function UserPagination({
               className={
                 currentPage === 1 ? "pointer-events-none opacity-50" : ""
               }
+              data-testid="prev-page-button"
             />
           </PaginationItem>
 
@@ -112,6 +113,7 @@ export default function UserPagination({
                     onPageChange(page);
                   }}
                   isActive={currentPage === page}
+                  data-testid={`page-${page}-button`}
                 >
                   {page}
                 </PaginationLink>
@@ -133,6 +135,7 @@ export default function UserPagination({
                   ? "pointer-events-none opacity-50"
                   : ""
               }
+              data-testid="next-page-button"
             />
           </PaginationItem>
         </PaginationContent>

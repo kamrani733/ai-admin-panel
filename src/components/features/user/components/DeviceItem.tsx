@@ -33,10 +33,10 @@ export default function DeviceItem({ device, icon: Icon }: DeviceItemProps) {
   const lastActivityFormatted = formatDistanceToNow(new Date(device.lastActivity), { addSuffix: true });
   
   return (
-    <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+    <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors" data-testid={`device-item-${device.id}`}>
       <div className="flex items-start gap-3">
         <div className="flex-shrink-0">
-          <Icon size={24} className="text-gray-400" />
+          <Icon size={24} className="text-gray-400" data-testid={`device-icon-${device.id}`} />
         </div>
         
         <div className="flex-1 min-w-0">
