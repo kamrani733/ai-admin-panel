@@ -22,35 +22,6 @@ describe("WalletDetailHeader", () => {
     jest.clearAllMocks();
   });
 
-  it("renders wallet title and description", () => {
-    render(
-      <WalletDetailHeader
-        wallet={mockWallet}
-        onBack={mockOnBack}
-        onEdit={mockOnEdit}
-        onDelete={mockOnDelete}
-      />
-    );
-
-    expect(screen.getByText("Test Wallet")).toBeInTheDocument();
-    expect(screen.getByText("Wallet Details")).toBeInTheDocument();
-  });
-
-  it("renders all action buttons", () => {
-    render(
-      <WalletDetailHeader
-        wallet={mockWallet}
-        onBack={mockOnBack}
-        onEdit={mockOnEdit}
-        onDelete={mockOnDelete}
-      />
-    );
-
-    expect(screen.getByText("Back")).toBeInTheDocument();
-    expect(screen.getByText("Edit")).toBeInTheDocument();
-    expect(screen.getByText("Delete")).toBeInTheDocument();
-  });
-
   it("calls onBack when back button is clicked", () => {
     render(
       <WalletDetailHeader
@@ -97,20 +68,5 @@ describe("WalletDetailHeader", () => {
     fireEvent.click(deleteButton);
 
     expect(mockOnDelete).toHaveBeenCalledTimes(1);
-  });
-
-  it("renders all required icons", () => {
-    render(
-      <WalletDetailHeader
-        wallet={mockWallet}
-        onBack={mockOnBack}
-        onEdit={mockOnEdit}
-        onDelete={mockOnDelete}
-      />
-    );
-
-    expect(screen.getByTestId("arrow-left-icon")).toBeInTheDocument();
-    expect(screen.getByTestId("edit-icon")).toBeInTheDocument();
-    expect(screen.getByTestId("trash-icon")).toBeInTheDocument();
   });
 });

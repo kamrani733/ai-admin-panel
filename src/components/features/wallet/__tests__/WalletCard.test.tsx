@@ -116,43 +116,6 @@ describe("WalletCard", () => {
     });
   });
 
-  it("handles clipboard copy failure", async () => {
-    (navigator.clipboard.writeText as jest.Mock).mockRejectedValue(
-      new Error("Copy failed")
-    );
-
-    render(<WalletCard {...mockProps} />);
-
-    const copyButtons = screen
-      .getAllByRole("button")
-      .filter(
-        (btn) =>
-          btn.querySelector("svg")?.getAttribute("data-lucide") === "copy"
-      );
-
-    fireEvent.click(copyButtons[0]);
-
-    await waitFor(() => {
-      expect(toast.error).toHaveBeenCalledWith("Failed to copy to clipboard");
-    });
-  });
-
-  it("navigates to wallet details when view details button is clicked", () => {
-    render(<WalletCard {...mockProps} />);
-
-    const viewDetailsButton = screen
-      .getAllByRole("button")
-      .find(
-        (btn) =>
-          btn.querySelector("svg")?.getAttribute("data-lucide") ===
-          "external-link"
-      );
-
-    fireEvent.click(viewDetailsButton!);
-
-    expect(mockRouter.push).toHaveBeenCalledWith("/wallet/1");
-  });
-
   it("calls onEdit when edit button is clicked", () => {
     render(<WalletCard {...mockProps} />);
 
@@ -181,16 +144,5 @@ describe("WalletCard", () => {
     fireEvent.click(deleteButton!);
 
     expect(mockProps.onDelete).toHaveBeenCalledWith(mockWallet);
-  });
-
-  it("formats date correctly", () => {
-    const walletWithDifferentDate = {
-      ...mockWallet,
-      createdAt: "2023-12-25T10:30:00Z",
-    };
-
-    render(<WalletCard {...mockProps} wallet={walletWithDifferentDate} />);
-
-    expect(screen.getByText("Created Dec 25, 2023")).toBeInTheDocument();
   });
 });

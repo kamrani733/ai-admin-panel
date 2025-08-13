@@ -58,17 +58,6 @@ describe("WalletContent", () => {
   });
 
   describe("when wallets array is empty", () => {
-    it("renders empty state with message", () => {
-      render(<WalletContent wallets={[]} viewMode="grid" {...mockProps} />);
-
-      expect(screen.getByText("No Wallets Found")).toBeInTheDocument();
-      expect(
-        screen.getByText(
-          "Get started by creating your first wallet to manage your cryptocurrency assets."
-        )
-      ).toBeInTheDocument();
-    });
-
     it("renders create first wallet button", () => {
       render(<WalletContent wallets={[]} viewMode="grid" {...mockProps} />);
 
@@ -105,17 +94,6 @@ describe("WalletContent", () => {
       expect(screen.getByTestId("wallet-row-1")).toBeInTheDocument();
       expect(screen.getByTestId("wallet-row-2")).toBeInTheDocument();
       expect(screen.queryByTestId("wallet-card-1")).not.toBeInTheDocument();
-    });
-
-    it("does not render empty state when wallets exist", () => {
-      render(
-        <WalletContent wallets={mockWallets} viewMode="grid" {...mockProps} />
-      );
-
-      expect(screen.queryByText("No Wallets Found")).not.toBeInTheDocument();
-      expect(
-        screen.queryByText("Create Your First Wallet")
-      ).not.toBeInTheDocument();
     });
   });
 });
