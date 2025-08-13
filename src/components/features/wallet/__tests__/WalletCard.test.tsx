@@ -3,7 +3,7 @@ import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { useRouter } from "next/navigation";
 import WalletCard from "../WalletCard";
 import { toast } from "sonner";
-import { WalletData } from "@/core/types/wallet.types";
+import { WalletData } from "@/core/types/wallet/wallet.types";
 
 // Mock dependencies
 jest.mock("next/navigation", () => ({
