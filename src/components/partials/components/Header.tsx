@@ -39,9 +39,9 @@ export default function Header({
 
   return (
     <header className="bg-white dark:bg-gray-800 rounded-3xl sticky top-8 z-30 transition-colors">
-      <div className="px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <div className="px-4 sm:px-4 flex items-center justify-between">
         <div className="flex justify-between items-center h-16 flex-1">
-          <div className="flex items-center w-fit">
+          <div className="block items-center w-fit md:hidden">
             <button
               onClick={onToggleSidebar}
               className="lg:hidden p-2 rounded-md text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary transition-colors"
@@ -53,16 +53,16 @@ export default function Header({
               )}
             </button>
 
-            <div className="ml-2 lg:ml-0">
+            {/* <div className="ml-2 lg:ml-0">
               <Breadcrumb
                 items={breadcrumbItems}
                 homeHref={DEFAULT_ROUTES.HOME}
                 size="md"
               />
-            </div>
+            </div> */}
           </div>
 
-          <div className="flex-1 max-w-md mx-4 hidden md:block">
+          <div className="flex-1 max-w-md hidden md:block">
             <Input
               variant="search"
               radius="full"
@@ -74,7 +74,18 @@ export default function Header({
             />
           </div>
         </div>
-        <div className="flex items-center space-x-3 ps-4 border-s-4 border-secondary-hover dark:border-gray-600">
+        <div className="flex items-center space-x-3 ps-4 ">
+          {/* border-s-4 border-secondary-hover dark:border-gray-600 */}
+          {/* Notifications */}
+          <button
+            onClick={handleNotificationClick}
+            className="w-12 h-12 rounded-full border border-[#EBEBEB] dark:border-gray-600 bg-white dark:bg-gray-700 flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors duration-200 relative cursor-pointer"
+            title={UI_TEXT.NOTIFICATIONS}
+          >
+            <Bell className="w-5 h-5 text-gray-600 dark:text-gray-300" />
+            {/* Notification Badge */}
+            <span className="absolute -top-1 -left-1 w-3 h-3 bg-red-500 rounded-full"></span>
+          </button>
           {/* Theme Switcher */}
           <button
             onClick={toggleTheme}
@@ -98,16 +109,7 @@ export default function Header({
             )}
           </button>
 
-          {/* Notifications */}
-          <button
-            onClick={handleNotificationClick}
-            className="w-12 h-12 rounded-full border border-[#EBEBEB] dark:border-gray-600 bg-white dark:bg-gray-700 flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors duration-200 relative cursor-pointer"
-            title={UI_TEXT.NOTIFICATIONS}
-          >
-            <Bell className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-            {/* Notification Badge */}
-            <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full"></span>
-          </button>
+
         </div>
       </div>
     </header>
