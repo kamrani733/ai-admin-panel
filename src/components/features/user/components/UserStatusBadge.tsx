@@ -28,9 +28,9 @@ export default function UserStatusBadge({
         } ${textSize}`}
       >
         {isVerified ? (
-          <CheckCircle size={iconSize} />
+          <CheckCircle data-testid="check-circle" size={iconSize} />
         ) : (
-          <XCircle size={iconSize} />
+          <XCircle size={iconSize} data-testid="x-circle"/>
         )}
         {isVerified ? "Verified" : "Unverified"}
       </div>
@@ -39,7 +39,7 @@ export default function UserStatusBadge({
         <div
           className={`flex items-center gap-1 px-2 py-1 rounded-full font-medium w-fit ${USER_STATUS_COLORS.BLOCKED.bg} ${USER_STATUS_COLORS.BLOCKED.text} ${textSize}`}
         >
-          <ShieldOff size={iconSize} />
+          <ShieldOff size={iconSize} data-testid="shield-off"/>
           Blocked
         </div>
       )}

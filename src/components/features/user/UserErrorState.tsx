@@ -14,7 +14,7 @@ export default function UserErrorState({
   onRetry,
 }: UserErrorStateProps) {
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-12 text-center">
+    <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-12 text-center" data-testid="user-error-state">
       <AlertCircle size={64} className="mx-auto text-red-500 mb-4" />
       <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
         Failed to Load Users
