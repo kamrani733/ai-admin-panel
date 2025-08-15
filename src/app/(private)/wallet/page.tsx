@@ -107,10 +107,12 @@ export default function WalletPage() {
       />
 
       <WalletFiltersComopnents
+       onRefresh={handleRefresh}
         filters={filters}
         onFiltersChange={setFilters}
         availableNetworks={availableNetworks}
         viewMode={viewMode}
+        isRefetching={isRefetching}
         onViewModeChange={setViewMode}
       />
 

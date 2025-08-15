@@ -1,20 +1,22 @@
-import { Grid, List } from "lucide-react";
+import { Grid, List ,RefreshCw} from "lucide-react";
 import Input from "@/components/ui/input";
 import Button from "@/components/ui/button";
 import {
   WalletFilters as WalletFiltersType,
   ViewMode,
-} from "@/core/types/wallet/wallet.types";
-
+} from "@/core/types/wallet.types";
 interface WalletFiltersComponentProps {
+  onRefresh: () => void;
   filters: WalletFiltersType;
   onFiltersChange: (filters: WalletFiltersType) => void;
   availableNetworks: string[];
   viewMode: ViewMode;
   onViewModeChange: (mode: ViewMode) => void;
+  isRefetching: boolean;
 }
-
 export default function WalletFiltersComponent({
+  onRefresh,
+  isRefetching,
   filters,
   onFiltersChange,
   availableNetworks,
@@ -55,8 +57,21 @@ export default function WalletFiltersComponent({
             </select>
           </div>
         </div>
-
+    <div className="flex items-center justify-between">
+      <div className="flex items-center gap-3">
+        <Button
+          onClick={onRefresh}
+          variant="outline"
+          size="sm"
+          disabled={isRefetching}
+        >
+          <RefreshCw className={`w-4 h-4 mr-2 ${isRefetching ? 'animate-spin' : ''}`} />
+          Refresh
+        </Button>
+      </div>
+    </div>
         <div className="flex items-center gap-2 bg-gray-100 dark:bg-gray-700 rounded-lg p-1">
+           
           <Button
             variant={viewMode === "grid" ? "primary" : "ghost"}
             size="sm"
