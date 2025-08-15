@@ -25,10 +25,10 @@ export default function PromptHeader() {
                     </div>
                   </div>
                   <div>
-                    <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-purple-800 dark:from-white dark:via-blue-200 dark:to-purple-200 bg-clip-text text-transparent">
+                    <h1 className="text-3xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-purple-800 dark:from-white dark:via-blue-200 dark:to-purple-200 bg-clip-text text-transparent">
                       Admin Prompts
                     </h1>
-                    <p className="text-lg text-gray-600 dark:text-gray-300 mt-2">
+                    <p className="text-base text-gray-600 dark:text-gray-300 mt-2">
                       Craft, manage, and optimize your AI prompt templates
                     </p>
                   </div>
