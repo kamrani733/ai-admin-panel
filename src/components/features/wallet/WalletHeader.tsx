@@ -1,9 +1,5 @@
-import { Plus,RefreshCw, Crown, DollarSign, Timer } from "lucide-react";
-import {
-
-  Wallet,
-
-} from "lucide-react";
+import { Plus,DollarSign, Timer } from "lucide-react";
+import {  Wallet} from "lucide-react";
 import Button from "@/components/ui/button";
 
 interface WalletHeaderProps {
@@ -13,9 +9,8 @@ interface WalletHeaderProps {
   totalWallets:number
 }
 
-export default function WalletHeader({ onRefresh, onAddWallet, isRefetching,totalWallets }: WalletHeaderProps) {
+export default function WalletHeader({onAddWallet, isRefetching,totalWallets }: WalletHeaderProps) {
   return (
-
     <>
     <div className="relative overflow-hidden">
         <div className="relative bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm rounded-2xl border border-white/20 dark:border-gray-700/20 shadow-xl shadow-green-500/5 dark:shadow-green-400/5">
@@ -38,7 +33,6 @@ export default function WalletHeader({ onRefresh, onAddWallet, isRefetching,tota
                     </p>
                   </div>
                 </div>
-
                 <div className="flex items-center gap-6">
                   <div className="flex items-center gap-2 px-4 py-2 bg-orange-50 dark:bg-green-900/20 rounded-full">
                     <DollarSign className="w-4 h-4 text-orange-600 dark:text-orange-400" />
@@ -54,7 +48,6 @@ export default function WalletHeader({ onRefresh, onAddWallet, isRefetching,tota
                   </div>
                 </div>
               </div>
-
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <Button
                   variant="primary"
@@ -69,25 +62,7 @@ export default function WalletHeader({ onRefresh, onAddWallet, isRefetching,tota
             </div>
           </div>
         </div>
-      </div>
-      
-      <div className="flex items-center justify-between">
-{/*  
-      <div className="flex items-center gap-3">
-        <Button
-          onClick={onRefresh}
-          variant="outline"
-          size="sm"
-          disabled={isRefetching}
-        >
-          <RefreshCw className={`w-4 h-4 mr-2 ${isRefetching ? 'animate-spin' : ''}`} />
-          Refresh
-        </Button>
-       
-      </div> */}
-    </div>
-      
-      
+      </div> 
       </>
     
   );
