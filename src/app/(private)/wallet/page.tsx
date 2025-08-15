@@ -93,6 +93,7 @@ export default function WalletPage() {
         onRefresh={handleRefresh}
         onAddWallet={handleAddWallet}
         isRefetching={isRefetching}
+        totalWallets={data?.data?.length || 0}
       />
 
       <WalletStats
