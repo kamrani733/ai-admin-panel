@@ -1,4 +1,9 @@
 import { Plus,RefreshCw, Crown, DollarSign, Timer } from "lucide-react";
+import {
+
+  Wallet,
+
+} from "lucide-react";
 import Button from "@/components/ui/button";
 
 interface WalletHeaderProps {
@@ -21,7 +26,7 @@ export default function WalletHeader({ onRefresh, onAddWallet, isRefetching,tota
                   <div className="relative">
                     <div className="absolute inset-0 bg-gradient-to-r from-orange-400 to-red-500 rounded-full blur opacity-75"></div>
                     <div className="relative bg-gradient-to-r from-orange-500 to-red-600 p-3 rounded-full">
-                      <Crown className="w-6 h-6 text-white" />
+                      <Wallet className="w-6 h-6 text-white" />
                     </div>
                   </div>
                   <div>
@@ -58,7 +63,7 @@ export default function WalletHeader({ onRefresh, onAddWallet, isRefetching,tota
                   onClick={onAddWallet} 
                   className="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white shadow-lg shadow-orange-500/25 hover:shadow-xl hover:shadow-orange-500/30 transition-all duration-200 px-8 py-3"
                 >
-                   Add New Wallet
+                   Create New Wallet
                 </Button>
               </div>
             </div>
