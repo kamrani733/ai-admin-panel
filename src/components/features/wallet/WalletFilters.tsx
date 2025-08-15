@@ -25,9 +25,9 @@ export default function WalletFiltersComponent({
 }: WalletFiltersComponentProps) {
   return (
     <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
-      <div className="flex flex-col lg:flex-row gap-4 items-start lg:items-center justify-between">
-        <div className="flex flex-col sm:flex-row gap-4 flex-1">
-          <div className="flex-1 max-w-md">
+      <div className="flex flex-col lg:flex-row gap-4 items-center lg:items-start justify-between">
+        <div className="flex flex-col sm:flex-row gap-4 flex-1 w-full lg:w-fit">
+          <div className="flex-1 lg:max-w-md">
             <Input
               type="text"
               placeholder="Search wallets..."
@@ -39,7 +39,6 @@ export default function WalletFiltersComponent({
               className="w-full"
             />
           </div>
-
           <div className="min-w-[150px]">
             <select
               value={filters.network}
@@ -57,26 +56,24 @@ export default function WalletFiltersComponent({
             </select>
           </div>
         </div>
-    <div className="flex items-center justify-between">
-      <div className="flex items-center gap-3">
-        <Button
-          onClick={onRefresh}
-          variant="outline"
-          size="sm"
-          disabled={isRefetching}
-        >
-          <RefreshCw className={`w-4 h-4 mr-2 ${isRefetching ? 'animate-spin' : ''}`} />
-          Refresh
-        </Button>
-      </div>
-    </div>
-        <div className="flex items-center gap-2 bg-gray-100 dark:bg-gray-700 rounded-lg p-1">
+          <div className="flex items-center justify-between w-full lg:w-fit">
+            <Button
+              onClick={onRefresh}
+              variant="outline"
+              size="sm"
+              disabled={isRefetching}
+              className="flex items-center h-10 gap-2"
+            >
+              <RefreshCw className={`w-4 h-4 mr-2 ${isRefetching ? 'animate-spin' : ''}`} />
+              Refresh
+            </Button>
+            <div className="flex items-center gap-2 bg-gray-100 dark:bg-gray-700 rounded-lg p-1">
            
           <Button
             variant={viewMode === "grid" ? "primary" : "ghost"}
             size="sm"
             onClick={() => onViewModeChange("grid")}
-            className="px-3"
+            className="p-2"
           >
             <Grid className="w-4 h-4" />
           </Button>
@@ -84,11 +81,12 @@ export default function WalletFiltersComponent({
             variant={viewMode === "table" ? "primary" : "ghost"}
             size="sm"
             onClick={() => onViewModeChange("table")}
-            className="px-3"
+             className="p-2"
           >
             <List className="w-4 h-4" />
           </Button>
         </div>
+          </div>
       </div>
     </div>
   );
