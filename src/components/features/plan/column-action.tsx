@@ -116,18 +116,22 @@ const ColumnAction = ({ row }: { row: Row<Plan> }) => {
         </DialogContent>
       </Dialog>
 
-      <PlanDetailsModal
-        planId={data.id}
-        isOpen={detailsOpen}
-        onClose={() => setDetailsOpen(false)}
-      />
+      {detailsOpen && (
+        <PlanDetailsModal
+          planId={data.id}
+          isOpen={detailsOpen}
+          onClose={() => setDetailsOpen(false)}
+        />
+      )}
 
-      <PlanCreateModal
-        isOpen={editOpen}
-        onClose={() => setEditOpen(false)}
-        isEditing={true}
-        initialData={data}  
-      />
+      {editOpen && (
+        <PlanCreateModal
+          isOpen={editOpen}
+          onClose={() => setEditOpen(false)}
+          isEditing={true}
+          initialData={data}  
+        />
+      )}
     </div>
   );
 };
