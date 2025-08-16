@@ -7,8 +7,6 @@ import Image from "next/image";
 // import { useLogin } from "@/core/hook/auth/useLogin";
 import { useLoginForm } from "@/core/hook/auth/useLoginForm";
 
-
-
 export default function LoginPage() {
    const {
     formData,
@@ -77,69 +75,67 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-background dark:bg-background transition-colors">
-      <div className="w-full max-w-md">
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg dark:shadow-gray-900/20 p-8 transition-colors">
-          <div className="text-center mb-8">
-            <div className="mx-auto mb-4">
-              <Image
-                src="/faviconAI.png"
-                alt="Brand Icon"
-                width={48}
-                height={48}
-                className="mx-auto"
-              />
-            </div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white transition-colors">
-              Welcome Back
-            </h1>
-            <p className="text-gray-600 dark:text-gray-400 mt-2 transition-colors">
-              Sign in to your account
-            </p>
+      <div className="max-w-md w-full space-y-8">
+        <div className="text-center">
+          <div className="flex justify-center mb-6">
+            <Image
+              src="/faviconAI.png"
+              alt="Logo"
+              width={64}
+              height={64}
+              className="w-16 h-16"
+            />
+          </div>
+          <h2 className="text-3xl font-bold text-foreground dark:text-foreground">
+            Sign in to your account
+          </h2>
+          <p className="mt-2 text-sm text-muted-foreground dark:text-muted-foreground">
+            Sign in to your account
+          </p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div>
+            <Input
+              type="text"
+              name="username"
+              radius="full"
+              label="Username"
+              placeholder="Enter your username"
+              value={formData.username}
+              onChange={handleInputChange}
+              error={errors.username}
+              className="w-full px-4 py-3 transition-all duration-200 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
+              disabled={isLoading}
+            />
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div>
-              <Input
-                type="text"
-                name="username"
-                radius="full"
-                label="Username"
-                placeholder="Enter your username"
-                value={formData.username}
-                onChange={handleInputChange}
-                error={errors.username}
-                className="w-full px-4 py-3 transition-all duration-200 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
-                disabled={isLoading}
-              />
-            </div>
-
-            <div>
-              <Input
-                type="password"
-                name="password"
-                radius="full"
-                label="Password"
-                placeholder="Enter your password"
-                value={formData.password}
-                onChange={handleInputChange}
-                error={errors.password}
-                className="w-full px-4 py-3 transition-all duration-200 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
-                disabled={isLoading}
-              />
-            </div>
-
-            <Button
-              type="submit"
-              variant="primary"
-              size="lg"
-              loading={isLoading}
+          <div>
+            <Input
+              type="password"
+              name="password"
+              radius="full"
+              label="Password"
+              placeholder="Enter your password"
+              value={formData.password}
+              onChange={handleInputChange}
+              error={errors.password}
+              className="w-full px-4 py-3 transition-all duration-200 bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
               disabled={isLoading}
-              className="w-full bg-primary hover:bg-primary-hover text-white font-medium py-3 rounded-lg transition-all duration-200 shadow-primary hover:shadow-primary-hover disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {isLoading ? "Signing in..." : "Sign In"}
-            </Button>
-          </form>
-        </div>
+            />
+          </div>
+
+          <Button
+            type="submit"
+            variant="primary"
+            size="lg"
+            loading={isLoading}
+            disabled={isLoading}
+            className="w-full bg-primary hover:bg-primary-hover text-white font-medium py-3 rounded-lg transition-all duration-200 shadow-primary hover:shadow-primary-hover disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {isLoading ? "Signing in..." : "Sign In"}
+          </Button>
+        </form>
       </div>
     </div>
   );
