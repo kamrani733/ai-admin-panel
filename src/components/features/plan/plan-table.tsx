@@ -8,7 +8,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import useGetAllPlans from "@/core/hook/plan/useGetAllPlans";
 import { useQueryClient } from "@tanstack/react-query";
 import { getPlans } from "@/core/services/api/plan/plans";
-import { toast } from "sonner";
 import { Plan } from "@/core/types/plan.type";
 import {
   ChevronLeft,
@@ -24,7 +23,8 @@ export default function PlanTable() {
   const searchParams = useSearchParams();
   const page = Number(searchParams.get("page")) || 1;
   const perPage = Number(searchParams.get("perPage")) || 8;
-  const { plans, isLoading, totalPlan, isError, error } = useGetAllPlans();
+  const { plans, isLoading, totalPlan, isError, error, refetch } =
+    useGetAllPlans();
 
   const queryClient = useQueryClient();
 
@@ -55,7 +55,7 @@ export default function PlanTable() {
               </div>
               <Skeleton className="h-10 w-24 bg-gray-200 dark:bg-gray-700 rounded-lg" />
             </div>
-            
+
             <div className="space-y-4">
               {Array.from({ length: 5 }).map((_, index) => (
                 <div
@@ -80,15 +80,7 @@ export default function PlanTable() {
   }
   if (isError) {
     const errorMessage =
-      (error as Error)?.message ||
-      "Authentication failed. Please log in again.";
-
-    toast.error(errorMessage, {
-      action: {
-        label: "Log In",
-        onClick: () => router.push("/login"),
-      },
-    });
+      (error as Error)?.message || "Failed to load plans. Please try again.";
 
     return (
       <div className="flex flex-col items-center justify-center py-20">
@@ -104,17 +96,11 @@ export default function PlanTable() {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <button
-              onClick={() => window.location.reload()}
+              onClick={() => refetch()}
               className="flex items-center justify-center px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
             >
               <RefreshCw className="w-4 h-4 mr-2" />
               Try Again
-            </button>
-            <button
-              onClick={() => router.push("/auth/login")}
-              className="flex items-center justify-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-            >
-              Log In
             </button>
           </div>
         </div>
@@ -136,7 +122,8 @@ export default function PlanTable() {
             No plans found
           </h3>
           <p className="text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
-            There are no subscription plans to display. Get started by creating your first plan to offer to your users.
+            There are no subscription plans to display. Get started by creating
+            your first plan to offer to your users.
           </p>
           <button
             onClick={() => router.push("/plans/create")}

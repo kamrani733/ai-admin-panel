@@ -37,11 +37,14 @@ instance.interceptors.response.use(
 
       const refreshToken = getRefreshToken();
       if (!refreshToken) {
+        console.warn("No refresh token available, redirecting to login");
         removeAuthToken();
+        window.location.href = "/auth/login";
         return Promise.reject(error);
       }
 
       try {
+        console.log("🔄 Attempting to refresh access token...");
         const response = await axios.post(
           `${API_BASE_URL}${ApiRoutes.refreshToken}`,
           {},
@@ -59,15 +62,19 @@ instance.interceptors.response.use(
           : refreshToken;
 
         if (newAccessToken && newRefreshToken) {
+          console.log("✅ Token refreshed successfully");
           const currentSuperAdmin = getSuperAdmin();
           setAuthToken(newAccessToken, newRefreshToken, currentSuperAdmin);
           originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
           return instance(originalRequest);
+        } else {
+          throw new Error("Invalid refresh response");
         }
       } catch (refreshError) {
-        console.error("🔁 Refresh token failed", refreshError);
+        console.error("❌ Refresh token failed:", refreshError);
         removeAuthToken();
-        window.location.href = ApiRoutes.login;
+        window.location.href = "/auth/login";
+        return Promise.reject(refreshError);
       }
     }
 

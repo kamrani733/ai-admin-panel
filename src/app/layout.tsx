@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import TanstackQueryProvider from "@/components/partials/providers/tanstack-query-provider";
 import { ThemeProvider } from "@/components/partials/providers/theme-provider";
+import { ErrorProvider } from "@/components/partials/providers/error-provider";
 import "./globals.css";
 import { Toaster } from "sonner";
 import { Inter } from "next/font/google";
@@ -31,8 +32,10 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <TanstackQueryProvider>{children}</TanstackQueryProvider>
-          <Toaster richColors duration={2500} />
+          <ErrorProvider>
+            <TanstackQueryProvider>{children}</TanstackQueryProvider>
+            <Toaster richColors duration={2500} />
+          </ErrorProvider>
         </ThemeProvider>
       </body>
     </html>

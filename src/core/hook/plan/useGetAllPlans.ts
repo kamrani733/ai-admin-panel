@@ -16,7 +16,7 @@ export default function useGetAllPlans() {
   const page = Number(searchParams.get("page")) || 1;
   const perPage = Number(searchParams.get("perPage")) || 8;
 
-  const { data, isLoading, isError, error } = useQuery<ApiResponse>({
+  const { data, isLoading, isError, error, refetch } = useQuery<ApiResponse>({
     queryKey: ["plans", page, perPage],
     queryFn: () => getPlans({ page, perPage }),
   });
@@ -27,5 +27,6 @@ export default function useGetAllPlans() {
     isLoading,
     isError,
     error,
+    refetch,
   };
 }
