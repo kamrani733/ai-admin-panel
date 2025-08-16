@@ -128,8 +128,8 @@ export default function AdminPage() {
               className="w-full lg:max-w-md px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
             />
           </div>
-          <div className="flex items-center justify-between w-full md:w-100 lg:w-fit">
-            <div className="flex items-center">
+          <div className="flex items-center gap-2 justify-between w-full md:w-100 lg:w-fit">
+            <div className="flex items-center ">
               <Button
               variant="outline"
               onClick={handleRefresh}

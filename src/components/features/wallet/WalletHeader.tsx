@@ -11,7 +11,6 @@ interface WalletHeaderProps {
 
 export default function WalletHeader({onAddWallet, isRefetching,totalWallets }: WalletHeaderProps) {
   return (
-    <>
     <div className="relative overflow-hidden">
         <div className="relative bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm rounded-2xl border border-white/20 dark:border-gray-700/20 shadow-xl shadow-green-500/5 dark:shadow-green-400/5">
           <div className="px-8 py-12">
@@ -62,8 +61,6 @@ export default function WalletHeader({onAddWallet, isRefetching,totalWallets }: 
             </div>
           </div>
         </div>
-      </div> 
-      </>
-    
+    </div> 
   );
 }

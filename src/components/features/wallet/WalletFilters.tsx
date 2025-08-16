@@ -56,7 +56,7 @@ export default function WalletFiltersComponent({
             </select>
           </div>
         </div>
-          <div className="flex items-center justify-between w-full lg:w-fit">
+          <div className="flex items-center gap-2 justify-between w-full lg:w-fit">
             <Button
               onClick={onRefresh}
               variant="outline"
