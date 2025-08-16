@@ -10,13 +10,13 @@ import {
   Calendar,
   Network,
   Wallet,
-  ExternalLink, // اضافه کردن آیکون جدید
+  ExternalLink,
 } from "lucide-react";
 import Button from "@/components/ui/button";
-import { WalletCardProps } from "@/core/types/wallet.types";
+import { WalletCardProps } from "@/core/types/wallet/wallet.types";
 import { toast } from "sonner";
 import { format } from "date-fns";
-import { useRouter } from "next/navigation"; // اضافه کردن router
+import { useRouter } from "next/navigation";
 
 export default function WalletCard({
   wallet,
@@ -25,7 +25,7 @@ export default function WalletCard({
   onDelete,
 }: WalletCardProps) {
   const [showMnemonic, setShowMnemonic] = useState(false);
-  const router = useRouter(); // اضافه کردن router
+  const router = useRouter();
 
   const copyToClipboard = async (
     text: string,
@@ -65,7 +65,6 @@ export default function WalletCard({
     return colors[network.toLowerCase()] || colors.default;
   };
 
-  // تابع جدید برای رفتن به صفحه جزئیات
   const handleViewDetails = () => {
     router.push(`/wallet/${wallet.id}`);
   };
@@ -95,7 +94,6 @@ export default function WalletCard({
 
         {/* Action Buttons */}
         <div className="flex items-center gap-2">
-          {/* دکمه جدید برای مشاهده جزئیات */}
           <Button
             variant="ghost"
             size="sm"

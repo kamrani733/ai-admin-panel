@@ -3,7 +3,11 @@
 import { useState, useMemo } from "react";
 import { toast } from "sonner";
 import { useWallets } from "@/core/hook/useWallets";
-import { WalletData, WalletFilters, ViewMode } from "@/core/types/wallet.types";
+import {
+  WalletData,
+  WalletFilters,
+  ViewMode,
+} from "@/core/types/wallet/wallet.types";
 import WalletHeader from "@/components/features/wallet/WalletHeader";
 import WalletStats from "@/components/features/wallet/WalletStats";
 import WalletFiltersComopnents from "@/components/features/wallet/WalletFilters";

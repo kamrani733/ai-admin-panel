@@ -9,7 +9,7 @@ import {
 import Button from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { useDeleteWallet } from "@/core/hook/useWallets";
-import { WalletData } from "@/core/types/wallet.types";
+import { WalletData } from "@/core/types/wallet/wallet.types";
 import { Wallet, Network, Calendar, AlertTriangle } from "lucide-react";
 import { format } from "date-fns";
 import { getNetworkColor } from "@/core/constants";

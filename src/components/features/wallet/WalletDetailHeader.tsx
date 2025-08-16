@@ -3,7 +3,7 @@
 import React from "react";
 import { ArrowLeft, Edit, Trash2 } from "lucide-react";
 import Button from "@/components/ui/button";
-import { WalletData } from "@/core/types/wallet.types";
+import { WalletData } from "@/core/types/wallet/wallet.types";
 
 interface WalletDetailHeaderProps {
   wallet: WalletData;
@@ -39,7 +39,7 @@ export default function WalletDetailHeader({
           </p>
         </div>
       </div>
-      
+
       <div className="flex items-center gap-3">
         <Button
           variant="outline"

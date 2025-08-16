@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useCreateWallet, useUpdateWallet } from "@/core/hook/useWallets";
-import { WalletData } from "@/core/types/wallet.types";
+import { WalletData } from "@/core/types/wallet/wallet.types";
 import { NETWORK_OPTIONS } from "@/core/constants";
 
 interface WalletModalProps {
@@ -28,12 +28,12 @@ interface WalletModalProps {
   mode: "create" | "edit";
 }
 
-export const WalletModal: React.FC<WalletModalProps> = ({
+export default function WalletModal({
   isOpen,
   onClose,
   wallet,
   mode,
-}) => {
+}: WalletModalProps) {
   const [formData, setFormData] = useState({
     title: "",
     network: "",
@@ -247,7 +247,12 @@ export const WalletModal: React.FC<WalletModalProps> = ({
           </div>
 
           <DialogFooter>
-            <Button variant="outline" type="button" onClick={onClose} disabled={isLoading}>
+            <Button
+              variant="outline"
+              type="button"
+              onClick={onClose}
+              disabled={isLoading}
+            >
               Cancel
             </Button>
             <Button type="submit" loading={isLoading}>
@@ -258,6 +263,4 @@ export const WalletModal: React.FC<WalletModalProps> = ({
       </DialogContent>
     </Dialog>
   );
-};
-
-export default WalletModal;
+}

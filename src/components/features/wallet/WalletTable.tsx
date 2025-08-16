@@ -11,7 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { WalletTableProps } from "@/core/types/wallet.types";
+import { WalletTableProps } from "@/core/types/wallet/wallet.types";
 import { format } from "date-fns";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
