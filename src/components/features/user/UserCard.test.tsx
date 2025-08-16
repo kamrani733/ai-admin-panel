@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import UserCard from './UserCard';
 
 jest.mock('next/navigation', () => ({

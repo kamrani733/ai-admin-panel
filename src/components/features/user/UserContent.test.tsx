@@ -4,15 +4,20 @@ import "@testing-library/jest-dom";
 import UserContent from "./UserContent";
 import { UserData, ViewMode } from "@/core/types/user.types";
 
-jest.mock("./UserCard", () => ({ user }: { user: UserData }) => (
-  <div data-testid={`user-card-${user.id}`}>UserCard for {user.firstName}</div>
-));
-jest.mock(
-  "./UserTable",
-  () =>
-    ({ users }: { users: UserData[] }) =>
-      <div data-testid="user-table">UserTable with {users.length} users</div>
-);
+jest.mock("./UserCard", () => {
+  const MockUserCard = ({ user }: { user: UserData }) => (
+    <div data-testid={`user-card-${user.id}`}>UserCard for {user.firstName}</div>
+  );
+  MockUserCard.displayName = "MockUserCard";
+  return MockUserCard;
+});
+jest.mock("./UserTable", () => {
+  const MockUserTable = ({ users }: { users: UserData[] }) => (
+    <div data-testid="user-table">UserTable with {users.length} users</div>
+  );
+  MockUserTable.displayName = "MockUserTable";
+  return MockUserTable;
+});
 
 describe("UserContent Component", () => {
   const mockUsers: UserData[] = [

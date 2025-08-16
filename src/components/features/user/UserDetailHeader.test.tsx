@@ -4,47 +4,56 @@ import "@testing-library/jest-dom";
 import UserDetailHeader from "./UserDetailHeader";
 import { UserData } from "@/core/types/user.types";
 
-jest.mock(
-  "./components/UserAvatar",
-  () =>
-    ({ firstName, email, size }: any) =>
-      <div data-testid="user-avatar">Avatar for {firstName}</div>
-);
-jest.mock("./components/SignupMethodText", () => ({ method }: any) => (
-  <span data-testid="signup-method">Method {method}</span>
-));
-jest.mock(
-  "./components/UserStatusBadge",
-  () =>
-    ({ isVerified, isBlocked, size }: any) =>
-      (
-        <div data-testid="status-badge">
-          {isVerified ? "Verified" : "Unverified"}/
-          {isBlocked ? "Blocked" : "Active"}
-        </div>
-      )
-);
-jest.mock(
-  "@/components/ui/button",
-  () =>
-    ({ children, onClick, disabled, className, variant }: any) =>
-      (
-        <button
-          data-testid={
-            variant === "destructive"
-              ? "block-button"
-              : variant === "outline"
-              ? "back-button"
-              : "unblock-button"
-          }
-          onClick={onClick}
-          disabled={disabled}
-          className={className}
-        >
-          {children}
-        </button>
-      )
-);
+jest.mock("./components/UserAvatar", () => {
+  const MockUserAvatar = ({ firstName }: { firstName: string }) => (
+    <div data-testid="user-avatar">Avatar for {firstName}</div>
+  );
+  MockUserAvatar.displayName = "MockUserAvatar";
+  return MockUserAvatar;
+});
+jest.mock("./components/SignupMethodText", () => {
+  const MockSignupMethodText = ({ method }: { method: number }) => (
+    <span data-testid="signup-method">Method {method}</span>
+  );
+  MockSignupMethodText.displayName = "MockSignupMethodText";
+  return MockSignupMethodText;
+});
+jest.mock("./components/UserStatusBadge", () => {
+  const MockUserStatusBadge = ({ isVerified, isBlocked }: { isVerified: boolean; isBlocked: boolean }) => (
+    <div data-testid="status-badge">
+      {isVerified ? "Verified" : "Unverified"}/
+      {isBlocked ? "Blocked" : "Active"}
+    </div>
+  );
+  MockUserStatusBadge.displayName = "MockUserStatusBadge";
+  return MockUserStatusBadge;
+});
+jest.mock("@/components/ui/button", () => {
+  const MockButton = ({ children, onClick, disabled, className, variant }: { 
+    children: React.ReactNode; 
+    onClick?: () => void; 
+    disabled?: boolean; 
+    className?: string; 
+    variant?: string; 
+  }) => (
+    <button
+      data-testid={
+        variant === "destructive"
+          ? "block-button"
+          : variant === "outline"
+          ? "back-button"
+          : "unblock-button"
+      }
+      onClick={onClick}
+      disabled={disabled}
+      className={className}
+    >
+      {children}
+    </button>
+  );
+  MockButton.displayName = "MockButton";
+  return MockButton;
+});
 
 describe("UserDetailHeader Component", () => {
   const mockUser: UserData = {

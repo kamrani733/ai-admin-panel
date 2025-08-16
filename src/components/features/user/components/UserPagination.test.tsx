@@ -18,10 +18,10 @@ describe("userPagination Component", () => {
   });
   test("render currect page number", () => {
     render(<UserPagination {...defaultProps} />);
-    expect(screen.getByTestId("page-1-button")).toBeInTheDocument;
-    expect(screen.getByTestId("page-2-button")).toBeInTheDocument;
-    expect(screen.getByTestId("page-3-button")).toBeInTheDocument;
-    expect(screen.getByText("5")).toBeInTheDocument;
+    expect(screen.getByTestId("page-1-button")).toBeInTheDocument();
+    expect(screen.getByTestId("page-2-button")).toBeInTheDocument();
+    expect(screen.getByTestId("page-3-button")).toBeInTheDocument();
+    expect(screen.getByText("5")).toBeInTheDocument();
   });
   test("triggers onPageChange on page click", () => {
     render(<UserPagination {...defaultProps} />);
