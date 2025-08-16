@@ -30,9 +30,9 @@ export default function PlanDetailsModal({
   isOpen,
   onClose,
 }: PlanDetailsModalProps) {
-  const { plan, isLoading, isError, error } = useGetPlan({ planId });
-
-
+  const { plan, isLoading, isError, error } = useGetPlan({ 
+    planId: isOpen ? planId : "" 
+  });
 
   if (isLoading) {
     return (

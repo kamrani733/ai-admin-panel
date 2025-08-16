@@ -21,8 +21,6 @@ export default function useGetAllPlans() {
     queryFn: () => getPlans({ page, perPage }),
   });
 
-  console.log("API response:", { data, error });
-
   return {
     plans: data?.data || [],
     totalPlan: data?.total || data?.data?.length || 0,

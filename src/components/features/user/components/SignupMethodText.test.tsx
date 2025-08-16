@@ -1,6 +1,5 @@
 import { screen, render } from "@testing-library/react";
 import SignupMethodText from "./SignupMethodText";
-import { USER_SIGNUP_METHODS } from "@/core/constants";
 
 jest.mock("@/core/constants/user", () => ({
   USER_SIGNUP_METHOD_LABELS: {
@@ -12,10 +11,10 @@ jest.mock("@/core/constants/user", () => ({
 describe("SignUp methode component", () => {
   test("render corect label for valid method", () => {
     render(<SignupMethodText method={1} />);
-    expect(screen.getByText("Google")).toBeInTheDocument;
+    expect(screen.getByText("Google")).toBeInTheDocument();
   });
   test("render Uknown for invalid methode", () => {
     render(<SignupMethodText method={999} />);
-    expect(screen.getByText("Unknown")).toBeInTheDocument;
+    expect(screen.getByText("Unknown")).toBeInTheDocument();
   });
 });

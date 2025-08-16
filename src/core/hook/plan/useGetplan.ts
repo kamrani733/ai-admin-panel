@@ -10,20 +10,18 @@ interface ApiResponse {
 }
 
 export default function useGetPlan({ planId }: { planId: string }) {
-  console.log("Fetching plan with ID:", planId);
   const { data, isLoading, isError, error } = useQuery<ApiResponse>({
     queryKey: ["plan", planId],
     queryFn: () => getPlanById(planId),
     enabled: !!planId && planId.trim() !== "",
+    staleTime: 5 * 60 * 1000, // 5 minutes
+    gcTime: 10 * 60 * 1000, // 10 minutes (formerly cacheTime)
   });
-
-  console.log("API response:", { data, error });
 
   return {
     plan: data?.data,
     isLoading,
     isError,
     error,
-    data,
   };
 }

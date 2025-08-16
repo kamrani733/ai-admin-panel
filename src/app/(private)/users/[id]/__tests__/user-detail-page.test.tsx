@@ -20,32 +20,54 @@ const useUserMock = jest.fn();
 const useBlockUserMock = jest.fn(() => ({ mutate: jest.fn(), isPending: false }));
 const useUnblockUserMock = jest.fn(() => ({ mutate: jest.fn(), isPending: false }));
 jest.mock("@/core/hook/user/useUsers", () => ({
-  useUser: (id?: any) => useUserMock(id),
+  useUser: (id?: string) => useUserMock(id),
   useBlockUser: () => useBlockUserMock(),
   useUnblockUser: () => useUnblockUserMock(),
 }));
 
 // Mock child components to keep tests simple and stable
-jest.mock("@/components/features/user/UserDetailLoadingState", () => () => (
-  <div data-testid="user-detail-loading-state" />
-));
-jest.mock("@/components/features/user/UserErrorState", () => ({ error, onRetry }: any) => (
-  <div data-testid="user-error-state" onClick={onRetry}>
-    {String(error)}
-  </div>
-));
-jest.mock("@/components/features/user/UserDetailHeader", () => ({ user }: any) => (
-  <div data-testid="user-detail-header">Header for {user?.id}</div>
-));
-jest.mock("@/components/features/user/UserDetailCard", () => ({ user }: any) => (
-  <div data-testid="user-detail-card">Detail {user?.id}</div>
-));
-jest.mock("@/components/features/user/UserDevicesCard", () => ({ user }: any) => (
-  <div data-testid="user-devices-card">Devices {user?.id}</div>
-));
-jest.mock("@/components/features/user/UserActivityCard", () => ({ user }: any) => (
-  <div data-testid="user-activity-card">Activity {user?.id}</div>
-));
+jest.mock("@/components/features/user/UserDetailLoadingState", () => {
+  const MockUserDetailLoadingState = () => <div data-testid="user-detail-loading-state" />;
+  MockUserDetailLoadingState.displayName = "MockUserDetailLoadingState";
+  return MockUserDetailLoadingState;
+});
+jest.mock("@/components/features/user/UserErrorState", () => {
+  const MockUserErrorState = ({ error, onRetry }: { error: Error; onRetry: () => void }) => (
+    <div data-testid="user-error-state" onClick={onRetry}>
+      {String(error)}
+    </div>
+  );
+  MockUserErrorState.displayName = "MockUserErrorState";
+  return MockUserErrorState;
+});
+jest.mock("@/components/features/user/UserDetailHeader", () => {
+  const MockUserDetailHeader = ({ user }: { user: { id: string } }) => (
+    <div data-testid="user-detail-header">Header for {user?.id}</div>
+  );
+  MockUserDetailHeader.displayName = "MockUserDetailHeader";
+  return MockUserDetailHeader;
+});
+jest.mock("@/components/features/user/UserDetailCard", () => {
+  const MockUserDetailCard = ({ user }: { user: { id: string } }) => (
+    <div data-testid="user-detail-card">Detail {user?.id}</div>
+  );
+  MockUserDetailCard.displayName = "MockUserDetailCard";
+  return MockUserDetailCard;
+});
+jest.mock("@/components/features/user/UserDevicesCard", () => {
+  const MockUserDevicesCard = ({ user }: { user: { id: string } }) => (
+    <div data-testid="user-devices-card">Devices {user?.id}</div>
+  );
+  MockUserDevicesCard.displayName = "MockUserDevicesCard";
+  return MockUserDevicesCard;
+});
+jest.mock("@/components/features/user/UserActivityCard", () => {
+  const MockUserActivityCard = ({ user }: { user: { id: string } }) => (
+    <div data-testid="user-activity-card">Activity {user?.id}</div>
+  );
+  MockUserActivityCard.displayName = "MockUserActivityCard";
+  return MockUserActivityCard;
+});
 
 // Import the page AFTER mocks
 import UserDetailPage from "@/app/(private)/users/[id]/page";
