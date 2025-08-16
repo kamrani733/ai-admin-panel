@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import TanstackQueryProvider from "@/components/partials/providers/tanstack-query-provider";
 import { ThemeProvider } from "@/components/partials/providers/theme-provider";
-import { ErrorProvider } from "@/components/providers/error-provider";
+import { ErrorProvider } from "@/components/partials/providers/error-provider";
 import "./globals.css";
 import { Toaster } from "sonner";
 import { Inter } from "next/font/google";
