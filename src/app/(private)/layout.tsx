@@ -16,15 +16,24 @@ export default function PrivateLayout({ children }: PrivateLayoutProps) {
   const router = useRouter();
 
   useEffect(() => {
-    const checkAuth = () => {
-      if (!isAuthenticated()) {
-        router.replace("/auth/login");
+    const checkAuthWithRetry = (retryCount = 0) => {
+      const authenticated = isAuthenticated();
+      
+      if (authenticated) {
+        setIsLoading(false);
         return;
       }
-      setIsLoading(false);
+      
+      if (retryCount < 3) {
+        setTimeout(() => checkAuthWithRetry(retryCount + 1), 500);
+      } else {
+        router.replace("/auth/login");
+      }
     };
 
-    checkAuth();
+    const timer = setTimeout(() => checkAuthWithRetry(), 100);
+    
+    return () => clearTimeout(timer);
   }, [router]);
 
   const toggleSidebar = () => {

@@ -1,11 +1,15 @@
 "use client";
 
 export const setAuthToken = (token: string, refreshToken: string, superAdmin: boolean) => {
-  document.cookie = `auth-token=${token}; path=/; secure; samesite=strict; max-age=${
+  // Remove secure flag for development
+  const isDevelopment = process.env.NODE_ENV === 'development';
+  const secureFlag = isDevelopment ? '' : '; secure';
+  
+  document.cookie = `auth-token=${token}; path=/; samesite=strict${secureFlag}; max-age=${
     7 * 24 * 60 * 60
   }`; // 7 days
-  document.cookie = `refresh-token=${refreshToken}; path=/; secure; samesite=strict; max-age=${30 * 24 * 60 * 60}`;
-  document.cookie = `super-admin=${superAdmin}; path=/; secure; samesite=strict; max-age=${7 * 24 * 60 * 60}`;
+  document.cookie = `refresh-token=${refreshToken}; path=/; samesite=strict${secureFlag}; max-age=${30 * 24 * 60 * 60}`;
+  document.cookie = `super-admin=${superAdmin}; path=/; samesite=strict${secureFlag}; max-age=${7 * 24 * 60 * 60}`;
 };
 
 export const getAuthToken = (): string | null => {
@@ -23,14 +27,12 @@ export const getAuthToken = (): string | null => {
   return null;
 };
 
-
 export const getRefreshToken = (): string | null => {
   if (typeof document === "undefined") return null;
   const cookies = document.cookie.split(";");
   const match = cookies.find((c) => c.trim().startsWith("refresh-token="));
   return match ? match.split("=")[1] : null;
 };
-
 
 export const getSuperAdmin = (): boolean => {
   if (typeof document === "undefined") return false;
