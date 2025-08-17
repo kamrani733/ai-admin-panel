@@ -3,7 +3,7 @@
 import { ColumnDef } from "@tanstack/react-table";
 import { Prompt } from "@/core/types/prompt.type";
 import { parseISO, format } from "date-fns";
-import { Calendar, Hash, FileText, Settings } from "lucide-react";
+import { Calendar, Hash, FileText, Settings, Eye, EyeOff } from "lucide-react";
 import ColumnAction from "./column-action";
 
 function formatDate(dateString: string): string {
@@ -111,6 +111,33 @@ export const PromptsColumns: ColumnDef<Prompt>[] = [
           <div className="text-xs text-gray-500 dark:text-gray-400" title={formatDateFull(data.createdAt)}>
             {formatDateFull(data.createdAt)}
           </div>
+        </div>
+      );
+    },
+  },
+  {
+    accessorKey: "visible",
+    header: () => (
+      <div className="flex items-center gap-2 text-left font-semibold text-gray-700 dark:text-gray-300">
+        <Eye className="w-4 h-4" />
+        Visibility
+      </div>
+    ),
+    cell: ({ row }) => {
+      const data = row.original;
+      return (
+        <div className="flex items-center gap-2">
+          {data.visible ? (
+            <div className="flex items-center gap-1 text-green-600 dark:text-green-400">
+              <Eye className="w-4 h-4" />
+              <span className="text-sm font-medium">Visible</span>
+            </div>
+          ) : (
+            <div className="flex items-center gap-1 text-gray-500 dark:text-gray-400">
+              <EyeOff className="w-4 h-4" />
+              <span className="text-sm font-medium">Hidden</span>
+            </div>
+          )}
         </div>
       );
     },

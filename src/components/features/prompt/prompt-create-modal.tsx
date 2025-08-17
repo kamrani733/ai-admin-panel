@@ -79,11 +79,11 @@ export default function PromptCreateModal({
     defaultValues: {
       title: initialData?.title || "",
       description: initialData?.description || "",
-      prompt: "",
+      prompt: initialData?.prompt || "",
       parameters: initialData?.parameters?.length
         ? initialData.parameters
         : [{ name: "", type: 0, description: "", required: true }],
-      visible: true,
+      visible: initialData?.visible ?? true,
     },
   });
 
@@ -92,16 +92,18 @@ export default function PromptCreateModal({
     name: "parameters" as FieldArrayPath<FormData>,
   });
 
+
+
   React.useEffect(() => {
     if (isOpen) {
       form.reset({
         title: initialData?.title || "",
         description: initialData?.description || "",
-        prompt: "",
+        prompt: initialData?.prompt || "",
         parameters: initialData?.parameters?.length
           ? initialData.parameters
           : [{ name: "", type: 0, description: "", required: true }],
-        visible: true,
+        visible: initialData?.visible ?? true,
       });
     }
   }, [isOpen, initialData, form]);
@@ -231,18 +233,16 @@ export default function PromptCreateModal({
                     </FormLabel>
                     <FormControl>
                       <Select
-                        value={field.value ? "true" : "false"}
-                        onValueChange={(value) =>
-                          field.onChange(value === "true")
-                        }
+                        value={field.value ? "visible" : "hidden"}
+                        onValueChange={(value) => field.onChange(value === "visible")}
                         disabled={isPending}
                       >
                         <SelectTrigger className="h-11 bg-gray-50 dark:bg-gray-700 border-gray-200 dark:border-gray-600 focus:border-blue-500 dark:focus:border-blue-400">
                           <SelectValue placeholder="Select visibility" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="true">Visible</SelectItem>
-                          <SelectItem value="false">Hidden</SelectItem>
+                          <SelectItem value="visible">Visible</SelectItem>
+                          <SelectItem value="hidden">Hidden</SelectItem>
                         </SelectContent>
                       </Select>
                     </FormControl>
