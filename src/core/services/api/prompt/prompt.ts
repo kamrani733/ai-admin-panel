@@ -4,7 +4,7 @@ import {
   Prompt,
   CreatePromptData,
   UpdatePromptData,
-  ApiResponse,
+
   PromptResponse,
   PromptsResponse,
 } from "@/core/types/prompt.type";
@@ -59,7 +59,7 @@ async function updatePrompt(
 }
 
 async function deletePrompt(id: string): Promise<void> {
-  const response = await http.delete<ApiResponse<null>>(
+  const response = await http.delete<{ success: boolean; message: string; code: number }>(
     `${ApiRoutes.prompt}/${id}`
   );
 

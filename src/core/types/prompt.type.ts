@@ -1,9 +1,13 @@
 
+import { APIResponse } from './common.types';
+
 export interface Prompt {
   id: string;
   title: string;
   description: string;
+  prompt: string;
   parameters: Parameter[];
+  visible: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -44,31 +48,11 @@ export interface EditPromptParams {
 }
 
 
-export interface ApiResponse<T = Prompt | Prompt[]> {
-  success: boolean;
-  data?: T;
-  message?: string;
-  code?: number;
-}
+export type PromptResponse = APIResponse<Prompt>;
+export type PromptsResponse = APIResponse<Prompt[]>;
 
 
-export interface PromptResponse extends ApiResponse<Prompt> {
-  success: boolean;
-  data?: Prompt;
-  message?: string;
-  code?: number;
-}
-
-
-export interface PromptsResponse extends ApiResponse<Prompt[]> {
-  success: boolean;
-  data?: Prompt[];
-  message?: string;
-  code?: number;
-}
-
-
-export interface MutationCallbacks<
+export interface PromptMutationCallbacks<
   TData = Prompt,
   TError = Error,
   TVariables = CreatePromptData | UpdatePromptData

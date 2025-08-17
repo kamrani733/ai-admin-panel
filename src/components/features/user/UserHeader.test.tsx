@@ -2,7 +2,7 @@ import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import UserHeader from "./UserHeader";
-import { ViewMode, UserFilters } from "@/core/types/user.types";
+import { UserViewMode, UserFilters } from "@/core/types/user.types";
 
 describe("UserHeader Component", () => {
   const mockOnViewModeChange = jest.fn();
@@ -11,7 +11,7 @@ describe("UserHeader Component", () => {
   const mockOnFilterUpdate = jest.fn();
 
   const defaultProps = {
-    viewMode: "grid" as ViewMode,
+    viewMode: "grid" as UserViewMode,
     onViewModeChange: mockOnViewModeChange,
     filters: {
       search: "",

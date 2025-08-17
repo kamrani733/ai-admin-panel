@@ -1,3 +1,5 @@
+import { APIResponse } from '../common.types';
+
 export interface WalletData {
   id: string;
   title: string;
@@ -8,12 +10,7 @@ export interface WalletData {
   updatedAt: string;
 }
 
-export interface WalletResponse {
-  success: boolean;
-  data: WalletData[];
-  message: string;
-  code: number;
-}
+export type WalletResponse = APIResponse<WalletData[]>;
 
 export type ViewMode = 'grid' | 'table';
 
@@ -51,15 +48,5 @@ export interface UpdateWalletRequest {
   mainAddress: string;
 }
 
-export interface SingleWalletResponse {
-  success: boolean;
-  data: WalletData;
-  message: string;
-  code: number;
-}
-
-export interface DeleteWalletResponse {
-  success: boolean;
-  message: string;
-  code: number;
-}
+export type SingleWalletResponse = APIResponse<WalletData>;
+export type DeleteWalletResponse = APIResponse<null>;

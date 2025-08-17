@@ -4,13 +4,13 @@ import React from "react";
 import { RefreshCw, Grid, List } from "lucide-react";
 import Button from "@/components/ui/button";
 import Input from "@/components/ui/input";
-import { UserFilters, ViewMode } from "@/core/types/user.types";
+import { UserFilters, UserViewMode } from "@/core/types/user.types";
 import { USER_FILTER_OPTIONS } from "@/core/constants/user";
 import UserFilterSelect from "./components/UserFilterSelect";
 
 interface UserHeaderProps {
-  viewMode: ViewMode;
-  onViewModeChange: (mode: ViewMode) => void;
+  viewMode: UserViewMode;
+  onViewModeChange: (mode: UserViewMode) => void;
   filters: UserFilters;
   onFiltersChange: (filters: UserFilters) => void;
   onRefresh: () => void;

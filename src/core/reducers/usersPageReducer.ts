@@ -1,14 +1,14 @@
-import { UserFilters, ViewMode } from "@/core/types/user.types";
+import { UserFilters, UserViewMode } from "@/core/types/user.types";
 import { USER_FILTER_OPTIONS } from "@/core/constants/user";
 
 export interface UsersPageState {
-  viewMode: ViewMode;
+  viewMode: UserViewMode;
   filters: UserFilters;
   currentPage: number;
 }
 
 export type UsersPageAction =
-  | { type: "SET_VIEW_MODE"; payload: ViewMode }
+  | { type: "SET_VIEW_MODE"; payload: UserViewMode }
   | { type: "SET_FILTERS"; payload: UserFilters }
   | { type: "UPDATE_FILTER"; payload: { key: keyof UserFilters; value: string } }
   | { type: "SET_CURRENT_PAGE"; payload: number }

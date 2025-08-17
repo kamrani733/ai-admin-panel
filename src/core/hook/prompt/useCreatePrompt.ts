@@ -3,7 +3,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createPrompt } from "@/core/services/api/prompt/prompt";
 import { toast } from "sonner";
-import { CreatePromptData, MutationCallbacks, Prompt } from "@/core/types/prompt.type";
+import { CreatePromptData, PromptMutationCallbacks, Prompt } from "@/core/types/prompt.type";
 
 export function useCreatePrompt() {
   const queryClient = useQueryClient();
@@ -24,7 +24,7 @@ export function useCreatePrompt() {
 
   const mutate = (
     data: CreatePromptData,
-    callbacks?: MutationCallbacks<Prompt, Error, CreatePromptData>
+    callbacks?: PromptMutationCallbacks<Prompt, Error, CreatePromptData>
   ) => {
     const promptCreatePromise = new Promise<Prompt>((resolve, reject) => {
       createPromptMutation(data, {

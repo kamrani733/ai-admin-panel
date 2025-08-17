@@ -1,3 +1,5 @@
+import { APIResponse } from './common.types';
+
 export interface Plan {
   id: string;
   title: string;
@@ -34,7 +36,7 @@ export interface EditPlanParams {
   data: Partial<CreatePlanData>;
 }
 
-export interface MutationCallbacks<
+export interface PlanMutationCallbacks<
   TData = Plan,
   TError = Error,
   TVariables = CreatePlanData
@@ -49,19 +51,7 @@ export interface MutationCallbacks<
   onMutate?: (variables: TVariables) => void | Promise<unknown>;
 }
 
-export interface ApiResponse<T = Plan> {
-  success: boolean;
-  data?: T;
-  message?: string;
-  code?: number;
-}
-
-export interface PlanResponse extends ApiResponse<Plan> {
-  success: boolean;
-  data?: Plan;
-  message?: string;
-  code?: number;
-}
+export type PlanResponse = APIResponse<Plan>;
 
 export type UpdatePlanRequest = Partial<CreatePlanData>;
 
