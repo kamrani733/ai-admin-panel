@@ -3,10 +3,8 @@
 import React, { useState } from "react";
 import { Menu, X, Sun, Moon, Bell } from "lucide-react";
 import { useThemeHandler } from "@/core/hook/useThemeHandler";
-import Breadcrumb from "@/components/ui/breadcrumb";
 import Input from "@/components/ui/input";
-import { useBreadcrumb } from "@/core/hook/useBreadcrumb";
-import { UI_TEXT, DEFAULT_ROUTES } from "@/core/constants";
+import { UI_TEXT} from "@/core/constants";
 
 interface HeaderProps {
   isSidebarOpen?: boolean;
@@ -17,7 +15,6 @@ export default function Header({
   isSidebarOpen,
   onToggleSidebar,
 }: HeaderProps) {
-  const breadcrumbItems = useBreadcrumb();
   const [searchValue, setSearchValue] = useState("");
   const { theme, toggleTheme, mounted } = useThemeHandler();
 

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { RefreshCw, Grid, List,CircleUserRound,DollarSign,Timer,Plus  } from "lucide-react";
+import { RefreshCw, Grid, List,CircleUserRound,DollarSign,Timer } from "lucide-react";
 import Button from "@/components/ui/button";
 import Input from "@/components/ui/input";
 import { UserFilters, UserViewMode } from "@/core/types/user.types";
