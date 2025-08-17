@@ -33,6 +33,7 @@ export default function DashboardPage() {
       icon: Crown,
       gradient: "from-green-400 to-emerald-500",
       bgGradient: "from-green-50 to-emerald-50/50",
+      btn:" from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 shadow-green-500/25 hover:shadow-green-500/30 ",
       darkBgGradient: "from-green-900/20 to-emerald-900/10",
       href: "/plans",
       stats: plansLoading ? "Loading..." : `${totalPlan} Plans`,
@@ -44,6 +45,7 @@ export default function DashboardPage() {
       icon: Sparkles,
       gradient: "from-blue-400 to-purple-500",
       bgGradient: "from-blue-50 to-purple-50/50",
+      btn:" from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-blue-500/25 hover:shadow-purple-500/30 ",
       darkBgGradient: "from-blue-900/20 to-purple-900/10",
       href: "/prompts",
       stats: promptsLoading ? "Loading..." : `${totalPrompts} Prompts`,
@@ -55,6 +57,7 @@ export default function DashboardPage() {
       icon: Wallet,
       gradient: "from-orange-400 to-red-500",
       bgGradient: "from-orange-50 to-red-50/50",
+      btn:" from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 shadow-orange-500/25 hover:shadow-red-500/30 ",
       darkBgGradient: "from-orange-900/20 to-red-900/10",
       href: "/wallet",
       stats: walletsLoading ? "Loading..." : `${totalWallets} Wallets`,
@@ -92,7 +95,7 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/20 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800">
-      <div className="space-y-8 p-6">
+      <div className="space-y-8">
         {/* Welcome Header */}
         <div className="relative overflow-hidden">
           <div className="relative bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm rounded-2xl border border-white/20 dark:border-gray-700/20 shadow-xl shadow-blue-500/5 dark:shadow-blue-400/5">
@@ -121,7 +124,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Quick Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1  md:grid-cols-2  xl:grid-cols-3 gap-6">
           {quickStats.map((stat, index) => (
             <div key={index} className="relative">
               <div className="bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm rounded-xl border border-white/20 dark:border-gray-700/20 shadow-lg p-6">
@@ -156,7 +159,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Feature Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
           {features.map((feature, index) => (
             <div key={index} className="relative group">
               <div
@@ -190,11 +193,13 @@ export default function DashboardPage() {
                   </div>
 
                   <div className="flex items-center justify-between pt-4">
+                      {/* className= "group-hover:bg-white/50 dark:group-hover:bg-gray-700/50" */}
+
                     <Button
                       variant="outline"
                       size="sm"
                       onClick={() => router.push(feature.href)}
-                      className="group-hover:bg-white/50 dark:group-hover:bg-gray-700/50"
+                      className={`${feature.btn} bg-gradient-to-r text-white shadow-lg  hover:shadow-xl transition-all duration-200`}
                     >
                       <Plus className="w-4 h-4 mr-2" />
                       Create New

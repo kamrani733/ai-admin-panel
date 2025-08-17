@@ -97,6 +97,7 @@ export default function WalletPage() {
         onRefresh={handleRefresh}
         onAddWallet={handleAddWallet}
         isRefetching={isRefetching}
+        totalWallets={data?.data?.length || 0}
       />
 
       <WalletStats
@@ -106,10 +107,12 @@ export default function WalletPage() {
       />
 
       <WalletFiltersComopnents
+       onRefresh={handleRefresh}
         filters={filters}
         onFiltersChange={setFilters}
         availableNetworks={availableNetworks}
         viewMode={viewMode}
+        isRefetching={isRefetching}
         onViewModeChange={setViewMode}
       />
 

@@ -25,10 +25,10 @@ export default function PlanHeader() {
                     </div>
                   </div>
                   <div>
-                    <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-900 via-green-800 to-emerald-800 dark:from-white dark:via-green-200 dark:to-emerald-200 bg-clip-text text-transparent">
+                    <h1 className="text-3xl font-bold bg-gradient-to-r from-gray-900 via-green-800 to-emerald-800 dark:from-white dark:via-green-200 dark:to-emerald-200 bg-clip-text text-transparent">
                       Admin Plans
                     </h1>
-                    <p className="text-lg text-gray-600 dark:text-gray-300 mt-2">
+                    <p className="text-base text-gray-600 dark:text-gray-300 mt-2">
                       Create and manage subscription plans for your users
                     </p>
                   </div>
