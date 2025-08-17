@@ -4,7 +4,7 @@ import Button from "@/components/ui/button";
 import {
   WalletFilters as WalletFiltersType,
   ViewMode,
-} from "@/core/types/wallet.types";
+} from "@/core/types/wallet/wallet.types";
 interface WalletFiltersComponentProps {
   onRefresh: () => void;
   filters: WalletFiltersType;
