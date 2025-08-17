@@ -5,7 +5,7 @@ import { updatePrompt } from "@/core/services/api/prompt/prompt";
 import { toast } from "sonner";
 import {
   EditPromptParams,
-  MutationCallbacks,
+  PromptMutationCallbacks,
   Prompt,
 } from "@/core/types/prompt.type";
 
@@ -28,7 +28,7 @@ export function useEditPrompt() {
 
   const mutate = (
     params: EditPromptParams,
-    callbacks?: MutationCallbacks<Prompt, Error, EditPromptParams>
+    callbacks?: PromptMutationCallbacks<Prompt, Error, EditPromptParams>
   ) => {
     const promptEditPromise = new Promise<Prompt>((resolve, reject) => {
       editPromptMutation(params, {

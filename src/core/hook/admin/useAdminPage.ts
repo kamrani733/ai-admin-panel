@@ -2,10 +2,10 @@ import { useReducer, useMemo, useCallback } from "react";
 import { toast } from "sonner";
 import { useAdmins } from "./useAdmins";
 import { useSuperAdminGuard } from "@/core/hook/auth/useSuperAdminGuard";
-import { AdminData, ViewMode, AdminFilters } from "@/core/types/admin.types";
+import { AdminData, AdminViewMode, AdminFilters } from "@/core/types/admin.types";
 
 type AdminPageState = {
-  viewMode: ViewMode;
+  viewMode: AdminViewMode;
   filters: AdminFilters;
   isModalOpen: boolean;
   modalMode: "create" | "edit";
@@ -16,7 +16,7 @@ type AdminPageState = {
 };
 
 type AdminPageAction =
-  | { type: "SET_VIEW_MODE"; payload: ViewMode }
+  | { type: "SET_VIEW_MODE"; payload: AdminViewMode }
   | { type: "SET_FILTERS"; payload: AdminFilters }
   | { type: "OPEN_CREATE_MODAL" }
   | { type: "OPEN_EDIT_MODAL"; payload: AdminData }
@@ -145,7 +145,7 @@ export function useAdminPage() {
     dispatch({ type: "CLOSE_DETAILS_MODAL" });
   }, []);
 
-  const setViewMode = useCallback((mode: ViewMode) => {
+  const setViewMode = useCallback((mode: AdminViewMode) => {
     dispatch({ type: "SET_VIEW_MODE", payload: mode });
   }, []);
 

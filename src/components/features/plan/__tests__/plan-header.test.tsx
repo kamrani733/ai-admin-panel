@@ -46,6 +46,7 @@ describe("PlanHeader", () => {
       plans: [],
       isError: false,
       error: null,
+      refetch: jest.fn(),
     });
   });
 
@@ -66,6 +67,7 @@ describe("PlanHeader", () => {
       plans: [],
       isError: false,
       error: null,
+      refetch: jest.fn(),
     });
 
     render(<PlanHeader />, { wrapper: TestWrapper });

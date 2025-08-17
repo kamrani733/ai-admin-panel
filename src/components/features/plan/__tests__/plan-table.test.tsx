@@ -107,6 +107,7 @@ describe("PlanTable", () => {
       isError: false,
       error: null,
       totalPlan: 2,
+      refetch: jest.fn(),
     });
   });
 
@@ -128,6 +129,7 @@ describe("PlanTable", () => {
       isError: false,
       error: null,
       totalPlan: 0,
+      refetch: jest.fn(),
     });
 
     render(<PlanTable />, { wrapper: TestWrapper });

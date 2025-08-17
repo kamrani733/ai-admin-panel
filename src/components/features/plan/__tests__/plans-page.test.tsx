@@ -87,6 +87,7 @@ describe("PlansPage", () => {
       isError: false,
       error: null,
       totalPlan: 0,
+      refetch: jest.fn(),
     });
   });
 
@@ -115,6 +116,7 @@ describe("PlansPage", () => {
       isError: false,
       error: null,
       totalPlan: 1,
+      refetch: jest.fn(),
     });
     render(<PlansPage />, { wrapper: TestWrapper });
     expect(screen.getByText("Admin Plans")).toBeInTheDocument();
@@ -128,6 +130,7 @@ describe("PlansPage", () => {
       isError: false,
       error: null,
       totalPlan: 0,
+      refetch: jest.fn(),
     });
 
     render(<PlansPage />, { wrapper: TestWrapper });

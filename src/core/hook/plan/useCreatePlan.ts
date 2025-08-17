@@ -5,7 +5,7 @@ import { createPlan } from "@/core/services/api/plan/plans";
 import { toast } from "sonner";
 import {
   CreatePlanData,
-  MutationCallbacks,
+  PlanMutationCallbacks,
   Plan,
 } from "@/core/types/plan.type";
 
@@ -51,7 +51,7 @@ export function useCreatePlan() {
 
   const mutate = (
     data: CreatePlanData,
-    callbacks?: MutationCallbacks<Plan, unknown, CreatePlanData>
+    callbacks?: PlanMutationCallbacks<Plan, unknown, CreatePlanData>
   ) => {
     const planCreatePromise = new Promise<Plan>((resolve, reject) => {
       createPlanMutation(data, {

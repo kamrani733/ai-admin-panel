@@ -62,7 +62,6 @@ describe("PlanDetailsModal", () => {
       isLoading: false,
       isError: false,
       error: null,
-      data: { success: true, data: mockPlan, message: "Success", code: 200 },
     });
   });
 
@@ -77,7 +76,6 @@ describe("PlanDetailsModal", () => {
       isLoading: true,
       isError: false,
       error: null,
-      data: undefined,
     });
 
     render(<PlanDetailsModal {...defaultProps} />, { wrapper: TestWrapper });
@@ -90,7 +88,6 @@ describe("PlanDetailsModal", () => {
       isLoading: false,
       isError: true,
       error: new Error("Plan not found"),
-      data: undefined,
     });
 
     render(<PlanDetailsModal {...defaultProps} />, { wrapper: TestWrapper });
@@ -103,7 +100,6 @@ describe("PlanDetailsModal", () => {
       isLoading: false,
       isError: false,
       error: null,
-      data: { success: true, data: mockPlan, message: "Success", code: 200 },
     });
 
     render(<PlanDetailsModal {...defaultProps} />, { wrapper: TestWrapper });

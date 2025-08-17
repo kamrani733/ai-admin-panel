@@ -3,12 +3,12 @@ import {
   usersPageReducer,
   initialUsersPageState,
 } from "@/core/reducers/usersPageReducer";
-import { UserFilters, ViewMode } from "@/core/types/user.types";
+import { UserFilters, UserViewMode } from "@/core/types/user.types";
 
 export function useUsersPageState() {
   const [state, dispatch] = useReducer(usersPageReducer, initialUsersPageState);
 
-  const setViewMode = useCallback((mode: ViewMode) => {
+  const setViewMode = useCallback((mode: UserViewMode) => {
     dispatch({ type: "SET_VIEW_MODE", payload: mode });
   }, []);
 

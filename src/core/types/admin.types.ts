@@ -1,3 +1,5 @@
+import { APIResponse } from './common.types';
+
 export interface AdminData {
   id: string;
   username: string;
@@ -6,19 +8,8 @@ export interface AdminData {
   createdAt: string;
 }
 
-export interface AdminResponse {
-  success: boolean;
-  data: AdminData[];
-  message: string;
-  code: number;
-}
-
-export interface SingleAdminResponse {
-  success: boolean;
-  data: AdminData;
-  message: string;
-  code: number;
-}
+export type AdminResponse = APIResponse<AdminData[]>;
+export type SingleAdminResponse = APIResponse<AdminData>;
 
 export interface CreateAdminRequest {
   username: string;
@@ -30,13 +21,9 @@ export interface UpdateAdminRequest {
   password: string;
 }
 
-export interface DeleteAdminResponse {
-  success: boolean;
-  message: string;
-  code: number;
-}
+export type DeleteAdminResponse = APIResponse<null>;
 
-export type ViewMode = 'grid' | 'table';
+export type AdminViewMode = 'grid' | 'table';
 
 export interface AdminCardProps {
   admin: AdminData;

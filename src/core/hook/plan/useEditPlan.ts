@@ -3,7 +3,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { updatePlan } from "@/core/services/api/plan/plans";
 import { toast } from "sonner";
-import { EditPlanParams, MutationCallbacks, Plan } from "@/core/types/plan.type";
+import { EditPlanParams, PlanMutationCallbacks, Plan } from "@/core/types/plan.type";
 
 export function useEditPlan() {
   const queryClient = useQueryClient();
@@ -18,9 +18,9 @@ export function useEditPlan() {
     },
   });
 
-  const mutate = (
-    params: EditPlanParams, 
-    callbacks?: MutationCallbacks<Plan, Error, EditPlanParams>
+    const mutate = (
+    params: EditPlanParams,
+    callbacks?: PlanMutationCallbacks<Plan, Error, EditPlanParams>
   ) => {
     const planEditPromise = new Promise<Plan>((resolve, reject) => {
       editPlanMutation(params, {

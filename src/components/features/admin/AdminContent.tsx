@@ -4,11 +4,11 @@ import { Plus } from "lucide-react";
 import Button from "@/components/ui/button";
 import AdminCard from "./AdminCard";
 import AdminTable from "./AdminTable";
-import { AdminData, ViewMode } from "@/core/types/admin.types";
+import { AdminData, AdminViewMode } from "@/core/types/admin.types";
 
 interface AdminContentProps {
   admins: AdminData[];
-  viewMode: ViewMode;
+  viewMode: AdminViewMode;
   onDelete?: (admin: AdminData) => void;
   onViewDetails?: (admin: AdminData) => void;
   onAddAdmin?: () => void;

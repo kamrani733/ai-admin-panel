@@ -128,7 +128,7 @@ describe("UserDetailPage", () => {
     };
 
     useUserMock.mockReturnValue({
-      data: mockUser,
+      data: { data: mockUser },
       isLoading: false,
       error: null,
       refetch: jest.fn(),

@@ -1,14 +1,14 @@
 "use client";
 
 import React from "react";
-import { UserData, ViewMode } from "@/core/types/user.types";
+import { UserData, UserViewMode } from "@/core/types/user.types";
 import UserCard from "./UserCard";
 import UserTable from "./UserTable";
 import { Users } from "lucide-react";
 
 interface UserContentProps {
   users: UserData[];
-  viewMode: ViewMode;
+  viewMode: UserViewMode;
   onBlock?: (user: UserData) => void;
   onUnblock?: (user: UserData) => void;
   onViewDetails?: (user: UserData) => void;

@@ -1,3 +1,5 @@
+import { APIResponse } from './common.types';
+
 export interface DeviceData {
   id: string;
   deviceName: string;
@@ -31,27 +33,18 @@ export interface UserData {
   isBlocked: boolean;
 }
 
-export interface UserResponse {
-  success: boolean;
-  data: {
-    items: UserData[];
-    meta: {
-      totalItems: number;
-      itemsPerPage: number;
-      totalPages: number;
-      currentPage: number;
-    };
+export interface UserResponseData {
+  items: UserData[];
+  meta: {
+    totalItems: number;
+    itemsPerPage: number;
+    totalPages: number;
+    currentPage: number;
   };
-  message: string;
-  code: number;
 }
 
-export interface SingleUserResponse {
-  success: boolean;
-  data: UserData;
-  message: string;
-  code: number;
-}
+export type UserResponse = APIResponse<UserResponseData>;
+export type SingleUserResponse = APIResponse<UserData>;
 
 export interface UserFilters {
   search: string;
@@ -73,10 +66,6 @@ export interface UserTableProps {
   onViewDetails?: (user: UserData) => void;
 }
 
-export type ViewMode = "grid" | "table";
+export type UserViewMode = "grid" | "table";
 
-export interface BlockUserResponse {
-  success: boolean;
-  message: string;
-  code: number;
-}
+export type BlockUserResponse = APIResponse<null>;

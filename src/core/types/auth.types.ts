@@ -1,14 +1,13 @@
-export interface LoginResponse {
-  success: boolean;
-  data: {
-    accessToken: string;
-    refreshToken: string;
-    newUser: boolean;
-    superAdmin: boolean;
-  };
-  message: string;
-  code: number;
+import { APIResponse } from './common.types';
+
+export interface LoginData {
+  accessToken: string;
+  refreshToken: string;
+  newUser: boolean;
+  superAdmin: boolean;
 }
+
+export type LoginResponse = APIResponse<LoginData>;
 
 export interface LoginRequest {
   username: string;

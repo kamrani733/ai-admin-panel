@@ -2,7 +2,7 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import UserContent from "./UserContent";
-import { UserData, ViewMode } from "@/core/types/user.types";
+import { UserData, UserViewMode } from "@/core/types/user.types";
 
 jest.mock("./UserCard", () => {
   const MockUserCard = ({ user }: { user: UserData }) => (
@@ -48,7 +48,7 @@ describe("UserContent Component", () => {
 
   const defaultProps = {
     users: mockUsers,
-    viewMode: "grid" as ViewMode,
+    viewMode: "grid" as UserViewMode,
     onBlock: jest.fn(),
     onUnblock: jest.fn(),
     onViewDetails: jest.fn(),
