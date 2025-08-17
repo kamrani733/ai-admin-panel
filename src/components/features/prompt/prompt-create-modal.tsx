@@ -79,11 +79,11 @@ export default function PromptCreateModal({
     defaultValues: {
       title: initialData?.title || "",
       description: initialData?.description || "",
-      prompt: "",
+      prompt: initialData?.prompt || "",
       parameters: initialData?.parameters?.length
         ? initialData.parameters
         : [{ name: "", type: 0, description: "", required: true }],
-      visible: true,
+      visible: initialData?.visible ?? true,
     },
   });
 
@@ -97,11 +97,11 @@ export default function PromptCreateModal({
       form.reset({
         title: initialData?.title || "",
         description: initialData?.description || "",
-        prompt: "",
+        prompt: initialData?.prompt || "",
         parameters: initialData?.parameters?.length
           ? initialData.parameters
           : [{ name: "", type: 0, description: "", required: true }],
-        visible: true,
+        visible: initialData?.visible ?? true,
       });
     }
   }, [isOpen, initialData, form]);

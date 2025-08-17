@@ -3,7 +3,9 @@ export interface Prompt {
   id: string;
   title: string;
   description: string;
+  prompt: string;
   parameters: Parameter[];
+  visible: boolean;
   createdAt: string;
   updatedAt: string;
 }
