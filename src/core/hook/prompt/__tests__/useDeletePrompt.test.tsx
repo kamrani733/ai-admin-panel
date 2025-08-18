@@ -23,7 +23,6 @@ function Wrapper({ children }: { children: React.ReactNode }) {
 
 describe("useDeletePrompt", () => {
   beforeEach(() => jest.clearAllMocks());
-
   it("success: calls API, invalidates key, success toast", async () => {
     (deletePrompt as jest.Mock).mockResolvedValueOnce(undefined);
 
@@ -44,13 +43,10 @@ describe("useDeletePrompt", () => {
 
   it("error: shows error, dosent crash", async () => {
     (deletePrompt as jest.Mock).mockRejectedValueOnce(new Error("Error"));
-
     const { result } = renderHook(() => useDeletePrompt(), { wrapper: Wrapper });
-
     await act(async () => {
       result.current.mutate("id-err");
     });
-
     await waitFor(() => {
       expect(toastError).toHaveBeenCalledWith("Error");
     });
