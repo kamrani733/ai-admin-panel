@@ -46,8 +46,8 @@ describe("useGetPrompt", () => {
       prompt: "xxxxxx",
       parameters: mockParameters,
       visible: true,
-      createdAt: "2024-01-01T00:00:00Z",
-      updatedAt: "2024-01-02T00:00:00Z",
+      createdAt: "2025-01-01T00:00:00Z",
+      updatedAt: "2025-01-02T00:00:00Z",
   };
   const mockPromptResponse: PromptResponse = {
         success: true,

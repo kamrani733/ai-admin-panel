@@ -11,8 +11,8 @@ const toastSuccess = jest.fn();
 const toastError = jest.fn();
 jest.mock("sonner", () => ({
   toast: {
-    success: (...a: any[]) => toastSuccess(...a),
-    error: (...a: any[]) => toastError(...a),
+    success: (...a: unknown[]) => toastSuccess(...a),
+    error: (...a: unknown[]) => toastError(...a),
   },
 }));
 
@@ -27,7 +27,6 @@ describe("useDeletePrompt", () => {
     (deletePrompt as jest.Mock).mockResolvedValueOnce(undefined);
 
     const { result } = renderHook(() => useDeletePrompt(), { wrapper: Wrapper });
-    //for update state hook
     await act(async () => {
       result.current.mutate("id-1");
     });

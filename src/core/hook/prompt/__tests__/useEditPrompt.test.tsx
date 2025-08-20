@@ -1,17 +1,18 @@
+import React from "react";
 import { renderHook, act } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useEditPrompt } from "../useEditPrompt";
 import { updatePrompt } from "@/core/services/api/prompt/prompt";
-import type { EditPromptParams } from "@/core/types/prompt.type";
+import type { EditPromptParams, Prompt } from "@/core/types/prompt.type";
 
 jest.mock("@/core/services/api/prompt/prompt", () => ({
   updatePrompt: jest.fn(),
 }));
 
-const toastPromise = jest.fn();
+const toastPromise: jest.Mock<void, unknown[]> = jest.fn();
 jest.mock("sonner", () => ({
   toast: {
-    promise: (...args: any[]) => toastPromise(...args),
+    promise: (...args: unknown[]) => toastPromise(...args),
   },
 }));
 
@@ -21,9 +22,12 @@ function Wrapper({ children }: { children: React.ReactNode }) {
 }
 
 describe("useEditPrompt", () => {
+  const updatePromptMock = updatePrompt as jest.MockedFunction<typeof updatePrompt>;
+
   beforeEach(() => {
     jest.clearAllMocks();
   });
+
   it("success: calls API, resolves promise, shows toast", async () => {
     const params: EditPromptParams = {
       id: "p-123",
@@ -36,25 +40,30 @@ describe("useEditPrompt", () => {
       },
     };
 
-    (updatePrompt as jest.Mock).mockResolvedValueOnce({
+    const apiResult: Prompt = {
       id: params.id,
-      title: params.data.title,
-      description: params.data.description,
-      prompt: params.data.prompt,
-      parameters: params.data.parameters,
-      visible: params.data.visible,
+      title: params.data.title ?? '',
+      description: params.data.description?? '',
+      prompt: params.data.prompt??'',
+      parameters: params.data.parameters ?? [],
+      visible: params.data.visible ?? false,
       createdAt: "2025-01-01T00:00:00Z",
       updatedAt: "2025-01-03T00:00:00Z",
-    });
+    };
+
+    updatePromptMock.mockResolvedValueOnce(apiResult);
 
     const { result } = renderHook(() => useEditPrompt(), { wrapper: Wrapper });
-    let resolved: any;
+
+    let resolved: Prompt | undefined;
     await act(async () => {
-      resolved = await result.current.mutate(params);
+      const out = await result.current.mutate(params);
+      resolved = out as Prompt;
     });
-    expect(updatePrompt).toHaveBeenCalledWith(params.id, params.data);
-    expect(resolved.id).toBe("p-123");
-    expect(resolved.title).toBe("Updated Title");
+
+    expect(updatePromptMock).toHaveBeenCalledWith(params.id, params.data);
+    expect(resolved?.id).toBe("p-123");
+    expect(resolved?.title).toBe("Updated Title");
     expect(toastPromise).toHaveBeenCalled();
   });
 
@@ -70,11 +79,11 @@ describe("useEditPrompt", () => {
       },
     };
 
-    (updatePrompt as jest.Mock).mockRejectedValueOnce(new Error("Update failed"));
+    updatePromptMock.mockRejectedValueOnce(new Error("Update failed"));
 
     const { result } = renderHook(() => useEditPrompt(), { wrapper: Wrapper });
 
-    let caught: any;
+    let caught: unknown;
     await act(async () => {
       try {
         await result.current.mutate(params);
@@ -83,9 +92,12 @@ describe("useEditPrompt", () => {
       }
     });
 
-    expect(updatePrompt).toHaveBeenCalledWith(params.id, params.data);
+    expect(updatePromptMock).toHaveBeenCalledWith(params.id, params.data);
     expect(caught).toBeInstanceOf(Error);
-    expect(caught.message).toBe("Update failed");
-    expect(toastPromise).toHaveBeenCalled(); 
+    if (caught instanceof Error) {
+      expect(caught.message).toBe("Update failed");
+    }
+
+    expect(toastPromise).toHaveBeenCalled();
   });
 });
