@@ -234,7 +234,7 @@ export default function PromptCreateModal({
                     <FormControl>
                       <Select
                         value={field.value ? "visible" : "hidden"}
-                        onValueChange={(value) => field.onChange(value === "visible")}
+                        onValueChange={(value) => field.onChange(value === "Visible")}
                         disabled={isPending}
                       >
                         <SelectTrigger className="h-11 bg-gray-50 dark:bg-gray-700 border-gray-200 dark:border-gray-600 focus:border-blue-500 dark:focus:border-blue-400">
@@ -375,9 +375,9 @@ export default function PromptCreateModal({
                           </FormLabel>
                           <FormControl>
                             <Select
-                              value={field.value ? "true" : "false"}
+                              value={field.value ? "required" : "optional"}
                               onValueChange={(value) =>
-                                field.onChange(value === "true")
+                                field.onChange(value === "required")
                               }
                               disabled={isPending}
                             >
@@ -385,8 +385,8 @@ export default function PromptCreateModal({
                                 <SelectValue placeholder="Select requirement" />
                               </SelectTrigger>
                               <SelectContent>
-                                <SelectItem value="true">Required</SelectItem>
-                                <SelectItem value="false">Optional</SelectItem>
+                                <SelectItem value="required">Required</SelectItem>
+                                <SelectItem value="optional">Optional</SelectItem>
                               </SelectContent>
                             </Select>
                           </FormControl>
