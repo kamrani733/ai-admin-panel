@@ -2,26 +2,25 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import PromptPage from "../prompt-page";
 
-
-//It only relates to testing the rendering of two components. The child components are tested in their own respective files
-
-
+type FCWithDisplayName<P = object> = React.FC<P> & { displayName?: string };
 
 jest.mock("../prompt-header", () => {
-  const MockHeader = () => <h1>Admin Prompts</h1>;
-  (MockHeader as any).displayName = "MockPromptHeader";
+  const MockHeader: FCWithDisplayName = () => <h1>Admin Prompts</h1>;
+  MockHeader.displayName = "MockPromptHeader";
   return MockHeader;
 });
 
 jest.mock("../prompt-table", () => {
-  const MockTable = () => (
+  const MockTable: FCWithDisplayName = () => (
     <table role="table">
       <tbody>
-        <tr><td>row</td></tr>
+        <tr>
+          <td>row</td>
+        </tr>
       </tbody>
     </table>
   );
-  (MockTable as any).displayName = "MockPromptTable";
+  MockTable.displayName = "MockPromptTable";
   return MockTable;
 });
 

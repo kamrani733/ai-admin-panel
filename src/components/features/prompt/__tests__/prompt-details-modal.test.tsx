@@ -8,39 +8,54 @@ jest.mock("@/core/hook/prompt/useGetPrompt", () => ({
   default: jest.fn(),
 }));
 
-jest.mock("@/components/ui/dialog", () => ({
-  Dialog: ({ children, open }: any) => (
-    <div data-testid="dialog" data-open={open}>
+jest.mock("@/components/ui/dialog", () => {
+  type WithChildren = { children?: React.ReactNode };
+  type DialogProps = WithChildren & { open?: boolean; onOpenChange?: (open: boolean) => void };
+
+  const Dialog = ({ children, open }: DialogProps) => (
+    <div data-testid="dialog" data-open={String(Boolean(open))}>
       {children}
     </div>
-  ),
-  DialogContent: ({ children }: any) => (
-    <div data-testid="dialog-content">{children}</div>
-  ),
-  DialogHeader: ({ children }: any) => (
-    <div data-testid="dialog-header">{children}</div>
-  ),
-  DialogTitle: ({ children }: any) => (
-    <h2 data-testid="dialog-title">{children}</h2>
-  ),
-  DialogDescription: ({ children }: any) => (
-    <div data-testid="dialog-description">{children}</div>
-  ),
-}));
-
-jest.mock("lucide-react", () => {
-  return new Proxy(
-    {},
-    {
-      get: (_target, prop: string) => (p: any) =>
-        <i data-testid={`icon-${prop}`} {...p} />,
-    }
   );
+
+  const DialogContent = ({ children }: WithChildren) => (
+    <div data-testid="dialog-content">{children}</div>
+  );
+  const DialogHeader = ({ children }: WithChildren) => (
+    <div data-testid="dialog-header">{children}</div>
+  );
+  const DialogTitle = ({ children }: WithChildren) => (
+    <h2 data-testid="dialog-title">{children}</h2>
+  );
+  const DialogDescription = ({ children }: WithChildren) => (
+    <div data-testid="dialog-description">{children}</div>
+  );
+
+  return {
+    __esModule: true,
+    Dialog,
+    DialogContent,
+    DialogHeader,
+    DialogTitle,
+    DialogDescription,
+  };
 });
 
-describe("PromptDetailsModal (success only)", () => {
+jest.mock("lucide-react", () => {
+  type IconComp = React.FC<React.SVGProps<SVGSVGElement>>;
+  const handler: ProxyHandler<Record<string, IconComp>> = {
+    get: (_target, prop: string | symbol) => {
+      const name = String(prop);
+      const Icon: IconComp = (p) => <svg data-testid={`icon-${name}`} {...p} />;
+      return Icon;
+    },
+  };
+  return new Proxy<Record<string, IconComp>>({}, handler);
+});
+
+describe("PromptDetailsModal", () => {
   const onClose = jest.fn();
-  it("renders prompt details on success", () => {
+  it("prompt details on success", () => {
     (useGetPrompt as jest.Mock).mockReturnValue({
       prompt: {
         id: "p-123",

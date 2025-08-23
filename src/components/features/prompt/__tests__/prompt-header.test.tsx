@@ -11,9 +11,7 @@ jest.mock("lucide-react", () => ({
   Zap: () => <span />,
 }));
 
-
 jest.mock("@/core/hook/prompt/useGetAllPrompt");
-
 
 jest.mock("@/components/ui/button", () => {
   return function Button({
@@ -29,19 +27,20 @@ jest.mock("@/components/ui/button", () => {
   };
 });
 
+type FCWithDisplayName<P = Record<string, unknown>> = React.FC<P> & { displayName?: string };
 
 jest.mock("../prompt-create-modal", () => {
-  const MockModal = ({ isOpen }: { isOpen: boolean }) =>
+  const MockModal: FCWithDisplayName<{ isOpen: boolean }> = ({ isOpen }) =>
     isOpen ? <div data-testid="prompt-create-modal">Modal</div> : null;
-  (MockModal as any).displayName = "MockPromptCreateModal";
-    (Wrapper as any).displayName = "QueryClientTestWrapper";
+  MockModal.displayName = "MockPromptCreateModal";
   return MockModal;
 });
-
 
 const mockUseGetAllPrompts = useGetAllPrompts as jest.MockedFunction<
   typeof useGetAllPrompts
 >;
+
+type HookResult = ReturnType<typeof useGetAllPrompts>;
 
 describe("PromptHeader", () => {
   beforeEach(() => {
@@ -49,43 +48,59 @@ describe("PromptHeader", () => {
   });
 
   it("renders title", () => {
-    mockUseGetAllPrompts.mockReturnValue({
+    const value: HookResult = {
+      prompts: [],
       totalPrompts: 0,
       isLoading: false,
-    } as any);
+      isError: false,
+      error: null,
+    };
+    mockUseGetAllPrompts.mockReturnValue(value);
 
     render(<PromptHeader />);
     expect(screen.getByText("Admin Prompts")).toBeInTheDocument();
   });
 
   it("shows loading state", () => {
-    mockUseGetAllPrompts.mockReturnValue({
+    const value: HookResult = {
+      prompts: [],
       totalPrompts: 0,
       isLoading: true,
-    } as any);
+      isError: false,
+      error: null,
+    };
+    mockUseGetAllPrompts.mockReturnValue(value);
 
     render(<PromptHeader />);
     expect(screen.getByText("Loading...")).toBeInTheDocument();
   });
 
   it("shows total prompts when loaded", () => {
-    mockUseGetAllPrompts.mockReturnValue({
+    const value: HookResult = {
+      prompts: [],
       totalPrompts: 7,
       isLoading: false,
-    } as any);
+      isError: false,
+      error: null,
+    };
+    mockUseGetAllPrompts.mockReturnValue(value);
 
     render(<PromptHeader />);
     expect(screen.getByText("7 Prompts")).toBeInTheDocument();
   });
 
   it("opens create modal on button click", async () => {
-    mockUseGetAllPrompts.mockReturnValue({
+    const value: HookResult = {
+      prompts: [],
       totalPrompts: 0,
       isLoading: false,
-    } as any);
+      isError: false,
+      error: null,
+    };
+    mockUseGetAllPrompts.mockReturnValue(value);
 
     render(<PromptHeader />);
-    await userEvent.click(screen.getByText("Create New Prompt"));
+    await userEvent.click(screen.getByRole("button", { name: /create new prompt/i }));
     expect(screen.getByTestId("prompt-create-modal")).toBeInTheDocument();
   });
 });
