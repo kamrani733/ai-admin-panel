@@ -115,21 +115,7 @@ export default function PromptDetailsModal({
               </div>
             </div>
 
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
-              <div className="flex items-center">
-                <div className="p-2 bg-green-100 dark:bg-green-900/20 rounded-lg">
-                  <Type className="w-5 h-5 text-green-600 dark:text-green-400" />
-                </div>
-                <div className="ml-4">
-                  <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
-                    Parameters
-                  </p>
-                  <p className="text-lg font-bold text-gray-900 dark:text-white">
-                    {prompt.parameters?.length || 0}
-                  </p>
-                </div>
-              </div>
-            </div>
+            
           </div>
 
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm">
@@ -216,7 +202,7 @@ export default function PromptDetailsModal({
                                 {param.name}
                               </h4>
                               <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 dark:bg-blue-900/20 text-blue-800 dark:text-blue-200">
-                                Type: {param.type}
+                                Type: {param.type == 1 ? "Image" : "Text"}
                               </span>
                             </div>
                             <div className="flex items-center">
