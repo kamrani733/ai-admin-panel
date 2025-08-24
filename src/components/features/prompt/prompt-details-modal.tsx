@@ -186,7 +186,7 @@ export default function PromptDetailsModal({
 
               <div>
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">
-                  Parameters
+                  Parameters  {prompt.parameters?.length || 0}
                 </h3>
                 {prompt.parameters && prompt.parameters.length > 0 ? (
                   <div className="space-y-3">
