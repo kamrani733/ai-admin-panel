@@ -73,7 +73,7 @@ export default function PromptTable() {
     toast.error(errorMessage, {
       action: {
         label: "Log In",
-        onClick: () => router.push("/login"),
+        onClick: () => router.push("/auth/login"),
       },
     });
 
